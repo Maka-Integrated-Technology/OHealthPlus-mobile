@@ -72,6 +72,18 @@ export const ROUTES = {
     LAB_TEST_RESULT_DETAIL: "/screens/labs/TestResultDetail",
 
     // ============================================
+    // Pharmacy Routes
+    // ============================================
+    FIND_PHARMACY: "/screens/pharmacy/FindPharmacy",
+    PHARMACIES: "/screens/pharmacy/Pharmacies",
+    PHARMACY_MARKETPLACE: "/screens/pharmacy/Marketplace",
+    MEDICINE_OVERVIEW: "/screens/pharmacy/MedicineOverview",
+    PHARMACY_CART: "/screens/pharmacy/Cart",
+    PHARMACY_CHECKOUT: "/screens/pharmacy/Checkout",
+    PHARMACY_PAYMENT_SUCCESS: "/screens/pharmacy/PaymentSuccess",
+    TRACK_ORDER: "/screens/pharmacy/TrackOrder",
+
+    // ============================================
     // Messages Routes
     // ============================================
     AI_HEALTH_ASSISTANT: "/screens/messages/AIHealthAssistant",

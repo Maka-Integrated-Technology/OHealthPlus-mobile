@@ -162,6 +162,22 @@ export const useAppRouter = () => {
         toLabTestResultDetail: (params?: { id?: string }) =>
             navigate(ROUTES.LAB_TEST_RESULT_DETAIL, params),
 
+        // ============================================
+        // Pharmacy Navigation
+        // ============================================
+        toFindPharmacy: () => navigate(ROUTES.FIND_PHARMACY),
+        toPharmacies: () => navigate(ROUTES.PHARMACIES),
+        toPharmacyMarketplace: (params?: { pharmacyId?: string; tab?: string }) =>
+            navigate(ROUTES.PHARMACY_MARKETPLACE, params),
+        toMedicineOverview: (params: { id: string }) =>
+            navigate(ROUTES.MEDICINE_OVERVIEW, params),
+        toPharmacyCart: () => navigate(ROUTES.PHARMACY_CART),
+        toPharmacyCheckout: () => navigate(ROUTES.PHARMACY_CHECKOUT),
+        toPharmacyPaymentSuccess: (params?: { orderId?: string }) =>
+            navigateReplace(ROUTES.PHARMACY_PAYMENT_SUCCESS, params),
+        toTrackOrder: (params?: { orderId?: string }) =>
+            navigate(ROUTES.TRACK_ORDER, params),
+
         toAIHealthAssistant: () => navigate(ROUTES.AI_HEALTH_ASSISTANT),
 
         // ============================================
