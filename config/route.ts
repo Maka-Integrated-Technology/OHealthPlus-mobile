@@ -132,6 +132,8 @@ export const useAppRouter = () => {
             bookingDate?: string;
             bookingTime?: string;
         }) => navigate(ROUTES.ADD_CARD, params),
+        toChatConsultation: (params?: { appointmentId?: string; doctorName?: string }) =>
+            navigate(ROUTES.CHAT_CONSULTATION, params),
         toAppointmentSummary: (params?: { appointmentId?: string }) =>
             navigate(ROUTES.APPOINTMENT_SUMMARY, params),
 

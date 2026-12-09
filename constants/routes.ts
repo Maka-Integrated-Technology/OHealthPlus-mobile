@@ -50,6 +50,7 @@ export const ROUTES = {
     NURSE_SUCCESS: "/screens/appointments/NurseSuccess",
     APPOINTMENT_PAYMENT_METHOD: "/screens/appointments/PaymentMethod",
     ADD_CARD: "/screens/appointments/AddCard",
+    CHAT_CONSULTATION: "/screens/appointments/ChatConsultation",
     APPOINTMENT_SUMMARY: "/screens/appointments/AppointmentSummary",
 
     // ============================================
