@@ -12,7 +12,7 @@ import {
   Image,
   StyleSheet,
   View,
-  ViewToken,
+  type ListViewToken as ViewToken,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 

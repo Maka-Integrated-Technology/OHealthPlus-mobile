@@ -19,6 +19,7 @@ import {
   ScrollView,
   StyleSheet,
   TextInput,
+  type TextInputInstance,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -44,7 +45,7 @@ export default function VerificationScreen() {
   const [code, setCode] = useState<string[]>(Array(CODE_LENGTH).fill(""));
   const [error, setError] = useState("");
   const [resendTimer, setResendTimer] = useState(30);
-  const inputs = useRef<(TextInput | null)[]>([]);
+  const inputs = useRef<(TextInputInstance | null)[]>([]);
 
   const { mutateAsync: verifySignup, isPending: isVerifying } =
     useVerifySignup();
