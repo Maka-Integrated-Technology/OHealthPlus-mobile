@@ -115,7 +115,23 @@ export const useAppRouter = () => {
             navigate(ROUTES.NURSE_PATIENT_DETAILS, params),
         toNurseConfirm: (params?: Record<string, string>) =>
             navigate(ROUTES.NURSE_CONFIRM, params),
+        toNursePayment: () =>
+            navigate(ROUTES.APPOINTMENT_PAYMENT_METHOD, { kind: "nurse" }),
         toNurseSuccess: () => navigateReplace(ROUTES.NURSE_SUCCESS),
+        toAppointmentPaymentMethod: (params?: {
+            professionalId?: string;
+            consultationType?: string;
+            bookingDate?: string;
+            bookingTime?: string;
+            cardLast4?: string;
+        }) => navigate(ROUTES.APPOINTMENT_PAYMENT_METHOD, params),
+        toAddCard: (params?: {
+            kind?: string;
+            professionalId?: string;
+            consultationType?: string;
+            bookingDate?: string;
+            bookingTime?: string;
+        }) => navigate(ROUTES.ADD_CARD, params),
         toAppointmentSummary: (params?: { appointmentId?: string }) =>
             navigate(ROUTES.APPOINTMENT_SUMMARY, params),
 
