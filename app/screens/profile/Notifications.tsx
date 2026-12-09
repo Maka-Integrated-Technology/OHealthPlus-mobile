@@ -114,10 +114,6 @@ export default function NotificationsScreen() {
           <Text weight="regular" style={styles.infoBannerText}>
             Manage how you receive notifications from OHealth+
           </Text>
-          <Text weight="regular" style={styles.localNoteText}>
-            These preferences are saved on this device only and won't sync
-            across devices.
-          </Text>
         </View>
 
         {/* Message notifications section */}
