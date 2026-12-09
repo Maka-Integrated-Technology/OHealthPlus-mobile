@@ -234,6 +234,8 @@ export const useAppRouter = () => {
         toPaymentSuccess: (params?: { plan?: string; amount?: string }) =>
             navigate(ROUTES.PAYMENT_SUCCESS, params),
 
+        toHealthTracker: () => navigate(ROUTES.HEALTH_TRACKER),
+
         // ============================================
         // Profile Navigation (uncomment when routes are added)
         // ============================================

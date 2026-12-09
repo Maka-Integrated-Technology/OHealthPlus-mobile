@@ -129,4 +129,9 @@ export const ROUTES = {
     // USER_PROFILE: '/(profile)/screens/UserProfile',
     // EDIT_PROFILE: '/(profile)/screens/EditProfile',
     // SETTINGS: '/(profile)/screens/Settings',
+
+    // ============================================
+    // Health Tracker Routes
+    // ============================================
+    HEALTH_TRACKER: "/screens/tracker/HealthTracker",
 } as const;
