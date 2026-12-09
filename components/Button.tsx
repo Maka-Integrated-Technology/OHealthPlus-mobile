@@ -1,4 +1,5 @@
 import Colors from "@/constants/Colors";
+import { Ionicons } from "@expo/vector-icons";
 import { authAssets } from "@/features/auth/assets";
 import {
   ActivityIndicator,
@@ -24,7 +25,12 @@ interface CustomButtonProps {
     | "destructive"
     | "textDestructive";
   style?: StyleProp<ViewStyle>;
+  /** "lg" = Figma large CTA (52px high, radius 16). Default keeps the compact button. */
+  size?: "default" | "lg";
   icon?: ImageSourcePropType;
+  /** Figma arrow-narrow-right glyphs: before and/or after the label. */
+  arrowLeft?: boolean;
+  arrowRight?: boolean;
   disabled?: boolean;
   isLoading?: boolean;
   /**
@@ -40,7 +46,10 @@ export default function Button({
   onPress,
   type = "primary",
   style,
+  size = "default",
   icon,
+  arrowLeft = false,
+  arrowRight = false,
   disabled = false,
   isLoading = false,
   loadingText,
@@ -70,6 +79,7 @@ export default function Button({
     if (type === "clear") return "black";
     return Colors.primary;
   };
+  // (getSpinnerColor doubles as the arrow colour: white on filled buttons.)
 
   return (
     <Pressable
@@ -86,6 +96,7 @@ export default function Button({
         type === "applePay" && styles.applePay,
         type === "googlePay" && styles.googlePay,
         type === "destructive" && styles.destructive,
+        size === "lg" && styles.buttonLg,
         style,
         pressed &&
           !isButtonDisabled && { transform: [{ scale: 0.97 }], opacity: 0.8 },
@@ -104,9 +115,15 @@ export default function Button({
         ) : (
           <>
             {icon && <Image source={icon} style={styles.icon} />}
+            {arrowLeft && (
+              <Ionicons name="arrow-forward" size={20} color={getSpinnerColor()} />
+            )}
             <Text weight="medium" style={[styles.text, getTextStyle()]}>
               {children}
             </Text>
+            {arrowRight && (
+              <Ionicons name="arrow-forward" size={20} color={getSpinnerColor()} />
+            )}
           </>
         )}
       </View>
@@ -130,8 +147,10 @@ export function GoogleButton({
         {
           backgroundColor: "#F9FAFB",
           borderColor: "#E5E7EB",
-          borderWidth: 1,
+          borderWidth: 0.5,
           borderRadius: 16,
+          minHeight: 52,
+          paddingVertical: 14,
         },
         style,
       ]}
@@ -157,8 +176,10 @@ export function AppleButton({
         {
           backgroundColor: "#F9FAFB",
           borderColor: "#E5E7EB",
-          borderWidth: 1,
+          borderWidth: 0.5,
           borderRadius: 16,
+          minHeight: 52,
+          paddingVertical: 14,
         },
         style,
       ]}
@@ -174,6 +195,11 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 16,
     borderRadius: 16,
+  },
+  buttonLg: {
+    minHeight: 52,
+    paddingVertical: 16,
+    justifyContent: "center",
   },
   content: {
     flexDirection: "row",
@@ -212,7 +238,7 @@ const styles = StyleSheet.create({
     color: "white",
   },
   clearButtonText: {
-    color: "black",
+    color: "#161A1D",
   },
   primaryButtonText: {
     color: "white",
