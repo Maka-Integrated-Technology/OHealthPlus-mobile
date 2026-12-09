@@ -1,3 +1,5 @@
+import Eye from "@/assets/icons/figma/eye.svg";
+import EyeSlash from "@/assets/icons/figma/eye-slash.svg";
 import Colors from "@/constants/Colors";
 import { authAssets } from "@/features/auth/assets";
 import { Ionicons } from "@expo/vector-icons";
@@ -33,7 +35,7 @@ export function InputField({
   error,
   containerStyle,
   style,
-  placeholderTextColor = "#9CA3AF",
+  placeholderTextColor = "#9DA4AE",
   ...props
 }: InputFieldProps) {
   const [isFocused, setIsFocused] = useState(false);
@@ -69,7 +71,13 @@ export function InputField({
           onPress={onRightIconPress}
           disabled={!onRightIconPress}
         >
-          <Ionicons name={rightIcon} size={24} color="#4D5761" />
+          {rightIcon === "eye-off-outline" ? (
+            <EyeSlash width={24} height={24} color="#4D5761" />
+          ) : rightIcon === "eye-outline" ? (
+            <Eye width={24} height={24} color="#4D5761" />
+          ) : (
+            <Ionicons name={rightIcon} size={24} color="#4D5761" />
+          )}
         </TouchableOpacity>
       )}
     </View>
@@ -82,8 +90,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: Colors.neutral50,
     borderRadius: 16,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    minHeight: 56,
     gap: 12,
     borderWidth: 0.5,
     borderColor: Colors.neutral200,
@@ -92,16 +101,15 @@ const styles = StyleSheet.create({
     borderColor: Colors.primary, // or your primary color
     borderWidth: 1,
   },
-  inputError: {
-    borderColor: Colors.red500,
-  },
+  // Figma: error state has no red border (message only).
+  inputError: {},
   inputIcon: {
     marginRight: 0,
   },
   input: {
     flex: 1,
     height: "100%",
-    color: "black",
+    color: "#4D5761",
     fontSize: 16,
     lineHeight: 19.2,
     letterSpacing: -0.8,

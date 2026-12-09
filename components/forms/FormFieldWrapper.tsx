@@ -50,9 +50,10 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   errorText: {
-    fontSize: 12,
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
     color: Colors.red500,
-    marginTop: 2,
   },
   helperText: {
     fontSize: 12,

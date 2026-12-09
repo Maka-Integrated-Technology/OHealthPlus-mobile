@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
     color: "black",
   },
   placeholderText: {
-    color: "#9CA3AF",
+    color: "#9DA4AE",
   },
   options: {
     marginTop: 6,
