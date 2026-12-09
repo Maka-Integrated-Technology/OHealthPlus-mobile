@@ -41,7 +41,12 @@ export default function EnableLocation() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <BackButton style={{ marginBottom: 0, alignSelf: "flex-start" }} />
+          <View style={styles.headerRow}>
+            <BackButton style={{ marginBottom: 0 }} />
+            <View style={styles.support}>
+              <Ionicons name="headset" size={18} color={Colors.black100} />
+            </View>
+          </View>
           <Text weight="bold" style={styles.title}>
             Find Your Labs
           </Text>
@@ -60,7 +65,7 @@ export default function EnableLocation() {
                 </Text>
               </View>
             </View>
-            <Button onPress={goToLabs}>
+            <Button onPress={goToLabs} style={styles.pill} icon={undefined} arrowLeft={false}>
               Auto-detect My Location
             </Button>
           </View>
@@ -80,7 +85,7 @@ export default function EnableLocation() {
                   name="address"
                   placeholder="Enter delivery address manually"
                 />
-                <Button onPress={() => handleSubmit()} type="secondary">
+                <Button onPress={() => handleSubmit()} style={[styles.pill, styles.pillMuted]}>
                   Search
                 </Button>
               </View>
@@ -99,13 +104,39 @@ const styles = StyleSheet.create({
     gap: 18,
     paddingBottom: 24,
   },
+  headerRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  support: {
+    width: 38,
+    height: 39,
+    borderRadius: 20,
+    backgroundColor: "#F8FAFC",
+    borderWidth: 0.8,
+    borderColor: "rgba(119,119,119,0.1)",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  pill: {
+    height: 40,
+    paddingVertical: 10,
+    borderRadius: 20,
+    backgroundColor: "#2970FF",
+    borderColor: "#2970FF",
+  },
+  pillMuted: {
+    backgroundColor: "#B2CCFF",
+    borderColor: "#B2CCFF",
+  },
   title: {
     fontSize: 20,
     lineHeight: 24,
-    color: Colors.black100,
+    color: "#1F2A37",
   },
   autoDetectCard: {
-    backgroundColor: Colors.homeneutral,
+    backgroundColor: "#F1F5F9",
     borderRadius: 10,
     padding: 20,
     gap: 14,
@@ -144,7 +175,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   manualCard: {
-    backgroundColor: Colors.homeneutral,
+    backgroundColor: "#F1F5F9",
     borderRadius: 10,
     padding: 20,
     gap: 19,
