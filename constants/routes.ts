@@ -36,6 +36,7 @@ export const ROUTES = {
     BOOK_APPOINTMENT: "/screens/appointments/BookAppointment",
     AVAILABLE_PROFESSIONALS: "/screens/appointments/AvailableProfessionals",
     PROFESSIONAL_PROFILE: "/screens/appointments/ProfessionalProfile",
+    NURSE_CARE_CATEGORY: "/screens/appointments/NurseCareCategory",
     SELECT_DATE_TIME: "/screens/appointments/SelectDateTime",
     CONFIRM_APPOINTMENT: "/screens/appointments/ConfirmAppointment",
     APPOINTMENT_CONFIRMED: "/screens/appointments/AppointmentConfirmed",
@@ -43,6 +44,10 @@ export const ROUTES = {
     VIDEO_CONSULTATION_SETUP: "/screens/appointments/VideoConsultationSetup",
     VIDEO_CALL: "/screens/appointments/VideoCall",
     CONSULTATION_COMPLETED: "/screens/appointments/ConsultationCompleted",
+    NURSE_SCHEDULE: "/screens/appointments/NurseSchedule",
+    NURSE_PATIENT_DETAILS: "/screens/appointments/NursePatientDetails",
+    NURSE_CONFIRM: "/screens/appointments/NurseConfirm",
+    NURSE_SUCCESS: "/screens/appointments/NurseSuccess",
     APPOINTMENT_SUMMARY: "/screens/appointments/AppointmentSummary",
 
     // ============================================

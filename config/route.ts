@@ -86,6 +86,8 @@ export const useAppRouter = () => {
         /** Kept original (misspelled) name for call-site compatibility. */
         toAvailabeleProfessionals: (params?: { specialityId?: string; specialityName?: string }) =>
             navigate(ROUTES.AVAILABLE_PROFESSIONALS, params),
+        toNurseCareCategory: (params?: { specialityId?: string; specialityName?: string }) =>
+            navigate(ROUTES.NURSE_CARE_CATEGORY, params),
         toProfessionalProfile: (params?: { professionalId?: string }) =>
             navigate(ROUTES.PROFESSIONAL_PROFILE, params),
         toSelectDateTime: (params?: { professionalId?: string; consultationType?: string }) =>
@@ -107,6 +109,13 @@ export const useAppRouter = () => {
             navigate(ROUTES.VIDEO_CALL, params),
         toConsultationCompleted: (params?: { doctorName?: string; appointmentId?: string }) =>
             navigate(ROUTES.CONSULTATION_COMPLETED, params),
+        toNurseSchedule: (params?: { professionalId?: string }) =>
+            navigate(ROUTES.NURSE_SCHEDULE, params),
+        toNursePatientDetails: (params?: Record<string, string>) =>
+            navigate(ROUTES.NURSE_PATIENT_DETAILS, params),
+        toNurseConfirm: (params?: Record<string, string>) =>
+            navigate(ROUTES.NURSE_CONFIRM, params),
+        toNurseSuccess: () => navigateReplace(ROUTES.NURSE_SUCCESS),
         toAppointmentSummary: (params?: { appointmentId?: string }) =>
             navigate(ROUTES.APPOINTMENT_SUMMARY, params),
 
