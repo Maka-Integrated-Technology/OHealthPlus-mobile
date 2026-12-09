@@ -1,5 +1,5 @@
 import { useAppRouter } from "@/config/route";
-import { Ionicons } from "@expo/vector-icons";
+import ArrowLeft from "@/assets/icons/figma/arrow-left.svg";
 import React from "react";
 import {
   Pressable,
@@ -30,7 +30,7 @@ export function BackButton({ style, onPress, ...props }: BackButtonProps) {
       style={[styles.backButton, style]}
       onPress={onPress ?? handleBack}
     >
-      <Ionicons name="chevron-back" size={20} color="black" />
+      <ArrowLeft width={16} height={16} color="#161A1D" />
     </Pressable>
   );
 }

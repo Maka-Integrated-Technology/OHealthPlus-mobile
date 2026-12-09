@@ -11,8 +11,8 @@ import {
 
 // ── Variant maps ──────────────────────────────────────────────────────────────
 
-type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl";
-type AvatarRounded = "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "full";
+type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl";
+type AvatarRounded = "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full";
 
 const SIZE_MAP: Record<AvatarSize, number> = {
   xs: 24,
@@ -23,6 +23,7 @@ const SIZE_MAP: Record<AvatarSize, number> = {
   "2xl": 64,
   "3xl": 72,
   "4xl": 80,
+  "5xl": 120,
 };
 
 const TEXT_SIZE_MAP: Record<AvatarSize, number> = {
@@ -34,6 +35,7 @@ const TEXT_SIZE_MAP: Record<AvatarSize, number> = {
   "2xl": 20,
   "3xl": 24,
   "4xl": 28,
+  "5xl": 36,
 };
 
 function getRadius(rounded: AvatarRounded, size: number): number {
@@ -50,6 +52,8 @@ function getRadius(rounded: AvatarRounded, size: number): number {
       return 16;
     case "2xl":
       return 20;
+    case "3xl":
+      return 40;
     case "full":
       return size / 2;
   }
