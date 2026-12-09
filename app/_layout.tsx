@@ -2,15 +2,10 @@ import { useColorScheme } from "@/components/useColorScheme";
 import { configureGoogleSignIn } from "@/config/googleSignIn";
 import { queryClient } from "@/config/queryClient";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
-import {
-  DarkTheme,
-  DefaultTheme,
-  ThemeProvider,
-} from "@react-navigation/native";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
-import * as NavigationBar from "expo-navigation-bar";
-import { Stack } from "expo-router";
+import { NavigationBar } from "expo-navigation-bar";
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { Platform } from "react-native";
@@ -35,8 +30,9 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (Platform.OS === "android") {
-      NavigationBar.setBackgroundColorAsync("#ffffff");
-      NavigationBar.setButtonStyleAsync("dark");
+      // Edge-to-edge is always on: the bar background is transparent, so only
+      // the button style can be set. "light" = light bar with dark buttons.
+      NavigationBar.setStyle("light");
     }
   }, []);
 

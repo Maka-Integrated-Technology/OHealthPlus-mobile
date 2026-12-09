@@ -6,7 +6,7 @@ import {
   TestsAndMedsIcon,
 } from "@/components/TabIcons";
 import Colors from "@/constants/Colors";
-import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
+import type { BottomTabBarProps } from "expo-router/tabs";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
@@ -58,7 +58,11 @@ function AnimatedTabItem({
   return <Animated.View style={animatedStyle}>{children}</Animated.View>;
 }
 
-export function CustomTabBar({ state, navigation }: BottomTabBarProps) {
+export function CustomTabBar({
+  state,
+  emitter,
+  navigateToTab,
+}: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
 
   return (
@@ -84,14 +88,14 @@ export function CustomTabBar({ state, navigation }: BottomTabBarProps) {
           const Icon = iconMap[route.name as IconName];
 
           const onPress = () => {
-            const event = navigation.emit({
+            const event = emitter.emit({
               type: "tabPress",
               target: route.key,
               canPreventDefault: true,
             });
 
             if (!isFocused && !event.defaultPrevented) {
-              navigation.navigate(route.name);
+              navigateToTab(route.key);
             }
           };
 
