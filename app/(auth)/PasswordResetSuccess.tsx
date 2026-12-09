@@ -20,9 +20,9 @@ export default function PasswordResetSuccessScreen() {
         </View>
 
         <View style={styles.textWrapper}>
-          <Text weight="bold" style={styles.title}>Password Reset</Text>
+          <Text weight="semibold" style={styles.title}>Password Reset</Text>
           <Text style={styles.subtitle}>
-            You can now go ahead and sign in to your OHealth account.
+            You can now go ahead and sign in to your OHealth+ account.
           </Text>
         </View>
       </View>

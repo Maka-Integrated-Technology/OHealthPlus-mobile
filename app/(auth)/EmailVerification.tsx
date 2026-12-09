@@ -44,7 +44,8 @@ export default function VerificationScreen() {
 
   const [code, setCode] = useState<string[]>(Array(CODE_LENGTH).fill(""));
   const [error, setError] = useState("");
-  const [resendTimer, setResendTimer] = useState(30);
+  const [focused, setFocused] = useState<number | null>(null);
+  const [resendTimer, setResendTimer] = useState(120);
   const inputs = useRef<(TextInputInstance | null)[]>([]);
 
   const { mutateAsync: verifySignup, isPending: isVerifying } =
@@ -116,7 +117,7 @@ export default function VerificationScreen() {
         // Re-send the signup verification email
         await resendVerification(email ?? "");
       }
-      setResendTimer(30);
+      setResendTimer(120);
       setCode(Array(CODE_LENGTH).fill(""));
       inputs.current[0]?.focus();
     } catch (err) {
@@ -145,13 +146,11 @@ export default function VerificationScreen() {
         <BackButton onPress={() => router.back()} />
 
         <View style={styles.header}>
-          <Text weight="bold" style={styles.title}>
+          <Text weight="semibold" style={styles.title}>
             Enter Verification Code
           </Text>
           <Text style={styles.subtitle}>
-            Enter the{" "}
-            {mode === "reset" ? "password reset" : "verification"} code sent to
-            your email{maskedEmail ? ` ${maskedEmail}` : ""}.
+            Enter the verification code sent via email to your mail.
           </Text>
         </View>
 
@@ -162,9 +161,13 @@ export default function VerificationScreen() {
               ref={(el) => {
                 inputs.current[i] = el;
               }}
+              placeholder="-"
+              placeholderTextColor="#A1A1AA"
+              onFocus={() => setFocused(i)}
+              onBlur={() => setFocused((f) => (f === i ? null : f))}
               style={[
                 styles.codeBox,
-                digit ? styles.codeBoxFilled : null,
+                focused === i ? styles.codeBoxFocused : null,
                 error ? styles.codeBoxError : null,
               ]}
               value={digit}
@@ -183,6 +186,8 @@ export default function VerificationScreen() {
           onPress={handleVerify}
           disabled={isVerifying}
           style={styles.button}
+          size="lg"
+          arrowLeft
         >
           {isVerifying ? "Verifying…" : "Verify"}
         </Button>
@@ -196,7 +201,7 @@ export default function VerificationScreen() {
                 resendTimer > 0 && styles.resendDisabled,
               ]}
             >
-              {resendTimer > 0 ? `Resend in ${resendTimer}s` : "Resend Code"}
+              {resendTimer > 0 ? `${resendTimer}s` : "Resend Code"}
             </Text>
           </TouchableOpacity>
         </View>
@@ -232,7 +237,7 @@ const styles = StyleSheet.create({
   },
   codeRow: {
     flexDirection: "row",
-    gap: 10,
+    gap: 8,
     justifyContent: "center",
     marginBottom: 16,
     marginTop: 11,
@@ -240,31 +245,28 @@ const styles = StyleSheet.create({
   codeBox: {
     flex: 1,
     aspectRatio: 1,
-    maxWidth: 52,
-    height: 52,
     borderRadius: 16,
     borderWidth: 0.5,
     borderColor: Colors.neutral200,
     backgroundColor: Colors.neutral50,
     textAlign: "center",
     textAlignVertical: "center",
-    fontFamily: "Inter",
+    fontFamily: "Inter-SemiBold",
     fontSize: 20,
-    fontWeight: "600",
-    color: Colors.black200,
-    lineHeight: 20,
+    color: "#1A1A1A",
+    lineHeight: 24,
     letterSpacing: -0.8,
-    paddingVertical: 14,
-    paddingHorizontal: 8,
+    paddingVertical: 0,
+    paddingHorizontal: 0,
   },
-  codeBoxFilled: {
+  codeBoxFocused: {
     borderColor: Colors.primary,
-    backgroundColor: Colors.lightBlue,
+    borderWidth: 1,
   },
   codeBoxError: {
     borderColor: Colors.red500,
   },
-  errorText: { fontSize: 13, color: Colors.red500, marginBottom: 8 },
+  errorText: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: Colors.red500, marginBottom: 8 },
   resendRow: {
     flexDirection: "row",
     justifyContent: "center",
@@ -273,23 +275,21 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   resendLabel: {
-    fontFamily: "Inter",
+    fontFamily: "Inter-Regular",
     fontSize: 14,
-    color: Colors.neutral600,
-    fontWeight: "400",
+    color: "#6C737F",
     lineHeight: 16.8,
     letterSpacing: -0.5,
     textAlign: "center",
   },
   resendText: {
-    fontFamily: "OpenSans-Regular",
+    fontFamily: "Inter-Regular",
     fontSize: 14,
     color: Colors.primary,
-    fontWeight: "400",
-    lineHeight: 14,
+    lineHeight: 16.8,
     letterSpacing: -0.5,
     textAlign: "center",
   },
-  resendDisabled: { color: Colors.neutral600 },
+  resendDisabled: { color: "#6C737F" },
   button: {},
 });
