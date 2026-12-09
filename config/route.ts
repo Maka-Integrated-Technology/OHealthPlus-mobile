@@ -187,6 +187,8 @@ export const useAppRouter = () => {
         toChangePassword: () => navigate(ROUTES.CHANGE_PASSWORD),
         toNotifications: () => navigate(ROUTES.NOTIFICATIONS),
         toTermsAndConditions: () => navigate(ROUTES.TERMS_AND_CONDITIONS),
+        toLanguage: () => navigate(ROUTES.LANGUAGE),
+        toHelp: () => navigate(ROUTES.HELP),
         toPrivacyPolicy: () => navigate(ROUTES.PRIVACY_POLICY),
 
         // ============================================

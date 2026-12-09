@@ -96,6 +96,8 @@ export const ROUTES = {
     NOTIFICATIONS: "/screens/profile/Notifications",
     TERMS_AND_CONDITIONS: "/screens/profile/TermsAndConditions",
     PRIVACY_POLICY: "/screens/profile/PrivacyPolicy",
+    LANGUAGE: "/screens/profile/Language",
+    HELP: "/screens/profile/Help",
 
     // ============================================
     // Medical Records Routes
