@@ -25,7 +25,7 @@ export const OnboardingContent = ({
             <View style={styles.textContainer}>
 
                 {/*Onboard title */}
-                <Text weight="bold" style={[styles.title1]} >{title1}</Text>
+                <Text weight="semibold" style={[styles.title1]} >{title1}</Text>
 
 
                 {/*Onboard description */}
@@ -60,8 +60,8 @@ export const OnboardingContent = ({
                 </View>
             </View>
 
-            <Button onPress={onNext} style={styles.button}>
-                {currentIndex === 0 ? "Start" : currentIndex === 2 ? "Get Started" : "Next"}
+            <Button onPress={onNext} style={styles.button} size="lg" arrowLeft>
+                Get Started
             </Button>
         </View>
     );
@@ -79,40 +79,46 @@ const styles = StyleSheet.create({
         width: '100%',
     },
     title1: {
-        fontSize: 28,
+        fontSize: 26,
+        lineHeight: 28.6,
+        letterSpacing: -0.8,
+        color: "#161A1D",
         marginBottom: 4,
         textAlign: "left",
         // fontWeight: '700',
     },
     title: {
         fontSize: 16,
+        lineHeight: 19.2,
+        letterSpacing: -0.8,
         marginBottom: 10,
         textAlign: "left",
-        color: '#666',
+        color: '#4D5761',
     },
     descriptionContainer: {
-        gap: 8,
+        gap: 6,
         marginTop: 12,
     },
     descriptionItem: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 12,
+        gap: 8,
     },
     icon: {
-        width: 48,
-        height: 48,
+        width: 38,
+        height: 38,
         resizeMode: 'contain',
     },
     description: {
         fontSize: 16,
-        color: '#666',
+        lineHeight: 19.2,
+        letterSpacing: -0.8,
+        color: '#4D5761',
         flex: 1,
     },
     button: {
         width: "100%",
         marginTop: 20,
-        borderRadius: 18
     },
     dotsContainer: {
         alignItems: "center",
@@ -123,16 +129,13 @@ const styles = StyleSheet.create({
         gap: 4,
     },
     dot: {
-        backgroundColor: Colors.primary,
-        opacity: 0.3,
-        height: 10,
-        width: 10,
-        borderRadius: 5,
+        backgroundColor: "#D1E0FF",
+        height: 8,
+        width: 8,
+        borderRadius: 3,
     },
     activeDot: {
         backgroundColor: Colors.primary,
-        width: 20,
-        opacity: 1.0,
-        borderRadius: 12
+        width: 16,
     },
 });

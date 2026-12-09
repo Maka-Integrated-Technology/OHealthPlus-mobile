@@ -38,6 +38,8 @@ export default function AuthModal({
           <View style={styles.buttonContainer}>
             <Button
               style={{ width: "100%" }}
+              size="lg"
+              arrowLeft
               onPress={() => {
                 createAccount();
                 handleClose();
@@ -48,6 +50,8 @@ export default function AuthModal({
             <Button
               type="secondary"
               style={{ width: "100%" }}
+              size="lg"
+              arrowLeft
               onPress={() => {
                 signIn();
                 handleClose();

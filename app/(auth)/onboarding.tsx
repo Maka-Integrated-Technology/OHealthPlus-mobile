@@ -1,3 +1,4 @@
+import BrandLogo from "@/components/BrandLogo";
 import { Text } from "@/components/Text";
 import AuthModal from "@/features/auth/components/AuthModal";
 import { OnboardingContent } from "@/features/auth/components/onboardComponent";
@@ -34,8 +35,7 @@ export default function TabTwoScreen() {
   const onViewableItemsChanged = useCallback(
     ({ viewableItems }: { viewableItems: ViewToken[] }) => {
       if (viewableItems.length > 0) {
-        console.log(viewableItems);
-        setCurrentIndex(viewableItems[0].index ?? 0);
+          setCurrentIndex(viewableItems[0].index ?? 0);
       }
     },
     [], // Empty dependency array - function never changes
@@ -63,24 +63,8 @@ export default function TabTwoScreen() {
   return (
     <SafeAreaView style={styles.container}>
       {/*image header */}
-      <View
-        style={{
-          position: "absolute",
-          top: 40,
-          flexDirection: "row",
-          alignItems: "center",
-          gap: 5,
-        }}
-      >
-        <Image
-          style={{ width: 28, resizeMode: "contain" }}
-          source={require("@/assets/icons/logo.png")}
-        />
-        <View>
-          <Text style={{ fontSize: 24 }} weight="bold">
-            OHealth
-          </Text>
-        </View>
+      <View style={{ position: "absolute", top: 78 - 20, alignSelf: "center", zIndex: 2 }}>
+        <BrandLogo />
       </View>
 
       {/*Onboarding Image slider */}
@@ -134,7 +118,6 @@ const styles = StyleSheet.create({
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "flex-end",
-    borderWidth: 8,
   },
   onboardImageContainer: {
     width: screenWidth * 1, // matches your 90% container width
