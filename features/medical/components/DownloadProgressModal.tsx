@@ -87,7 +87,7 @@ export function DownloadProgressModal({
             </Text>
           </View>
 
-          <Button type="secondary" onPress={onCancel} style={styles.cancelButton}>
+          <Button size="lg" type="secondary" onPress={onCancel} style={styles.cancelButton}>
             Cancel Download
           </Button>
         </View>
