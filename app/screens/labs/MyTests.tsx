@@ -126,7 +126,7 @@ export default function MyTests() {
                 <Ionicons
                   name="cloud-upload-outline"
                   size={22}
-                  color="#039855"
+                  color="#0F766E"
                 />
               </View>
               <Text weight="semibold" style={styles.uploadTitle}>
@@ -145,8 +145,6 @@ export default function MyTests() {
 
 const styles = StyleSheet.create({
   header: {
-    borderBottomWidth: 1,
-    borderColor: Colors.homeneutral,
     paddingTop: 8,
     paddingBottom: 12,
     marginTop: 12,
@@ -162,8 +160,8 @@ const styles = StyleSheet.create({
   },
   tabs: {
     flexDirection: "row",
-    backgroundColor: Colors.beige,
-    borderRadius: 999,
+    backgroundColor: "#F1F5F9",
+    borderRadius: 20,
     marginBottom: 20,
     padding: 4,
     gap: 8,
@@ -174,26 +172,30 @@ const styles = StyleSheet.create({
     top: 4,
     bottom: 4,
     backgroundColor: Colors.white,
-    borderRadius: 999,
+    borderRadius: 16,
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    shadowOffset: { width: 0, height: 1 },
+    elevation: 2,
   },
   tab: {
     flex: 1,
-    paddingVertical: 10.5,
+    paddingVertical: 8,
     paddingHorizontal: 16,
-    borderRadius: 999,
+    borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
     zIndex: 1,
   },
   tabText: {
-    fontSize: 16,
-    lineHeight: 19.2,
-    letterSpacing: -0.8,
-    color: Colors.black400,
+    fontSize: 14,
+    lineHeight: 20,
+    color: "#64748B",
     textAlign: "center",
   },
   tabTextActive: {
-    color: Colors.black200,
+    color: "#0F172A",
   },
   content: {
     gap: 16,
@@ -217,7 +219,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 999,
-    backgroundColor: "rgba(3,152,85,0.1)",
+    backgroundColor: "rgba(15,118,110,0.1)",
     alignItems: "center",
     justifyContent: "center",
   },

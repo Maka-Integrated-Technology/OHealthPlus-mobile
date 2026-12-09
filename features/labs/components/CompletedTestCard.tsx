@@ -1,4 +1,4 @@
-import Button from "@/components/Button";
+import Pressable from "@/components/Pressable";
 import { Text } from "@/components/Text";
 import Colors from "@/constants/Colors";
 import { StyleSheet, View } from "react-native";
@@ -25,9 +25,11 @@ export default function CompletedTestCard({
         {test.completedDateLabel}
       </Text>
 
-      <Button type="clear" onPress={onViewResults} style={styles.viewButton}>
-        View Results
-      </Button>
+      <Pressable onPress={onViewResults} style={styles.viewButton}>
+        <Text weight="semibold" style={styles.viewText}>
+          View Results
+        </Text>
+      </Pressable>
     </View>
   );
 }
@@ -42,22 +44,28 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 16,
-    lineHeight: 24,
-    color: Colors.black100,
+    lineHeight: 28,
+    color: "#1F2A37",
   },
   labName: {
     fontSize: 14,
     lineHeight: 20,
-    color: Colors.lightGray2,
+    color: "#4D5761",
   },
   completedLabel: {
     fontSize: 14,
     lineHeight: 20,
-    color: Colors.lightGray2,
-    marginBottom: 8,
+    color: "#6C737F",
+    marginTop: 8,
   },
   viewButton: {
-    borderColor: Colors.neutral200,
-    borderRadius: 999,
+    marginTop: 16,
+    height: 39,
+    borderWidth: 1.276,
+    borderColor: "#E2E8F0",
+    borderRadius: 20,
+    alignItems: "center",
+    justifyContent: "center",
   },
+  viewText: { fontSize: 14, lineHeight: 20, color: "#1F2A37" },
 });

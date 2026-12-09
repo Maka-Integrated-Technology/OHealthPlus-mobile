@@ -36,7 +36,7 @@ export default function TestResultDetail() {
         contentContainerStyle={styles.content}
       >
         <View style={styles.titleCard}>
-          <Text weight="bold" style={styles.title}>
+          <Text weight="semibold" style={styles.title}>
             {test.testName}
           </Text>
           <Text weight="regular" style={styles.subtitle}>
@@ -54,7 +54,7 @@ export default function TestResultDetail() {
                 {result.normalRangeLabel}
               </Text>
             </View>
-            <Text weight="bold" style={styles.resultValue}>
+            <Text weight="semibold" style={styles.resultValue}>
               {result.value}
             </Text>
           </View>
@@ -87,8 +87,6 @@ export default function TestResultDetail() {
 
 const styles = StyleSheet.create({
   header: {
-    borderBottomWidth: 1,
-    borderColor: Colors.homeneutral,
     paddingTop: 8,
     paddingBottom: 12,
     marginTop: 12,
@@ -114,20 +112,21 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   titleCard: {
-    backgroundColor: Colors.lightBlue2,
+    backgroundColor: "#EFF4FF",
     borderRadius: 12,
     padding: 16,
     gap: 4,
   },
   title: {
     fontSize: 18,
-    lineHeight: 24,
-    color: Colors.black100,
+    lineHeight: 28,
+    color: "#1F2A37",
   },
   subtitle: {
     fontSize: 14,
-    lineHeight: 20,
-    color: Colors.lightGray2,
+    lineHeight: 24,
+    fontFamily: "Inter-Medium",
+    color: "#4D5761",
   },
   resultRow: {
     flexDirection: "row",
@@ -163,13 +162,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
-    borderWidth: 1,
-    borderColor: Colors.neutral200,
-    borderRadius: 999,
+    borderWidth: 1.276,
+    borderColor: "#E2E8F0",
+    borderRadius: 12,
     paddingVertical: 14,
   },
   downloadText: {
     fontSize: 16,
-    color: Colors.black100,
+    lineHeight: 24,
+    color: "#0F172A",
   },
 });

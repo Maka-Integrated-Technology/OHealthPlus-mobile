@@ -12,11 +12,12 @@ export default function UpcomingTestCard({ test }: UpcomingTestCardProps) {
   return (
     <View style={styles.card}>
       <View style={styles.headerRow}>
-        <Text weight="bold" style={styles.title}>
+        <Text weight="bold" style={[styles.title, { fontFamily: "Inter-Bold" }]}>
           {test.testName}
         </Text>
         <View style={styles.badge}>
-          <Text weight="semibold" style={styles.badgeText}>
+          <Ionicons name="time-outline" size={14} color="#1447E6" />
+          <Text weight="bold" style={styles.badgeText}>
             {test.daysAwayLabel}
           </Text>
         </View>
@@ -50,6 +51,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 16,
     gap: 4,
+    minHeight: 154,
   },
   headerRow: {
     flexDirection: "row",
@@ -59,11 +61,14 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 16,
-    lineHeight: 24,
-    color: Colors.black100,
+    lineHeight: 28,
+    color: "#1F2A37",
   },
   badge: {
-    backgroundColor: Colors.lightBlue,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    backgroundColor: "#DBEAFE",
     borderRadius: 999,
     paddingVertical: 4,
     paddingHorizontal: 10,
@@ -71,23 +76,22 @@ const styles = StyleSheet.create({
   badgeText: {
     fontSize: 12,
     lineHeight: 16,
-    color: Colors.primary,
+    color: "#1447E6",
   },
   labName: {
     fontSize: 14,
     lineHeight: 20,
-    color: Colors.lightGray2,
+    color: "#4D5761",
   },
   dateTimeRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 16,
-    backgroundColor: Colors.homeneutral,
-    borderRadius: 8,
-    paddingVertical: 10,
+    backgroundColor: "rgba(241,245,249,0.5)",
+    borderRadius: 20,
+    paddingVertical: 12,
     paddingHorizontal: 12,
-    marginTop: 12,
-    alignSelf: "flex-start",
+    marginTop: 20,
   },
   dateTimeItem: {
     flexDirection: "row",
@@ -95,8 +99,8 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   dateTimeText: {
-    fontSize: 13,
-    lineHeight: 18,
-    color: Colors.black300,
+    fontSize: 14,
+    lineHeight: 20,
+    color: "#1F2A37",
   },
 });
