@@ -98,6 +98,9 @@ export const ROUTES = {
     SUBSCRIPTION: "/(paywall)/screens/Subscription",
     UPGRADE_PLAN: "/(paywall)/screens/UpgradePlan",
     PAYMENT_SUCCESS: "/(paywall)/screens/PaymentSuccess",
+    PREMIUM_PAYWALL: "/(paywall)/screens/Paywall",
+    AI_PAYWALL: "/(paywall)/screens/AIPaywall",
+    MY_SUBSCRIPTION: "/(paywall)/screens/MySubscription",
 
     // ============================================
     // Profile Routes (add when needed)

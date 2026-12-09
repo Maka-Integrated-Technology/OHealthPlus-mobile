@@ -183,7 +183,11 @@ export const useAppRouter = () => {
         // Paywall Navigation
         // ============================================
         toSubscription: () => navigate(ROUTES.SUBSCRIPTION),
-        toUpgradePlan: () => navigate(ROUTES.UPGRADE_PLAN),
+        toUpgradePlan: (params?: { plan?: string; cycle?: string }) =>
+            navigate(ROUTES.UPGRADE_PLAN, params),
+        toPaywall: () => navigate(ROUTES.PREMIUM_PAYWALL),
+        toAIPaywall: () => navigate(ROUTES.AI_PAYWALL),
+        toMySubscription: () => navigate(ROUTES.MY_SUBSCRIPTION),
         toPaymentSuccess: (params?: { plan?: string; amount?: string }) =>
             navigate(ROUTES.PAYMENT_SUCCESS, params),
 
