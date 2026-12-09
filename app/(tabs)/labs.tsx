@@ -3,9 +3,9 @@ import Screen from "@/components/Screen";
 import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import { Alert, ScrollView, StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 
 export default function TestsAndMeds() {
   const router = useAppRouter();
@@ -30,13 +30,15 @@ export default function TestsAndMeds() {
           onPress={() => router.toLabEnableLocation({ next: "laboratory" })}
         >
           <LinearGradient
-            colors={["#3B5FE3", "#7CA0FA"]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
+            colors={["#4668AB", "#5087F5"]}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
             style={styles.card}
           >
+            <View style={[styles.circleBig, { backgroundColor: "rgba(132,173,255,0.2)" }]} />
+            <View style={[styles.circleSmall, { backgroundColor: "rgba(132,173,255,0.2)" }]} />
             <View style={styles.cardIcon}>
-              <Ionicons name="flask-outline" size={22} color="#fff" />
+              <Ionicons name="flask-outline" size={20} color="#fff" />
             </View>
             <Text weight="bold" style={styles.cardTitle}>
               Laboratory
@@ -49,23 +51,23 @@ export default function TestsAndMeds() {
         </Pressable>
 
         <Pressable
-          onPress={() =>
-            Alert.alert("Coming soon", "Pharmacy delivery is coming soon.")
-          }
+          onPress={() => router.toFindPharmacy()}
         >
           <LinearGradient
-            colors={["#059669", "#4ADE80"]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
+            colors={["#009966", "#00BBA7"]}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
             style={styles.card}
           >
+            <View style={[styles.circleBig, { backgroundColor: "rgba(255,255,255,0.1)" }]} />
+            <View style={[styles.circleSmall, { backgroundColor: "rgba(255,255,255,0.1)" }]} />
             <View style={styles.cardIcon}>
-              <Ionicons name="bandage-outline" size={22} color="#fff" />
+              <MaterialCommunityIcons name="pill" size={20} color="#fff" />
             </View>
             <Text weight="bold" style={styles.cardTitle}>
               Pharmacy
             </Text>
-            <Text weight="regular" style={styles.cardDescription}>
+            <Text weight="regular" style={[styles.cardDescription, { color: "#D0FAE5" }]}>
               Browse medications, redeem prescriptions, refill treatments,
               and get your medicines delivered safely to your doorstep.
             </Text>
@@ -79,44 +81,67 @@ export default function TestsAndMeds() {
 const styles = StyleSheet.create({
   content: {
     paddingTop: 16,
-    paddingBottom: 24,
-    gap: 20,
+    paddingBottom: 140,
+    gap: 31,
   },
   intro: {
-    gap: 8,
+    gap: 10,
+    maxWidth: 295,
   },
   title: {
-    fontSize: 24,
-    lineHeight: 30,
-    color: Colors.black100,
+    fontSize: 20,
+    lineHeight: 24,
+    color: "#1F2A37",
   },
   description: {
-    fontSize: 14,
-    lineHeight: 21,
-    color: Colors.lightGray2,
+    fontSize: 13,
+    lineHeight: 19.5,
+    color: "#020202",
   },
   card: {
-    borderRadius: 16,
-    padding: 20,
-    gap: 12,
+    borderRadius: 10,
+    paddingTop: 16,
+    paddingRight: 16,
+    paddingBottom: 20,
+    paddingLeft: 20,
+    minHeight: 177,
     overflow: "hidden",
+  },
+  circleBig: {
+    position: "absolute",
+    top: -26,
+    right: -10,
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+  },
+  circleSmall: {
+    position: "absolute",
+    top: 6,
+    right: 56,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
   },
   cardIcon: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "rgba(255,255,255,0.25)",
+    backgroundColor: "rgba(255,255,255,0.2)",
     alignItems: "center",
     justifyContent: "center",
   },
   cardTitle: {
     fontSize: 18,
-    lineHeight: 24,
+    lineHeight: 28,
     color: "#fff",
+    paddingTop: 12,
   },
   cardDescription: {
-    fontSize: 14,
-    lineHeight: 21,
-    color: "rgba(255,255,255,0.9)",
+    fontSize: 12,
+    lineHeight: 19.5,
+    fontFamily: "Inter-Medium",
+    color: "rgba(255,255,255,0.8)",
+    paddingTop: 2,
   },
 });
