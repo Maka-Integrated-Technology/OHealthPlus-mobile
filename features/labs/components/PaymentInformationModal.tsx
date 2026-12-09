@@ -1,4 +1,4 @@
-import Button from "@/components/Button";
+import Button from "@/features/labs/components/LabButton";
 import { FormInputField } from "@/components/forms";
 import { Text } from "@/components/Text";
 import Colors from "@/constants/Colors";

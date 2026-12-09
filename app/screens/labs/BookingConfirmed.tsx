@@ -1,4 +1,4 @@
-import Button from "@/components/Button";
+import Button from "@/features/labs/components/LabButton";
 import Screen from "@/components/Screen";
 import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
