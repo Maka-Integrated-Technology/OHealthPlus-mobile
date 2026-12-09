@@ -106,7 +106,7 @@ export default function UpdateGeneralInformationScreen() {
               </ScrollView>
 
               <View style={styles.footer}>
-                <Button onPress={() => handleSubmit()} disabled={isSubmitting}>
+                <Button size="lg" onPress={() => handleSubmit()} disabled={isSubmitting}>
                   {isSubmitting ? "Updating…" : "Update Information"}
                 </Button>
               </View>

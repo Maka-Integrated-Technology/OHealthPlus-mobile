@@ -32,7 +32,7 @@ export function ConditionCard({
         hitSlop={8}
         style={styles.deleteButton}
       >
-        <Ionicons name="trash-outline" size={20} color={Colors.red500} />
+        <Ionicons name="trash-outline" size={24} color={Colors.red500} />
       </TouchableOpacity>
     </View>
   );
@@ -42,12 +42,12 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: Colors.lightBeige,
+    backgroundColor: "#FAFAFA",
     borderWidth: 1,
     borderColor: Colors.homeneutral,
     borderRadius: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    padding: 16,
+    minHeight: 71,
     gap: 12,
   },
   info: {
@@ -55,15 +55,16 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   name: {
-    fontSize: 15,
-    lineHeight: 18,
-    letterSpacing: -0.3,
-    color: Colors.black300,
+    fontSize: 16,
+    lineHeight: 17.6,
+    letterSpacing: -0.8,
+    color: "#1A1A1A",
   },
   date: {
-    fontSize: 12,
-    lineHeight: 16,
-    color: Colors.neutral,
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#4D5761",
   },
   deleteButton: {
     padding: 4,

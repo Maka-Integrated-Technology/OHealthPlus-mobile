@@ -103,7 +103,7 @@ export default function AddHealthConditionScreen() {
       </ScrollView>
 
       <View style={styles.footer}>
-        <Button onPress={handleSave} disabled={isPending}>
+        <Button size="lg" onPress={handleSave} disabled={isPending}>
           {isPending ? "Saving…" : "Save Condition"}
         </Button>
       </View>

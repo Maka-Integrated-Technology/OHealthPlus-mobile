@@ -115,7 +115,7 @@ export default function LabResultDetailScreen() {
           </ScrollView>
 
           <View style={styles.footer}>
-            <Button onPress={() => Alert.alert("View Full Report", "Coming soon")}>
+            <Button size="lg" onPress={() => Alert.alert("View Full Report", "Coming soon")}>
               View Full Report
             </Button>
           </View>

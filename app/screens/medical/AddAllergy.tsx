@@ -97,7 +97,7 @@ export default function AddAllergyScreen() {
               </ScrollView>
 
               <View style={styles.footer}>
-                <Button onPress={() => handleSubmit()} disabled={isSubmitting}>
+                <Button size="lg" onPress={() => handleSubmit()} disabled={isSubmitting}>
                   {isSubmitting ? "Adding…" : "Add Allergy"}
                 </Button>
               </View>
