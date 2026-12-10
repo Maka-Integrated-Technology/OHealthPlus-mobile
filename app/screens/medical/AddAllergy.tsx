@@ -2,6 +2,7 @@ import Button from "@/components/Button";
 import DetailHeader from "@/components/DetailHeader";
 import { FormInputField, FormSelectField } from "@/components/forms";
 import Screen from "@/components/Screen";
+import { medicalInputContainer, medicalInputText, medicalLabel } from "@/features/medical/formStyles";
 import { useAppRouter } from "@/config/route";
 import { useAddAllergy } from "@/features/medical/hooks/useMedical";
 import {
@@ -77,6 +78,7 @@ export default function AddAllergyScreen() {
                   name="type"
                   label="Allergy Type"
                   placeholder="Select allergy type"
+                  labelStyle={medicalLabel}
                   options={typeOptions}
                 />
                 <FormInputField
@@ -87,11 +89,16 @@ export default function AddAllergyScreen() {
                       ? "e.g. Diclofenac"
                       : "e.g. Beans"
                   }
+                  labelStyle={medicalLabel}
+                  containerStyle={medicalInputContainer}
+                  style={medicalInputText}
+                  placeholderTextColor="#6C737F"
                 />
                 <FormSelectField
                   name="severity"
                   label="Select Allergy Severity"
                   placeholder="Select severity"
+                  labelStyle={medicalLabel}
                   options={severityOptions}
                 />
               </ScrollView>
@@ -116,7 +123,7 @@ const styles = StyleSheet.create({
   content: {
     paddingTop: 24,
     paddingBottom: 24,
-    gap: 16,
+    gap: 20,
   },
   footer: {
     paddingVertical: 16,
