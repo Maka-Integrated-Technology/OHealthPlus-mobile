@@ -1,3 +1,4 @@
+import ChevronRight from "@/assets/icons/figma/chevron-right.svg";
 import RowFile from "@/assets/icons/figma/row-file.svg";
 import RowHelp from "@/assets/icons/figma/row-help.svg";
 import RowLanguage from "@/assets/icons/figma/row-language.svg";
@@ -16,7 +17,6 @@ import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
 import { useGetMe, useLogout } from "@/features/auth/hooks/useAuth";
 import { getInitials } from "@/utils/avatar";
-import { Ionicons } from "@expo/vector-icons";
 import {
   ActivityIndicator,
   Alert,
@@ -177,9 +177,9 @@ export default function ProfileScreen() {
             {item.badge}
           </Text>
         ) : (
-          <Ionicons
-            name="chevron-forward"
-            size={18}
+          <ChevronRight
+            width={8}
+            height={14}
             color={item.destructive ? Colors.red500 : Colors.neutral300}
           />
         )}

@@ -1,8 +1,8 @@
+import ChevronRight from "@/assets/icons/figma/chevron-right.svg";
 import DetailHeader from "@/components/DetailHeader";
 import Screen from "@/components/Screen";
 import { Text } from "@/components/Text";
 import Colors from "@/constants/Colors";
-import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
 import {
   ScrollView,
@@ -81,7 +81,7 @@ function NavRow({
         <Text weight="regular" style={styles.navSubLabel}>
           {subLabel}
         </Text>
-        <Ionicons name="chevron-forward" size={16} color={Colors.neutral400} />
+        <ChevronRight width={8} height={14} color={Colors.neutral400} />
       </View>
     </TouchableOpacity>
   );

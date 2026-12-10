@@ -1,3 +1,4 @@
+import ChevronRight from "@/assets/icons/figma/chevron-right.svg";
 import { Text } from "@/components/Text";
 import Colors from "@/constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
@@ -26,7 +27,7 @@ export function RecordRow({ icon, Icon, label, onPress }: RecordRowProps) {
       <Text weight="medium" style={styles.label}>
         {label}
       </Text>
-      <Ionicons name="chevron-forward" size={18} color={Colors.neutral300} />
+      <ChevronRight width={8} height={14} color={Colors.neutral300} />
     </TouchableOpacity>
   );
 }
