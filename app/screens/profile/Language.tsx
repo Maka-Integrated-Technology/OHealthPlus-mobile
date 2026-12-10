@@ -1,3 +1,4 @@
+import { sheetColumn } from "@/constants/layout";
 import DetailHeader from "@/components/DetailHeader";
 import Button from "@/components/Button";
 import Pressable from "@/components/Pressable";
@@ -164,6 +165,7 @@ const styles = StyleSheet.create({
   link: { fontSize: 16, lineHeight: 17.6, letterSpacing: -0.8, color: "#004EEB" },
   overlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.6)", justifyContent: "flex-end" },
   sheet: {
+    ...sheetColumn,
     backgroundColor: "white",
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,

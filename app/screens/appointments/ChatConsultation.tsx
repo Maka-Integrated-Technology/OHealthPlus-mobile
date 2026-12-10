@@ -1,3 +1,4 @@
+import { sheetColumn } from "@/constants/layout";
 import Avatar, { AvatarFallback } from "@/components/Avatar";
 import Button from "@/components/Button";
 import Pressable from "@/components/Pressable";
@@ -146,6 +147,7 @@ const styles = StyleSheet.create({
   },
   send: { width: 56, height: 56, borderRadius: 28, backgroundColor: "#155EEF", alignItems: "center", justifyContent: "center" },
   overlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.6)", justifyContent: "flex-end" },
-  sheet: { backgroundColor: "white", borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 16, paddingVertical: 28, gap: 20 },
+  sheet: {
+    ...sheetColumn, backgroundColor: "white", borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 16, paddingVertical: 28, gap: 20 },
   sheetTitle: { fontSize: 18, lineHeight: 19.8, letterSpacing: -0.8, color: "#161A1D", textAlign: "center" },
 });

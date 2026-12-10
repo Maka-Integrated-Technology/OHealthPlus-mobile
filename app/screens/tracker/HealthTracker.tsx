@@ -1,3 +1,4 @@
+import { sheetColumn } from "@/constants/layout";
 import { BackButton } from "@/components/BackButton";
 import Pressable from "@/components/Pressable";
 import Screen from "@/components/Screen";
@@ -393,6 +394,7 @@ const styles = StyleSheet.create({
   metricText: { fontSize: 11, lineHeight: 16.5, color: "#64748B" },
   overlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.22)", justifyContent: "flex-end" },
   sheet: {
+    ...sheetColumn,
     backgroundColor: "white",
     borderTopLeftRadius: 40,
     borderTopRightRadius: 40,

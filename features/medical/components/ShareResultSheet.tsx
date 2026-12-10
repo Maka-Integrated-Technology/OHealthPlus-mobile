@@ -1,3 +1,4 @@
+import { sheetColumn } from "@/constants/layout";
 import { Text } from "@/components/Text";
 import Colors from "@/constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
@@ -76,6 +77,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   sheet: {
+    ...sheetColumn,
     backgroundColor: "white",
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,

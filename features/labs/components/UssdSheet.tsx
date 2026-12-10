@@ -1,3 +1,4 @@
+import { sheetColumn } from "@/constants/layout";
 import { Text } from "@/components/Text";
 import { Ionicons } from "@expo/vector-icons";
 import { Linking, Modal, Platform, StyleSheet, TouchableOpacity, View } from "react-native";
@@ -53,6 +54,7 @@ export default function UssdSheet({ visible, onClose, onPaid }: Props) {
 const styles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: "rgba(51,51,51,0.35)", justifyContent: "flex-end" },
   sheet: {
+    ...sheetColumn,
     backgroundColor: "white",
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,

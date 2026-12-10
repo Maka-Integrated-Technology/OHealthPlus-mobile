@@ -1,3 +1,4 @@
+import { sheetColumn } from "@/constants/layout";
 import Button from "@/features/labs/components/LabButton";
 import { FormInputField } from "@/components/forms";
 import { Text } from "@/components/Text";
@@ -97,6 +98,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   sheet: {
+    ...sheetColumn,
     backgroundColor: "white",
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
