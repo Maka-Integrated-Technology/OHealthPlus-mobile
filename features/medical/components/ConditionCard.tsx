@@ -1,6 +1,6 @@
 import { Text } from "@/components/Text";
 import Colors from "@/constants/Colors";
-import { Ionicons } from "@expo/vector-icons";
+import RowTrash from "@/assets/icons/figma/row-trash.svg";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import type { HealthCondition } from "../types";
 import { formatAddedOn } from "../utils/formatters";
@@ -22,7 +22,7 @@ export function ConditionCard({
         <Text weight="semibold" style={styles.name}>
           {condition.name}
         </Text>
-        <Text weight="regular" style={styles.date}>
+        <Text weight="medium" style={styles.date}>
           {formatAddedOn(condition.created_at)}
         </Text>
       </View>
@@ -32,7 +32,7 @@ export function ConditionCard({
         hitSlop={8}
         style={styles.deleteButton}
       >
-        <Ionicons name="trash-outline" size={24} color={Colors.red500} />
+        <RowTrash width={24} height={24} color={Colors.red500} />
       </TouchableOpacity>
     </View>
   );
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "#FAFAFA",
     borderWidth: 1,
-    borderColor: Colors.homeneutral,
+    borderColor: "#F3F4F6",
     borderRadius: 16,
     padding: 16,
     minHeight: 71,
