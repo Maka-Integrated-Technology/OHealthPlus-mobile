@@ -5,10 +5,11 @@ import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
 import { useAddHealthConditions } from "@/features/medical/hooks/useMedical";
-import { Ionicons } from "@expo/vector-icons";
+import Svg, { Polyline } from "react-native-svg";
 import { useState } from "react";
 import {
   Alert,
+  Pressable,
   ScrollView,
   StyleSheet,
   TouchableOpacity,
@@ -72,12 +73,20 @@ export default function AddHealthConditionScreen() {
                 activeOpacity={0.7}
                 onPress={() => toggle(name)}
               >
-                <Text weight="regular" style={styles.rowLabel}>
+                <Text weight="medium" style={styles.rowLabel}>
                   {name}
                 </Text>
                 <View style={[styles.checkbox, checked && styles.checkboxOn]}>
                   {checked && (
-                    <Ionicons name="checkmark" size={14} color="white" />
+                    <Svg width={12} height={12} viewBox="0 0 12 12" fill="none">
+                      <Polyline
+                        points="2.5,6.2 5,8.6 9.5,3.6"
+                        stroke="#155EEF"
+                        strokeWidth={1.6}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </Svg>
                   )}
                 </View>
               </TouchableOpacity>
@@ -85,20 +94,20 @@ export default function AddHealthConditionScreen() {
           })}
 
           {/* Other → custom condition flow */}
-          <TouchableOpacity
-            style={styles.row}
-            activeOpacity={0.7}
+          {/* Figma shows "Other" in its highlighted state (#FCFCFC, 0.5 #155EEF border); applied while pressed. */}
+          <Pressable
+            style={({ pressed }) => [styles.row, pressed && styles.rowActive]}
             onPress={() => router.toAddOtherCondition()}
           >
-            <Text weight="regular" style={styles.rowLabel}>
-              Other
-            </Text>
-            <Ionicons
-              name="chevron-forward"
-              size={18}
-              color={Colors.neutral300}
-            />
-          </TouchableOpacity>
+            {({ pressed }) => (
+              <>
+                <Text weight="medium" style={styles.rowLabel}>
+                  Other
+                </Text>
+                <View style={[styles.checkbox, pressed && styles.checkboxActive]} />
+              </>
+            )}
+          </Pressable>
         </View>
       </ScrollView>
 
@@ -113,40 +122,53 @@ export default function AddHealthConditionScreen() {
 
 const styles = StyleSheet.create({
   content: {
-    paddingTop: 24,
+    paddingTop: 12,
     paddingBottom: 24,
   },
   list: {
-    gap: 12,
+    gap: 8,
   },
   row: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: Colors.lightBeige,
+    gap: 12,
+    minHeight: 52,
+    backgroundColor: "#FAFAFA",
     borderWidth: 1,
-    borderColor: Colors.homeneutral,
-    borderRadius: 14,
-    paddingHorizontal: 16,
-    paddingVertical: 16,
+    borderColor: "#F3F4F6",
+    borderRadius: 16,
+    padding: 16,
+  },
+  rowActive: {
+    backgroundColor: "#FCFCFC",
+    borderWidth: 0.5,
+    borderColor: Colors.primary,
   },
   rowLabel: {
-    fontSize: 15,
-    letterSpacing: -0.3,
-    color: Colors.black300,
+    flex: 1,
+    fontSize: 16,
+    lineHeight: 17.6,
+    letterSpacing: -0.2,
+    color: "#000000",
   },
   checkbox: {
-    width: 22,
-    height: 22,
-    borderRadius: 6,
-    borderWidth: 1.5,
-    borderColor: Colors.neutral300,
+    width: 20,
+    height: 20,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: "#D2D6DB",
+    backgroundColor: "#FFFFFF",
     alignItems: "center",
     justifyContent: "center",
   },
   checkboxOn: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
+    backgroundColor: "#EFF4FF",
+    borderColor: "#2970FF",
+  },
+  checkboxActive: {
+    backgroundColor: "#EFF4FF",
+    borderColor: "#2970FF",
   },
   footer: {
     paddingVertical: 16,
