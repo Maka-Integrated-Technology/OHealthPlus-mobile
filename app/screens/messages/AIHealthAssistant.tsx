@@ -348,13 +348,13 @@ export default function AIHealthAssistantScreen() {
                     </View>
                   </View>
                 </View>
-                <Button size="lg" arrowLeft onPress={() => router.toBookAppointments()}>
+                <Button size="lg" arrowRight onPress={() => router.toBookAppointments()}>
                   Yes, continue
                 </Button>
                 <Button
                   size="lg"
                   type="secondary"
-                  arrowLeft
+                  arrowRight
                   onPress={() => {
                     setTriage({ step: "concern" });
                     pushAi("Tell me what's been going on.");
@@ -365,7 +365,7 @@ export default function AIHealthAssistantScreen() {
               </>
             )}
             {showResult && triage?.severity !== "Moderate" && (
-              <Button size="lg" arrowLeft onPress={() => router.toBookAppointments()}>
+              <Button size="lg" arrowRight onPress={() => router.toBookAppointments()}>
                 Book consultation
               </Button>
             )}

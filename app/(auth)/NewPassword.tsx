@@ -101,11 +101,12 @@ export default function NewPasswordScreen() {
 
               <Button
                 onPress={() => handleSubmit()}
-                disabled={isSubmitting}
+                isLoading={isSubmitting}
+                loadingText="Resetting…"
                 size="lg"
-                arrowLeft
+                arrowRight
               >
-                {isSubmitting ? "Resetting…" : "Reset Password"}
+                Reset Password
               </Button>
             </View>
           )}

@@ -240,13 +240,13 @@ export default function SignUpScreen() {
 
                 <Button
                   onPress={() => handleSubmit()}
-                  disabled={isSubmitting}
+                  isLoading={isSubmitting}
+                  loadingText="Creating Account…"
                   style={styles.submitBtn}
                   size="lg"
-                  arrowLeft
                   arrowRight
                 >
-                  {isSubmitting ? "Creating Account…" : "Sign Up"}
+                  Sign Up
                 </Button>
 
                 <View style={styles.dividerRow}>

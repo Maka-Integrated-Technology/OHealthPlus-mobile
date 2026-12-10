@@ -184,12 +184,13 @@ export default function VerificationScreen() {
 
         <Button
           onPress={handleVerify}
-          disabled={isVerifying}
+          isLoading={isVerifying}
+          loadingText="Verifying…"
           style={styles.button}
           size="lg"
-          arrowLeft
+          arrowRight
         >
-          {isVerifying ? "Verifying…" : "Verify"}
+          Verify
         </Button>
 
         <View style={styles.resendRow}>

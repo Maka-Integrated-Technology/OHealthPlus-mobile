@@ -60,7 +60,7 @@ export const OnboardingContent = ({
                 </View>
             </View>
 
-            <Button onPress={onNext} style={styles.button} size="lg" arrowLeft>
+            <Button onPress={onNext} style={styles.button} size="lg" arrowRight>
                 Get Started
             </Button>
         </View>

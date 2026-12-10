@@ -81,11 +81,12 @@ export default function ForgotPasswordScreen() {
 
               <Button
                 onPress={() => handleSubmit()}
-                disabled={isSubmitting}
+                isLoading={isSubmitting}
+                loadingText="Sending Code…"
                 size="lg"
-                arrowLeft
+                arrowRight
               >
-                {isSubmitting ? "Sending Code…" : "Send Code"}
+                Send Code
               </Button>
             </View>
           )}

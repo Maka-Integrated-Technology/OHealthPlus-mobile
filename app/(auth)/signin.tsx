@@ -155,13 +155,13 @@ export default function SignInScreen() {
 
                 <Button
                   onPress={() => handleSubmit()}
-                  disabled={isSubmitting}
+                  isLoading={isSubmitting}
+                  loadingText="Signing In…"
                   style={styles.submitBtn}
                   size="lg"
-                  arrowLeft
                   arrowRight
                 >
-                  {isSubmitting ? "Signing In…" : "Sign In"}
+                  Sign In
                 </Button>
 
                 <View style={styles.dividerRow}>
