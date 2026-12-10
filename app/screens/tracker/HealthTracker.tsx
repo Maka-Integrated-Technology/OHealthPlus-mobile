@@ -14,13 +14,14 @@ import {
 } from "@/features/tracker/mock";
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
-import { Modal, ScrollView, StyleSheet, TouchableOpacity, View, useWindowDimensions } from "react-native";
+import { useContentWidth } from "@/hooks/useContentWidth";
+import { Modal, ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 
 type Conn = "none" | "searching" | "available" | "connecting" | "connected";
 
 /** Figma "health tracker". MOCK: device connection and all readings are simulated. */
 export default function HealthTracker() {
-  const { width } = useWindowDimensions();
+  const width = useContentWidth();
   const [conn, setConn] = useState<Conn>("none");
   const [sheet, setSheet] = useState(false);
   const [range, setRange] = useState<"week" | "month">("week");

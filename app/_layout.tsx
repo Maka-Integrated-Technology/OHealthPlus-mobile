@@ -1,3 +1,4 @@
+import { ResponsiveFrame } from "@/components/ResponsiveFrame";
 import { useColorScheme } from "@/components/useColorScheme";
 import { configureGoogleSignIn } from "@/config/googleSignIn";
 import { queryClient } from "@/config/queryClient";
@@ -68,16 +69,18 @@ function RootLayoutNav() {
 
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: "white" },
-        }}
-      >
-        <Stack.Screen name="(auth)" />
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="screens" />
-      </Stack>
+      <ResponsiveFrame>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: "white" },
+          }}
+        >
+          <Stack.Screen name="(auth)" />
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="screens" />
+        </Stack>
+      </ResponsiveFrame>
     </ThemeProvider>
   );
 }

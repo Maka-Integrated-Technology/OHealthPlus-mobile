@@ -6,9 +6,9 @@ import { OnboardingContent } from "@/features/auth/components/onboardComponent";
 import { onboardingData } from "@/features/auth/constants/onboardingData";
 import useAuthModal from "@/features/auth/hooks/useAuthModal";
 import { OnboardingSlide } from "@/features/auth/types/onboarding";
+import { useContentWidth } from "@/hooks/useContentWidth";
 import { useCallback, useMemo, useRef, useState } from "react";
 import {
-  Dimensions,
   FlatList,
   Image,
   StyleSheet,
@@ -17,9 +17,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const screenWidth = Dimensions.get("window").width;
-
 export default function TabTwoScreen() {
+  const screenWidth = useContentWidth();
   const flatListRef = useRef<FlatList<any>>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -74,12 +73,12 @@ export default function TabTwoScreen() {
         pagingEnabled
         horizontal
         renderItem={({ item }: { item: OnboardingSlide }) => (
-          <View style={styles.onboardImageContainer}>
+          <View style={[styles.onboardImageContainer, { width: screenWidth }]}>
             <Image style={styles.onboardImage} source={item.image} />
           </View>
         )}
         keyExtractor={(item, index) => index.toString()}
-        style={styles.imageContainer}
+        style={[styles.imageContainer, { width: screenWidth }]}
         showsHorizontalScrollIndicator={false}
         onViewableItemsChanged={onViewableItemsChanged}
         viewabilityConfig={viewabilityConfig}
@@ -109,7 +108,6 @@ export default function TabTwoScreen() {
 
 const styles = StyleSheet.create({
   imageContainer: {
-    width: screenWidth * 1,
     height: "50%",
     marginTop: -30,
   },
@@ -120,7 +118,6 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   onboardImageContainer: {
-    width: screenWidth * 1, // matches your 90% container width
     height: "100%",
     alignItems: "center",
     justifyContent: "center",
