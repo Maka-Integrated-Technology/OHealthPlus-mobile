@@ -1,5 +1,5 @@
 import { BackButton } from "@/components/BackButton";
-import Button from "@/components/Button";
+import Button from "@/features/labs/components/LabButton";
 import Screen from "@/components/Screen";
 import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
@@ -68,7 +68,7 @@ export default function SearchTests() {
               Selected
             </Text>
             <Text weight="bold" style={styles.selectedCount}>
-              {selectedIds.length} Test{selectedIds.length === 1 ? "" : "s"}
+              {selectedIds.length} Tests
             </Text>
           </View>
           <Button onPress={() => router.toChooseLab()} style={styles.continueButton}>
@@ -85,8 +85,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 0,
   },
   header: {
-    borderBottomWidth: 1,
-    borderColor: Colors.homeneutral,
     paddingTop: 8,
     paddingBottom: 12,
     marginTop: 12,
@@ -119,6 +117,10 @@ const styles = StyleSheet.create({
   },
   list: {
     paddingTop: 8,
+    paddingHorizontal: 17,
+    borderWidth: 1,
+    borderColor: "#E5E7EB",
+    borderRadius: 10,
   },
   footer: {
     flexDirection: "row",
@@ -128,20 +130,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 32,
-    borderTopWidth: 1,
-    borderColor: Colors.homeneutral,
+    backgroundColor: "rgba(255,255,255,0.9)",
+    shadowColor: "#777777",
+    shadowOpacity: 0.1,
+    shadowRadius: 20,
+    shadowOffset: { width: 0, height: -10 },
+    elevation: 8,
   },
   selectedLabel: {
     fontSize: 14,
     lineHeight: 20,
-    color: Colors.neutral,
+    color: "#4D5761",
   },
   selectedCount: {
     fontSize: 18,
     lineHeight: 28,
-    color: Colors.black100,
+    color: "#1F2A37",
   },
   continueButton: {
     paddingHorizontal: 32,
+    minHeight: 52,
+    paddingVertical: 14,
   },
 });

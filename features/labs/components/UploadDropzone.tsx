@@ -18,7 +18,7 @@ export default function UploadDropzone({
   return (
     <Pressable onPress={onPressUpload} style={styles.container}>
       <View style={styles.iconCircle}>
-        <Ionicons name="cloud-upload-outline" size={40} color={Colors.primary} />
+        <Ionicons name="cloud-upload-outline" size={40} color="#2970FF" />
       </View>
       <Text weight="semibold" style={styles.title}>
         Tap to upload file
@@ -47,7 +47,7 @@ export default function UploadDropzone({
 const styles = StyleSheet.create({
   container: {
     borderWidth: 0.5,
-    borderColor: Colors.neutral300,
+    borderColor: "#9DA4AE",
     borderStyle: "dashed",
     borderRadius: 12,
     paddingVertical: 47,
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 16,
     lineHeight: 24,
-    color: Colors.primary,
+    color: "#2970FF",
     textAlign: "center",
   },
   actions: {

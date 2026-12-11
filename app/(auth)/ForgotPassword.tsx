@@ -40,11 +40,11 @@ export default function ForgotPasswordScreen() {
         <BackButton onPress={() => router.back()} />
 
         <View style={styles.header}>
-          <Text weight="bold" style={styles.title}>
+          <Text weight="semibold" style={styles.title}>
             Forgot Password?
           </Text>
           <Text style={styles.subtitle}>
-            Enter the email address linked to your OHealth account.
+            Enter the email address linked to your OHealth+ account.
           </Text>
         </View>
 
@@ -72,15 +72,21 @@ export default function ForgotPasswordScreen() {
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoComplete="email"
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor="#9DA4AE"
               />
 
               {serverError ? (
                 <Text style={styles.errorText}>{serverError}</Text>
               ) : null}
 
-              <Button onPress={() => handleSubmit()} disabled={isSubmitting}>
-                {isSubmitting ? "Sending Code…" : "Send Code"}
+              <Button
+                onPress={() => handleSubmit()}
+                isLoading={isSubmitting}
+                loadingText="Sending Code…"
+                size="lg"
+                arrowRight
+              >
+                Send Code
               </Button>
             </View>
           )}

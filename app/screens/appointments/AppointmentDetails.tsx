@@ -79,8 +79,7 @@ export default function AppointmentDetailsScreen() {
 
   const canJoin =
     isUpcomingBooking(booking) &&
-    booking.status !== "cancelled" &&
-    booking.consultation_type === "video";
+    booking.status !== "cancelled";
   const canCancel =
     booking.status === "pending" || booking.status === "confirmed";
 
@@ -88,6 +87,13 @@ export default function AppointmentDetailsScreen() {
   const displayTime = formatBookingTime(booking.booking_time);
 
   const handleJoin = () => {
+    if (booking.consultation_type === "chat") {
+      router.toChatConsultation({
+        appointmentId: booking.id,
+        doctorName: booking.professional_name,
+      });
+      return;
+    }
     router.toVideoConsultationSetup({
       appointmentId: booking.id,
       doctorName: booking.professional_name,
@@ -248,12 +254,6 @@ export default function AppointmentDetailsScreen() {
           before your consultation.
         </Text>
 
-        {booking.consultation_type === "chat" && (
-          <Text weight="regular" style={styles.noteText}>
-            Chat consultations are not available yet. Only video consultations
-            can be joined from the app.
-          </Text>
-        )}
       </ScrollView>
 
       <View style={[styles.actions, { paddingBottom: insets.bottom + 16 }]}>

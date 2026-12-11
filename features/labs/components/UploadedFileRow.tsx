@@ -25,7 +25,7 @@ export default function UploadedFileRow({ file, onRemove }: UploadedFileRowProps
         </View>
       </View>
       <Pressable onPress={onRemove} hitSlop={8}>
-        <Ionicons name="trash-outline" size={21} color={Colors.red500} />
+        <Ionicons name="trash-outline" size={21} color="#4D5761" />
       </Pressable>
     </View>
   );

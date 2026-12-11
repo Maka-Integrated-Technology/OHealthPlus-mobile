@@ -111,8 +111,6 @@ export default function Laboratory() {
 
 const styles = StyleSheet.create({
   header: {
-    borderBottomWidth: 1,
-    borderColor: Colors.homeneutral,
     paddingTop: 8,
     paddingBottom: 12,
     marginTop: 12,

@@ -1,4 +1,4 @@
-import Button from "@/components/Button";
+import Button from "@/features/labs/components/LabButton";
 import Screen from "@/components/Screen";
 import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
@@ -6,7 +6,7 @@ import Colors from "@/constants/Colors";
 import { labsData } from "@/features/labs/constants/labs";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams } from "expo-router";
-import { StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 
 export default function BookingConfirmed() {
   const router = useAppRouter();
@@ -41,8 +41,10 @@ export default function BookingConfirmed() {
         </View>
 
         <View style={styles.actions}>
-          <Button onPress={() => router.toHome()}>Back to Home</Button>
-          <Button type="clear" onPress={() => router.back()} style={styles.viewBookingButton}>
+          <Button onPress={() => router.toHome()} style={{ backgroundColor: "#2970FF", borderColor: "#2970FF", borderRadius: 12 }}>
+            Back to Home
+          </Button>
+          <Button type="clear" onPress={() => router.toMyTests()} style={styles.viewBookingButton}>
             View Booking
           </Button>
         </View>
@@ -100,6 +102,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     lineHeight: 28,
     letterSpacing: 0.9,
+    fontFamily: Platform.select({ ios: "Menlo", default: "monospace" }),
     color: "#0F172A",
     marginTop: 4,
   },
@@ -109,6 +112,7 @@ const styles = StyleSheet.create({
   },
   viewBookingButton: {
     borderColor: Colors.neutral200,
+    borderWidth: 1,
     borderRadius: 12,
   },
 });

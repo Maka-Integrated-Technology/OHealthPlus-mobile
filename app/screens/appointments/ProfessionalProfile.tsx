@@ -1,96 +1,121 @@
 import Avatar, { AvatarFallback } from "@/components/Avatar";
 import { BackButton } from "@/components/BackButton";
-import Button from "@/components/Button";
-import Pressable from "@/components/Pressable";
 import Screen from "@/components/Screen";
 import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
-import clock_icon from "@/features/appointments/assets/icons/clock.png";
-import message_icon from "@/features/appointments/assets/icons/message_icon.png";
-import rating_icon from "@/features/appointments/assets/icons/rating_icon.png";
 import verification_icon from "@/features/appointments/assets/icons/verification_icon.png";
-import video_icon from "@/features/appointments/assets/icons/video_icon.png";
 import {
   useProfessional,
   useProfessionalReviews,
 } from "@/features/appointments/hooks/useAppointments";
+import type { AvailabilitySlot } from "@/features/appointments/types";
 import {
-  formatNaira,
+  formatBookingTime,
   getSupportedConsultationTypes,
 } from "@/features/appointments/utils/formatters";
-import { useLocalSearchParams } from "expo-router";
 import { getNameInitials } from "@/utils/avatar";
 import { Ionicons } from "@expo/vector-icons";
-import { useState } from "react";
-import { ActivityIndicator, Image, ScrollView, StyleSheet, View } from "react-native";
+import { useLocalSearchParams } from "expo-router";
+import { useMemo, useState } from "react";
+import {
+  ActivityIndicator,
+  Image,
+  Pressable as RNPressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-type BookingConsultationType = "chat" | "video";
+type Tab = "Availability" | "About" | "Review";
+type ConsultType = "chat" | "video";
 
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat"];
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+// MOCK: the API has no expertise tags; chip colours are from Figma.
+const EXPERTISE = [
+  { label: "General Medicine", bg: "#FDEAD7" },
+  { label: "Preventive Care", bg: "rgba(209,250,223,0.4)" },
+  { label: "Chronic Conditions", bg: "rgba(254,228,226,0.4)" },
+  { label: "Family Health", bg: "#B2CCFF" },
+];
+
+const timeRange = (s: AvailabilitySlot) =>
+  `${formatBookingTime(s.start_time.slice(0, 5))} - ${formatBookingTime(s.end_time.slice(0, 5))}`;
+
+/**
+ * Figma "Make an Appointment": one screen with Availability | About | Review
+ * tabs (replaces the old profile + select-date-time pair). Slots, profile and
+ * reviews still come from the real API.
+ */
 export default function ProfessionalProfile() {
   const router = useAppRouter();
-  const { professionalId } = useLocalSearchParams<{
-    professionalId?: string;
-  }>();
+  const insets = useSafeAreaInsets();
+  const { professionalId } = useLocalSearchParams<{ professionalId?: string }>();
+  const { data: professional, isLoading, isError, refetch } = useProfessional(professionalId ?? "");
+  const { data: reviews } = useProfessionalReviews(professionalId ?? "");
 
-  const {
-    data: professional,
-    isLoading,
-    isError,
-    refetch,
-  } = useProfessional(professionalId ?? "");
+  const [tab, setTab] = useState<Tab>("Availability");
+  const [date, setDate] = useState<string | null>(null);
+  const [slot, setSlot] = useState<AvailabilitySlot | null>(null);
+  const [type, setType] = useState<ConsultType | null>(null);
 
-  const { data: reviews, isLoading: reviewsLoading } = useProfessionalReviews(
-    professionalId ?? "",
+  const dates = useMemo(
+    () => (professional?.availabilities ?? []).filter((g) => g.slots.some((s) => s.is_available)).slice(0, 7),
+    [professional],
   );
+  const activeDate = date ?? dates[0]?.date ?? null;
+  const slots = dates.find((g) => g.date === activeDate)?.slots ?? [];
+  const supported = professional ? getSupportedConsultationTypes(professional.consultation_type) : [];
+  const ready = !!(activeDate && slot && type);
 
-  const supportedTypes = professional
-    ? getSupportedConsultationTypes(professional.consultation_type)
-    : ["chat" as const];
-
-  const [consultationType, setConsultationType] =
-    useState<BookingConsultationType | null>(null);
-
-  // Resolve selected type (defaulting to first supported type)
-  const activeType: BookingConsultationType =
-    consultationType ?? supportedTypes[0];
-
-  const handleBookNow = () => {
-    if (!professional) return;
-    router.toSelectDateTime({
+  const book = () => {
+    if (!professional || !activeDate || !slot || !type) return;
+    if (professional.speciality?.toLowerCase().includes("nurse")) {
+      router.toNurseSchedule({ professionalId: professional.id });
+      return;
+    }
+    router.toConfirmAppointment({
       professionalId: professional.id,
-      consultationType: activeType,
+      consultationType: type,
+      bookingDate: activeDate,
+      bookingTime: slot.start_time.slice(0, 5),
+      slotId: slot.id,
     });
   };
+
+  const header = (
+    <View style={styles.header}>
+      <BackButton style={{ marginBottom: 0 }} />
+      <Text weight="semibold" style={styles.headerTitle}>
+        Make an Appointment
+      </Text>
+    </View>
+  );
 
   if (isLoading) {
     return (
       <Screen>
-        <View style={styles.header}>
-          <BackButton style={{ marginBottom: 0 }} />
-        </View>
+        {header}
         <View style={styles.center}>
           <ActivityIndicator color={Colors.primary} />
         </View>
       </Screen>
     );
   }
-
   if (isError || !professional) {
     return (
       <Screen>
-        <View style={styles.header}>
-          <BackButton style={{ marginBottom: 0 }} />
-        </View>
+        {header}
         <View style={styles.center}>
-          <Text weight="regular" style={styles.errorText}>
-            Failed to load professional profile.
+          <Text weight="regular" style={{ color: Colors.neutral }}>
+            Failed to load professional.
           </Text>
-          <Text
-            weight="medium"
-            style={styles.retryText}
-            onPress={() => refetch()}
-          >
+          <Text weight="medium" style={{ color: Colors.primary }} onPress={() => refetch()}>
             Tap to retry
           </Text>
         </View>
@@ -98,421 +123,288 @@ export default function ProfessionalProfile() {
     );
   }
 
-  // Determine whether any future available slot exists
-  const hasAvailability = professional.availabilities?.some((g) =>
-    g.slots.some((s) => s.is_available)
-  );
+  const monthLabel = activeDate
+    ? `${MONTHS[new Date(activeDate + "T00:00:00").getMonth()]} ${new Date(activeDate + "T00:00:00").getFullYear()}`
+    : "";
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <BackButton style={{ marginBottom: 0 }} />
-      </View>
-
-      <ScrollView
-        style={styles.content}
-        contentContainerStyle={styles.contentContainer}
-      >
-        {/* Doctor details */}
-        <View style={styles.doctorDetailsContainer}>
-          <View style={styles.professionalImageContainer}>
-              <Avatar
-                imageUrl={professional.image}
-                size="xl"
-                rounded="md"
-                accessibilityLabel={professional.name}
-              >
-                <AvatarFallback size="xl" rounded="md">
-                  {getNameInitials(professional.name)}
-                </AvatarFallback>
-              </Avatar>
-            <View style={styles.verificationBadge}>
-              <Image
-                source={verification_icon}
-                style={{ height: 20, width: 20 }}
-              />
+      {header}
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
+        <View style={styles.profile}>
+          <View>
+            <Avatar imageUrl={professional.image} size="5xl" rounded="lg" accessibilityLabel={professional.name}>
+              <AvatarFallback size="5xl" rounded="lg">
+                {getNameInitials(professional.name)}
+              </AvatarFallback>
+            </Avatar>
+            <View style={styles.badge}>
+              <Image source={verification_icon} style={{ width: 20, height: 20 }} />
             </View>
           </View>
-
-          <View style={{ flex: 1, gap: 12 }}>
-            <View style={styles.availabilityBadge}>
-              <Image source={clock_icon} style={{ width: 16, height: 16 }} />
-              <Text weight="medium" style={styles.availabilityText}>
-                {hasAvailability ? "Available" : "Not available"}
+          <View style={{ flex: 1, gap: 8 }}>
+            {professional.is_available && (
+              <View style={styles.today}>
+                <Ionicons name="time-outline" size={14} color="#53B1FD" />
+                <Text weight="medium" style={styles.todayText}>
+                  Available today
+                </Text>
+              </View>
+            )}
+            <Text weight="semibold" style={styles.name} numberOfLines={1}>
+              {professional.name}
+            </Text>
+            <Text weight="regular" style={styles.meta}>
+              {professional.speciality}
+            </Text>
+            <Text weight="regular" style={styles.meta}>
+              {professional.years_of_experience}+ years experience
+            </Text>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+              <View style={styles.rating}>
+                <Ionicons name="star" size={14} color="#FDB022" />
+                <Text weight="medium" style={styles.ratingText}>
+                  {professional.rating.toFixed(1)}
+                </Text>
+              </View>
+              <Text weight="regular" style={styles.reviews}>
+                ({professional.total_reviews} reviews)
               </Text>
-            </View>
-            <View style={{ gap: 8 }}>
-              <View style={{ gap: 6 }}>
-                <Text weight="semibold" style={styles.name}>
-                  {professional.name}
-                </Text>
-                <Text weight="regular" style={styles.role}>
-                  {professional.speciality}
-                </Text>
-                <Text weight="regular" style={styles.role}>
-                  {professional.years_of_experience} yrs experience
-                </Text>
-              </View>
-              <View style={styles.ratingContainer}>
-                <View style={styles.ratingBox}>
-                  <Image
-                    source={rating_icon}
-                    style={{ width: 14, height: 14 }}
-                  />
-                  <Text weight="medium" style={styles.rating}>
-                    {Number(professional.rating).toFixed(1)}
-                  </Text>
-                </View>
-                <Text weight="regular" style={styles.reviews}>
-                  ({professional.total_reviews} reviews)
-                </Text>
-              </View>
             </View>
           </View>
         </View>
 
-        {/* About */}
-        {professional.about ? (
-          <View style={styles.aboutSection}>
-            <Text weight="semibold" style={styles.name}>
-              About
-            </Text>
-            <Text weight="regular" style={styles.aboutText}>
-              {professional.about}
-            </Text>
-          </View>
-        ) : null}
+        <View style={styles.tabs}>
+          {(["Availability", "About", "Review"] as Tab[]).map((t) => (
+            <RNPressable key={t} onPress={() => setTab(t)} style={[styles.tab, tab === t && styles.tabActive]}>
+              <Text weight="medium" style={styles.tabText}>
+                {t}
+              </Text>
+            </RNPressable>
+          ))}
+        </View>
 
-        {/* Reviews */}
-        <View style={styles.reviewsSection}>
-          <Text weight="semibold" style={styles.name}>
-            Reviews
-          </Text>
-          {reviewsLoading ? (
-            <ActivityIndicator
-              color={Colors.primary}
-              style={styles.reviewsLoader}
-            />
-          ) : reviews && reviews.length > 0 ? (
-            <View style={styles.reviewsList}>
-              {reviews.slice(0, 5).map((review) => (
-                <View key={review.id} style={styles.reviewItem}>
-                  <View style={styles.reviewHeader}>
-                    <View style={styles.reviewStarsRow}>
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Ionicons
-                          key={i}
-                          name={i < review.rating ? "star" : "star-outline"}
-                          size={14}
-                          color={i < review.rating ? "#FACC15" : Colors.neutral300}
-                        />
-                      ))}
-                    </View>
+        {tab === "Availability" && (
+          <View style={{ gap: 16 }}>
+            {dates.length === 0 ? (
+              <Text weight="regular" style={{ color: Colors.neutral, textAlign: "center", marginTop: 16 }}>
+                No availability right now.
+              </Text>
+            ) : (
+              <>
+                <View style={styles.card}>
+                  <View style={styles.cardHead}>
+                    <Text weight="semibold" style={styles.cardTitle}>
+                      Date
+                    </Text>
+                    <Text weight="medium" style={styles.month}>
+                      {monthLabel}
+                    </Text>
                   </View>
-                  {review.comment ? (
-                    <Text weight="regular" style={styles.reviewComment}>
-                      {review.comment}
+                  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+                    {dates.map((g) => {
+                      const d = new Date(g.date + "T00:00:00");
+                      const active = g.date === activeDate;
+                      return (
+                        <RNPressable
+                          key={g.date}
+                          onPress={() => {
+                            setDate(g.date);
+                            setSlot(null);
+                          }}
+                          style={{ width: 44, alignItems: "center", gap: 8 }}
+                        >
+                          <Text weight="medium" style={styles.dayLabel}>
+                            {DAYS[d.getDay()]}
+                          </Text>
+                          <View style={[styles.dayCircle, active && { backgroundColor: "#1570EF" }]}>
+                            <Text weight="regular" style={[styles.dayNum, active && { color: "white" }]}>
+                              {d.getDate()}
+                            </Text>
+                          </View>
+                        </RNPressable>
+                      );
+                    })}
+                  </ScrollView>
+                </View>
+
+                <View style={styles.card}>
+                  <Text weight="semibold" style={styles.cardTitle}>
+                    Availability
+                  </Text>
+                  <View style={styles.pills}>
+                    {slots.map((s) => {
+                      const active = slot?.id === s.id;
+                      return (
+                        <RNPressable
+                          key={s.id}
+                          disabled={!s.is_available}
+                          onPress={() => setSlot(s)}
+                          style={[styles.pill, active && styles.pillActive, !s.is_available && { opacity: 0.4 }]}
+                        >
+                          <Text weight="medium" style={[styles.pillText, active && { color: "white" }]}>
+                            {timeRange(s)}
+                          </Text>
+                        </RNPressable>
+                      );
+                    })}
+                  </View>
+                </View>
+
+                <Text weight="semibold" style={styles.cardTitle}>
+                  Choose Consultation Type
+                </Text>
+                <View style={{ flexDirection: "row", gap: 15 }}>
+                  {supported.map((t) => {
+                    const active = type === t;
+                    return (
+                      <RNPressable key={t} onPress={() => setType(t)} style={[styles.type, active && styles.typeActive]}>
+                        <Ionicons
+                          name={t === "chat" ? "chatbubble" : "videocam"}
+                          size={24}
+                          color={t === "chat" ? "#155EEF" : "#F79009"}
+                        />
+                        <Text weight="medium" style={styles.typeText}>
+                          {t === "chat" ? "Chat" : "Video"}
+                        </Text>
+                      </RNPressable>
+                    );
+                  })}
+                </View>
+              </>
+            )}
+          </View>
+        )}
+
+        {tab === "About" && (
+          <View style={{ gap: 16 }}>
+            <View style={styles.card}>
+              <Text weight="semibold" style={styles.cardTitle}>
+                About
+              </Text>
+              <Text weight="regular" style={styles.body}>
+                {professional.about || "No description available."}
+              </Text>
+            </View>
+            <View style={styles.card}>
+              <Text weight="semibold" style={styles.cardTitle}>
+                Expertise
+              </Text>
+              <View style={styles.pills}>
+                {EXPERTISE.map((e) => (
+                  <View key={e.label} style={[styles.chip, { backgroundColor: e.bg }]}>
+                    <Text weight="regular" style={styles.chipText}>
+                      {e.label}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+          </View>
+        )}
+
+        {tab === "Review" && (
+          <View style={{ gap: 12 }}>
+            {(reviews ?? []).length === 0 ? (
+              <Text weight="regular" style={{ color: Colors.neutral, textAlign: "center", marginTop: 16 }}>
+                No reviews yet.
+              </Text>
+            ) : (
+              (reviews ?? []).map((r) => (
+                <View key={r.id} style={styles.review}>
+                  <View style={styles.reviewTop}>
+                    <View style={styles.reviewAvatar}>
+                      <Ionicons name="person" size={20} color="#9DA4AE" />
+                    </View>
+                    <View style={{ flex: 1, gap: 6 }}>
+                      <Text weight="medium" style={styles.reviewer}>
+                        Patient
+                      </Text>
+                      <View style={{ flexDirection: "row", gap: 2 }}>
+                        {[1, 2, 3, 4, 5].map((n) => (
+                          <Ionicons key={n} name={n <= r.rating ? "star" : "star-outline"} size={10} color="#FDB022" />
+                        ))}
+                      </View>
+                    </View>
+                    <Text weight="regular" style={styles.reviewDate}>
+                      {new Date(r.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                    </Text>
+                  </View>
+                  {r.comment ? (
+                    <Text weight="regular" style={styles.reviewBody}>
+                      {r.comment}
                     </Text>
                   ) : null}
                 </View>
-              ))}
-            </View>
-          ) : (
-            <Text weight="regular" style={styles.noReviewsText}>
-              No reviews yet.
-            </Text>
-          )}
-        </View>
-
-        {/* Consultation type selection */}
-        <View style={styles.consultationTypeSection}>
-          <Text weight="semibold" style={styles.name}>
-            Choose Consultation Type
-          </Text>
-          <View style={styles.consultationOptions}>
-            {supportedTypes.includes("chat") && (
-              <Pressable
-                onPress={() => setConsultationType("chat")}
-                style={[
-                  styles.consultationOption,
-                  activeType === "chat" && styles.consultationOptionSelected,
-                ]}
-              >
-                <Image
-                  source={message_icon}
-                  style={{ width: 32, height: 32 }}
-                />
-                <Text
-                  weight="regular"
-                  style={styles.consultationOptionText}
-                >
-                  Chat Consultation
-                </Text>
-              </Pressable>
-            )}
-            {supportedTypes.includes("video") && (
-              <Pressable
-                onPress={() => setConsultationType("video")}
-                style={[
-                  styles.consultationOption,
-                  activeType === "video" && styles.consultationOptionSelected,
-                ]}
-              >
-                <Image
-                  source={video_icon}
-                  style={{ width: 32, height: 32 }}
-                />
-                <Text
-                  weight="regular"
-                  style={styles.consultationOptionText}
-                >
-                  Video Consultation
-                </Text>
-              </Pressable>
+              ))
             )}
           </View>
-        </View>
+        )}
       </ScrollView>
 
-      {/* Bottom bar */}
-      <View style={styles.bottomBar}>
-        <View style={styles.feeContainer}>
-          <Text weight="regular" style={styles.feeLabel}>
-            Consultation Fee
-          </Text>
-          <Text weight="semibold" style={styles.feeAmount}>
-            {formatNaira(professional.consultation_fee)}
-          </Text>
+      <View style={[styles.bottom, { paddingBottom: Math.max(insets.bottom, 12) }]}>
+        <View style={styles.chatCircle}>
+          <Ionicons name="chatbubble-ellipses-outline" size={24} color="#155EEF" />
         </View>
-        <Button onPress={handleBookNow} style={styles.bookButton}>
-          Book Now
-        </Button>
+        <RNPressable
+          disabled={!ready}
+          onPress={book}
+          style={[styles.book, ready ? styles.bookReady : styles.bookIdle]}
+        >
+          <Text weight="medium" style={[styles.bookText, { color: ready ? "white" : "#155EEF" }]}>
+            Book Appointment
+          </Text>
+        </RNPressable>
       </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  header: {
-    borderBottomWidth: 1,
-    borderColor: Colors.homeneutral,
-    paddingTop: 8,
-    paddingBottom: 12,
-    marginTop: 12,
-    marginBottom: 4,
-  },
-  center: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 12,
-  },
-  errorText: {
-    fontSize: 14,
-    color: Colors.neutral,
-    textAlign: "center",
-  },
-  retryText: {
-    fontSize: 14,
-    color: Colors.primary,
-  },
-  content: {
-    flex: 1,
-  },
-  contentContainer: {
-    gap: 12,
-    paddingBottom: 100,
-  },
-  doctorDetailsContainer: {
-    flexDirection: "row",
-    gap: 12,
-    backgroundColor: Colors.lightBeige,
-    padding: 14,
-    borderRadius: 16,
-  },
-  professionalImageContainer: {
-    height: 135,
-    aspectRatio: 1,
-    position: "relative",
-  },
-  professionalImage: {
-    width: "100%",
-    height: "100%",
-    borderRadius: 12,
-    overflow: "hidden",
-  },
-  professionalImageStyle: {
-    width: "100%",
-    height: "100%",
-  },
-  verificationBadge: {
-    position: "absolute",
-    top: -10,
-    right: -4,
-    padding: 4,
-    backgroundColor: Colors.lightBeige,
-    borderRadius: 999,
-    zIndex: 10,
-  },
-  name: {
-    fontSize: 16,
-    lineHeight: 17.6,
-    letterSpacing: -0.8,
-    color: Colors.black200,
-  },
-  role: {
-    fontSize: 14,
-    lineHeight: 16.8,
-    letterSpacing: -0.5,
-    color: Colors.neutral,
-  },
-  rating: {
-    fontSize: 12,
-    lineHeight: 14.4,
-    color: Colors.black200,
-  },
-  reviews: {
-    fontSize: 12,
-    lineHeight: 14.4,
-    letterSpacing: -0.2,
-    color: Colors.neutral,
-  },
-  availabilityBadge: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-  },
-  availabilityText: {
-    fontSize: 14,
-    lineHeight: 16.8,
-    letterSpacing: -0.5,
-    color: Colors.blue400,
-  },
-  ratingContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-  },
-  ratingBox: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-    backgroundColor: Colors.lightYellow,
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-    borderRadius: 8,
-  },
-  aboutSection: {
-    flexDirection: "column",
-    gap: 8,
-    backgroundColor: Colors.lightBeige,
-    padding: 14,
-    borderRadius: 16,
-  },
-  consultationTypeSection: {
-    flexDirection: "column",
-    gap: 14,
-    paddingTop: 8,
-  },
-  aboutText: {
-    fontSize: 14,
-    lineHeight: 16.8,
-    letterSpacing: -0.5,
-    color: Colors.neutral,
-  },
-  reviewsSection: {
-    flexDirection: "column",
-    gap: 12,
-    backgroundColor: Colors.lightBeige,
-    padding: 14,
-    borderRadius: 16,
-  },
-  reviewsLoader: {
-    marginTop: 8,
-  },
-  reviewsList: {
-    gap: 12,
-  },
-  reviewItem: {
-    gap: 6,
-    paddingBottom: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.homeneutral,
-  },
-  reviewHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  reviewStarsRow: {
-    flexDirection: "row",
-    gap: 2,
-  },
-  reviewComment: {
-    fontSize: 13,
-    lineHeight: 18,
-    color: Colors.neutral,
-  },
-  noReviewsText: {
-    fontSize: 13,
-    lineHeight: 18,
-    color: Colors.neutral400,
-  },
-  consultationOptions: {
-    gap: 12,
-  },
-  consultationOption: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    padding: 14,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: Colors.homeneutral,
-    backgroundColor: Colors.lightBeige,
-  },
-  consultationOptionSelected: {
-    borderColor: Colors.primary,
-    backgroundColor: Colors.transparentPrimary,
-  },
-  consultationOptionText: {
-    fontSize: 16,
-    lineHeight: 19.2,
-    letterSpacing: -0.8,
-    color: Colors.black200,
-  },
-  bottomBar: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingVertical: 16,
-    backgroundColor: "white",
-    borderTopWidth: 1,
-    borderTopColor: Colors.homeneutral,
-    gap: 12,
-  },
-  feeAmount: {
-    fontSize: 18,
-    lineHeight: 18 * 1.1,
-    letterSpacing: -0.8,
-    color: Colors.background,
-    fontWeight: "600",
-  },
-  feeContainer: {
-    flex: 1,
-    flexDirection: "column",
-    gap: 2,
-  },
-  feeLabel: {
-    fontSize: 12,
-    lineHeight: 14.4,
-    letterSpacing: -0.2,
-    color: Colors.neutral600,
-  },
-  bookButton: {
-    flex: 1,
-    maxWidth: 200,
-  },
+  header: { flexDirection: "row", alignItems: "center", gap: 12, paddingTop: 20, paddingBottom: 12 },
+  headerTitle: { fontSize: 18, lineHeight: 19.8, letterSpacing: -0.8, color: "#161A1D" },
+  center: { flex: 1, alignItems: "center", justifyContent: "center", gap: 12 },
+  content: { paddingTop: 12, gap: 16, paddingBottom: 24 },
+  profile: { flexDirection: "row", gap: 12, backgroundColor: "#FCFCFC", borderRadius: 16, padding: 14 },
+  badge: { position: "absolute", top: -6, right: -6, width: 28, height: 28, borderRadius: 14, backgroundColor: "#FCFCFC", alignItems: "center", justifyContent: "center" },
+  today: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", backgroundColor: "white", borderRadius: 8, paddingHorizontal: 14, paddingVertical: 6 },
+  todayText: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#53B1FD" },
+  name: { fontSize: 16, lineHeight: 17.6, letterSpacing: -0.8, color: "#1A1A1A" },
+  meta: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#4D5761" },
+  rating: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: "#FEFCE8", borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
+  ratingText: { fontSize: 12, lineHeight: 14.4, color: "#1A1A1A" },
+  reviews: { fontSize: 12, lineHeight: 14.4, letterSpacing: -0.2, color: "#4D5761" },
+  tabs: { flexDirection: "row", borderBottomWidth: 1, borderBottomColor: "#F3F4F6" },
+  tab: { flex: 1, height: 33, alignItems: "center", justifyContent: "center", borderBottomWidth: 1, borderBottomColor: "transparent" },
+  tabActive: { borderBottomColor: "#1570EF" },
+  tabText: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#21100B" },
+  card: { backgroundColor: "#FCFCFC", borderRadius: 16, padding: 14, gap: 16 },
+  cardHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  cardTitle: { fontSize: 16, lineHeight: 17.6, letterSpacing: -0.8, color: "#0F172A" },
+  month: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#1570EF" },
+  dayLabel: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#1A1A1A" },
+  dayCircle: { width: 36, height: 36, borderRadius: 40, backgroundColor: "#F3F4F6", alignItems: "center", justifyContent: "center" },
+  dayNum: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#1A1A1A" },
+  pills: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  pill: { width: "48.5%", height: 42, borderRadius: 16, backgroundColor: "white", borderWidth: 1, borderColor: "#B2CCFF", alignItems: "center", justifyContent: "center" },
+  pillActive: { backgroundColor: "#155EEF", borderColor: "#155EEF" },
+  pillText: { fontSize: 14, lineHeight: 14, letterSpacing: -0.2, color: "#1F2A37" },
+  type: { flex: 1, height: 58, borderRadius: 16, backgroundColor: "#FCFCFC", borderWidth: 1, borderColor: "#F3F4F6", flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center" },
+  typeActive: { backgroundColor: "#FAFAFA", borderColor: "#84ADFF", borderWidth: 2 },
+  typeText: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#1A1A1A" },
+  body: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#21100B" },
+  chip: { borderRadius: 25, paddingHorizontal: 16, paddingVertical: 8 },
+  chipText: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#0B0B0B" },
+  review: { backgroundColor: "#FCFCFC", borderRadius: 16, padding: 14, gap: 16 },
+  reviewTop: { flexDirection: "row", gap: 10, alignItems: "flex-start" },
+  reviewAvatar: { width: 40, height: 40, borderRadius: 100, backgroundColor: "#F3F4F6", alignItems: "center", justifyContent: "center" },
+  reviewer: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#1A1A1A" },
+  reviewDate: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#9DA4AE" },
+  reviewBody: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#1A1A1A" },
+  bottom: { flexDirection: "row", gap: 12, paddingTop: 8, backgroundColor: "white" },
+  chatCircle: { width: 52, height: 52, borderRadius: 999, backgroundColor: "#EFF4FF", alignItems: "center", justifyContent: "center" },
+  book: { flex: 1, height: 52, borderRadius: 16, alignItems: "center", justifyContent: "center", borderWidth: 1 },
+  bookReady: { backgroundColor: "#155EEF", borderColor: "#155EEF" },
+  bookIdle: { backgroundColor: "#EFF4FF", borderColor: "#B2CCFF" },
+  bookText: { fontSize: 16, lineHeight: 17.6, letterSpacing: -0.2 },
 });

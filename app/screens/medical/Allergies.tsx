@@ -69,7 +69,7 @@ export default function AllergiesScreen() {
       )}
 
       <View style={styles.footer}>
-        <Button onPress={() => router.toAddAllergy()}>Add Allergies</Button>
+        <Button size="lg" onPress={() => router.toAddAllergy()}>Add Allergies</Button>
       </View>
     </Screen>
   );

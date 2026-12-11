@@ -1,9 +1,17 @@
 import { useAppRouter } from "@/config/route";
-import { Ionicons } from "@expo/vector-icons";
+import ArrowLeft from "@/assets/icons/figma/arrow-left.svg";
 import React from "react";
-import { Pressable, StyleSheet, TouchableOpacityProps } from "react-native";
+import {
+  Pressable,
+  type PressableProps,
+  type StyleProp,
+  StyleSheet,
+  type ViewStyle,
+} from "react-native";
 
-interface BackButtonProps extends TouchableOpacityProps {}
+interface BackButtonProps extends Omit<PressableProps, "style"> {
+  style?: StyleProp<ViewStyle>;
+}
 
 export function BackButton({ style, onPress, ...props }: BackButtonProps) {
   const router = useAppRouter();
@@ -22,7 +30,7 @@ export function BackButton({ style, onPress, ...props }: BackButtonProps) {
       style={[styles.backButton, style]}
       onPress={onPress ?? handleBack}
     >
-      <Ionicons name="chevron-back" size={20} color="black" />
+      <ArrowLeft width={16} height={16} color="#161A1D" />
     </Pressable>
   );
 }

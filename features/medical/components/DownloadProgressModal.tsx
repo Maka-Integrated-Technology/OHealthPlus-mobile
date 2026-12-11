@@ -1,3 +1,4 @@
+import { sheetColumn } from "@/constants/layout";
 import Button from "@/components/Button";
 import { Text } from "@/components/Text";
 import Colors from "@/constants/Colors";
@@ -87,7 +88,7 @@ export function DownloadProgressModal({
             </Text>
           </View>
 
-          <Button type="secondary" onPress={onCancel} style={styles.cancelButton}>
+          <Button size="lg" type="secondary" onPress={onCancel} style={styles.cancelButton}>
             Cancel Download
           </Button>
         </View>
@@ -103,6 +104,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   sheet: {
+    ...sheetColumn,
     backgroundColor: "white",
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,

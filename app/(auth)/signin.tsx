@@ -92,11 +92,11 @@ export default function SignInScreen() {
           <BackButton onPress={() => router.toWelcome()} />
 
           <View style={styles.header}>
-            <Text weight="bold" style={styles.title}>
+            <Text weight="semibold" style={styles.title}>
               Welcome Back!
             </Text>
             <Text style={styles.subtitle}>
-              Great to see you again, sign in to your OHealth account.
+              Great to see you again, sign in to your OHealth+ account.
             </Text>
           </View>
 
@@ -125,7 +125,7 @@ export default function SignInScreen() {
                       placeholder="Email"
                       keyboardType="email-address"
                       autoCapitalize="none"
-                      placeholderTextColor="#9CA3AF"
+                      placeholderTextColor="#9DA4AE"
                     />
 
                     <FormInputField
@@ -133,7 +133,7 @@ export default function SignInScreen() {
                       icon="password"
                       placeholder="Password"
                       secureTextEntry={!showPassword}
-                      placeholderTextColor="#9CA3AF"
+                      placeholderTextColor="#9DA4AE"
                       rightIcon={
                         showPassword ? "eye-off-outline" : "eye-outline"
                       }
@@ -155,10 +155,13 @@ export default function SignInScreen() {
 
                 <Button
                   onPress={() => handleSubmit()}
-                  disabled={isSubmitting}
+                  isLoading={isSubmitting}
+                  loadingText="Signing In…"
                   style={styles.submitBtn}
+                  size="lg"
+                  arrowRight
                 >
-                  {isSubmitting ? "Signing In…" : "Sign In →"}
+                  Sign In
                 </Button>
 
                 <View style={styles.dividerRow}>
@@ -198,15 +201,15 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 26,
     marginBottom: 8,
-    lineHeight: 26,
+    lineHeight: 28.6,
     color: "#161A1D",
-    letterSpacing: -0.5,
+    letterSpacing: -0.8,
   },
   subtitle: {
-    color: "#6B7280",
-    fontSize: 12.5,
-    lineHeight: 12.5,
-    letterSpacing: -0.2,
+    color: "#71717A",
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
   },
   form: { width: "100%", marginTop: 11, gap: 16 },
   inputGroup: { gap: 12, marginBottom: 16 },

@@ -1,6 +1,6 @@
 import Pressable from "@/components/Pressable";
 import { Text } from "@/components/Text";
-import MaskedView from "@react-native-masked-view/masked-view";
+import MaskedView from "@/components/MaskedView";
 import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 import { ImageBackground, ImageSourcePropType, StyleSheet, View } from "react-native";

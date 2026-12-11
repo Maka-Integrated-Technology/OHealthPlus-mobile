@@ -47,7 +47,7 @@ export default function NewPasswordScreen() {
         <BackButton onPress={() => router.back()} />
 
         <View style={styles.header}>
-          <Text weight="bold" style={styles.title}>
+          <Text weight="semibold" style={styles.title}>
             New Password
           </Text>
           <Text style={styles.subtitle}>
@@ -80,7 +80,7 @@ export default function NewPasswordScreen() {
                 icon="password"
                 placeholder="Enter password"
                 secureTextEntry={!showPassword}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor="#9DA4AE"
                 rightIcon={showPassword ? "eye-off-outline" : "eye-outline"}
                 onRightIconPress={() => setShowPassword((v) => !v)}
               />
@@ -90,7 +90,7 @@ export default function NewPasswordScreen() {
                 icon="password"
                 placeholder="Re-enter password"
                 secureTextEntry={!showConfirm}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor="#9DA4AE"
                 rightIcon={showConfirm ? "eye-off-outline" : "eye-outline"}
                 onRightIconPress={() => setShowConfirm((v) => !v)}
               />
@@ -99,8 +99,14 @@ export default function NewPasswordScreen() {
                 <Text style={styles.errorText}>{serverError}</Text>
               ) : null}
 
-              <Button onPress={() => handleSubmit()} disabled={isSubmitting}>
-                {isSubmitting ? "Resetting…" : "Reset Password"}
+              <Button
+                onPress={() => handleSubmit()}
+                isLoading={isSubmitting}
+                loadingText="Resetting…"
+                size="lg"
+                arrowRight
+              >
+                Reset Password
               </Button>
             </View>
           )}

@@ -22,6 +22,15 @@ export function formatLongDate(iso: string): string {
   return `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
 }
 
+/** "16/06/2026" — lab result list date (Figma). */
+export function formatNumericDate(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  return `${dd}/${mm}/${d.getFullYear()}`;
+}
+
 /** "Added on June 26, 2026" */
 export function formatAddedOn(iso: string): string {
   return `Added on ${formatLongDate(iso)}`;

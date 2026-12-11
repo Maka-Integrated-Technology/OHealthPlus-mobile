@@ -36,7 +36,7 @@ export function AllergyCard({ allergy, onDelete, deleting }: AllergyCardProps) {
         hitSlop={8}
         style={styles.deleteButton}
       >
-        <Ionicons name="trash-outline" size={20} color={Colors.red500} />
+        <Ionicons name="trash-outline" size={24} color={Colors.red500} />
       </TouchableOpacity>
     </View>
   );
@@ -45,13 +45,14 @@ export function AllergyCard({ allergy, onDelete, deleting }: AllergyCardProps) {
 const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
-    alignItems: "flex-start",
-    backgroundColor: Colors.lightBeige,
+    backgroundColor: "#FAFAFA",
     borderWidth: 1,
     borderColor: Colors.homeneutral,
     borderRadius: 16,
     paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingVertical: 8,
+    minHeight: 79,
+    alignItems: "center",
     gap: 12,
   },
   info: {
@@ -59,26 +60,26 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   name: {
-    fontSize: 15,
-    lineHeight: 18,
-    letterSpacing: -0.3,
-    color: Colors.black300,
+    fontSize: 16,
+    lineHeight: 17.6,
+    letterSpacing: -0.8,
+    color: "#1A1A1A",
   },
   date: {
-    fontSize: 12,
-    lineHeight: 16,
-    color: Colors.neutral,
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#9DA4AE",
   },
   severity: {
     fontSize: 12,
-    lineHeight: 16,
-    marginTop: 2,
+    lineHeight: 20,
   },
   severe: {
-    color: Colors.red500,
+    color: "#D92D20",
   },
   mild: {
-    color: "#D97706",
+    color: "#DC6803",
   },
   deleteButton: {
     padding: 4,

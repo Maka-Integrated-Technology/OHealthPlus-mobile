@@ -1,25 +1,33 @@
+import ChevronRight from "@/assets/icons/figma/chevron-right.svg";
 import { Text } from "@/components/Text";
 import Colors from "@/constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
+import type { ComponentType } from "react";
+import type { SvgProps } from "react-native-svg";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 interface RecordRowProps {
-  icon: keyof typeof Ionicons.glyphMap;
+  /** Ionicons name (fallback) */
+  icon?: keyof typeof Ionicons.glyphMap;
+  /** Figma vector icon (preferred) */
+  Icon?: ComponentType<SvgProps>;
   label: string;
   onPress?: () => void;
 }
 
 /** A single row on the Medical Records hub (icon + label + chevron). */
-export function RecordRow({ icon, label, onPress }: RecordRowProps) {
+export function RecordRow({ icon, Icon, label, onPress }: RecordRowProps) {
   return (
     <TouchableOpacity style={styles.row} onPress={onPress} activeOpacity={0.7}>
-      <View style={styles.iconWrapper}>
+      {Icon ? (
+        <Icon width={20} height={20} color={Colors.primary} />
+      ) : icon ? (
         <Ionicons name={icon} size={20} color={Colors.primary} />
-      </View>
+      ) : null}
       <Text weight="medium" style={styles.label}>
         {label}
       </Text>
-      <Ionicons name="chevron-forward" size={18} color={Colors.neutral300} />
+      <ChevronRight width={8} height={14} color={Colors.neutral300} />
     </TouchableOpacity>
   );
 }
@@ -28,27 +36,19 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: Colors.lightBeige,
+    backgroundColor: "#FAFAFA",
     borderWidth: 1,
     borderColor: Colors.homeneutral,
     borderRadius: 16,
+    height: 52,
     paddingHorizontal: 16,
-    paddingVertical: 16,
     gap: 12,
-  },
-  iconWrapper: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: Colors.lightBlue2,
-    alignItems: "center",
-    justifyContent: "center",
   },
   label: {
     flex: 1,
-    fontSize: 15,
-    lineHeight: 18,
-    letterSpacing: -0.3,
-    color: Colors.black300,
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#4D5761",
   },
 });

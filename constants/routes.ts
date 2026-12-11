@@ -36,6 +36,7 @@ export const ROUTES = {
     BOOK_APPOINTMENT: "/screens/appointments/BookAppointment",
     AVAILABLE_PROFESSIONALS: "/screens/appointments/AvailableProfessionals",
     PROFESSIONAL_PROFILE: "/screens/appointments/ProfessionalProfile",
+    NURSE_CARE_CATEGORY: "/screens/appointments/NurseCareCategory",
     SELECT_DATE_TIME: "/screens/appointments/SelectDateTime",
     CONFIRM_APPOINTMENT: "/screens/appointments/ConfirmAppointment",
     APPOINTMENT_CONFIRMED: "/screens/appointments/AppointmentConfirmed",
@@ -43,6 +44,13 @@ export const ROUTES = {
     VIDEO_CONSULTATION_SETUP: "/screens/appointments/VideoConsultationSetup",
     VIDEO_CALL: "/screens/appointments/VideoCall",
     CONSULTATION_COMPLETED: "/screens/appointments/ConsultationCompleted",
+    NURSE_SCHEDULE: "/screens/appointments/NurseSchedule",
+    NURSE_PATIENT_DETAILS: "/screens/appointments/NursePatientDetails",
+    NURSE_CONFIRM: "/screens/appointments/NurseConfirm",
+    NURSE_SUCCESS: "/screens/appointments/NurseSuccess",
+    APPOINTMENT_PAYMENT_METHOD: "/screens/appointments/PaymentMethod",
+    ADD_CARD: "/screens/appointments/AddCard",
+    CHAT_CONSULTATION: "/screens/appointments/ChatConsultation",
     APPOINTMENT_SUMMARY: "/screens/appointments/AppointmentSummary",
 
     // ============================================
@@ -64,6 +72,18 @@ export const ROUTES = {
     LAB_TEST_RESULT_DETAIL: "/screens/labs/TestResultDetail",
 
     // ============================================
+    // Pharmacy Routes
+    // ============================================
+    FIND_PHARMACY: "/screens/pharmacy/FindPharmacy",
+    PHARMACIES: "/screens/pharmacy/Pharmacies",
+    PHARMACY_MARKETPLACE: "/screens/pharmacy/Marketplace",
+    MEDICINE_OVERVIEW: "/screens/pharmacy/MedicineOverview",
+    PHARMACY_CART: "/screens/pharmacy/Cart",
+    PHARMACY_CHECKOUT: "/screens/pharmacy/Checkout",
+    PHARMACY_PAYMENT_SUCCESS: "/screens/pharmacy/PaymentSuccess",
+    TRACK_ORDER: "/screens/pharmacy/TrackOrder",
+
+    // ============================================
     // Messages Routes
     // ============================================
     AI_HEALTH_ASSISTANT: "/screens/messages/AIHealthAssistant",
@@ -76,6 +96,8 @@ export const ROUTES = {
     NOTIFICATIONS: "/screens/profile/Notifications",
     TERMS_AND_CONDITIONS: "/screens/profile/TermsAndConditions",
     PRIVACY_POLICY: "/screens/profile/PrivacyPolicy",
+    LANGUAGE: "/screens/profile/Language",
+    HELP: "/screens/profile/Help",
 
     // ============================================
     // Medical Records Routes
@@ -98,6 +120,9 @@ export const ROUTES = {
     SUBSCRIPTION: "/(paywall)/screens/Subscription",
     UPGRADE_PLAN: "/(paywall)/screens/UpgradePlan",
     PAYMENT_SUCCESS: "/(paywall)/screens/PaymentSuccess",
+    PREMIUM_PAYWALL: "/(paywall)/screens/Paywall",
+    AI_PAYWALL: "/(paywall)/screens/AIPaywall",
+    MY_SUBSCRIPTION: "/(paywall)/screens/MySubscription",
 
     // ============================================
     // Profile Routes (add when needed)
@@ -106,4 +131,9 @@ export const ROUTES = {
     // USER_PROFILE: '/(profile)/screens/UserProfile',
     // EDIT_PROFILE: '/(profile)/screens/EditProfile',
     // SETTINGS: '/(profile)/screens/Settings',
+
+    // ============================================
+    // Health Tracker Routes
+    // ============================================
+    HEALTH_TRACKER: "/screens/tracker/HealthTracker",
 } as const;

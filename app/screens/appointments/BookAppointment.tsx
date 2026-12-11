@@ -12,7 +12,7 @@ export default function BookAppointment() {
         <View style={styles.headerTitle}>
           <BackButton style={{ marginBottom: 0 }} />
           <Text weight="semibold" style={styles.headerTitleText}>
-            Choose a specialty
+            Choose a Specialty
           </Text>
         </View>
         <Text weight="regular" style={styles.headerDescription}>
