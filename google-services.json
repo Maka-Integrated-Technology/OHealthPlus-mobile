@@ -110,6 +110,14 @@
           }
         },
         {
+          "client_id": "546717814026-futfjgrie76njakm7s459naotlcoksdg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ohealth.patientapp.preview",
+            "certificate_hash": "45997c891a372e8431af03e1e445734472856e9f"
+          }
+        },
+        {
           "client_id": "546717814026-s3pp2k577u2k4qe9qs8almpe54ulg57h.apps.googleusercontent.com",
           "client_type": 3
         }
