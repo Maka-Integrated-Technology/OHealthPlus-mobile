@@ -1,0 +1,150 @@
+{
+  "project_info": {
+    "project_number": "546717814026",
+    "project_id": "ohealth-plus",
+    "storage_bucket": "ohealth-plus.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:546717814026:android:67cff830f13a5caf5b7ef3",
+        "android_client_info": {
+          "package_name": "com.ohealth.patientapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "546717814026-ti8q2nfovrtnqs8volpma23cbn7h8670.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ohealth.patientapp",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "546717814026-s3pp2k577u2k4qe9qs8almpe54ulg57h.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_MuFJBg9N3Z9ny7yI6MKGGDZ3jKjZ0JI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "546717814026-dh1d2pmelilpkkuniq0jk82gdmp4d706.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "546717814026-1a9q68mtl79c7q34fs0vsh9hupugljmp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ohealth.patientapp.preview"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:546717814026:android:3ab69e0bff45ddf25b7ef3",
+        "android_client_info": {
+          "package_name": "com.ohealth.patientapp.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "546717814026-oou2v4d2c5bc414ccgkm72nlkhmqpqmi.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ohealth.patientapp.dev",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "546717814026-s3pp2k577u2k4qe9qs8almpe54ulg57h.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_MuFJBg9N3Z9ny7yI6MKGGDZ3jKjZ0JI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "546717814026-dh1d2pmelilpkkuniq0jk82gdmp4d706.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "546717814026-1a9q68mtl79c7q34fs0vsh9hupugljmp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ohealth.patientapp.preview"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:546717814026:android:0086b965d2cc39365b7ef3",
+        "android_client_info": {
+          "package_name": "com.ohealth.patientapp.preview"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "546717814026-dafhpia7k6g7fr3f4b0en36bji2eoar8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ohealth.patientapp.preview",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "546717814026-futfjgrie76njakm7s459naotlcoksdg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ohealth.patientapp.preview",
+            "certificate_hash": "45997c891a372e8431af03e1e445734472856e9f"
+          }
+        },
+        {
+          "client_id": "546717814026-s3pp2k577u2k4qe9qs8almpe54ulg57h.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_MuFJBg9N3Z9ny7yI6MKGGDZ3jKjZ0JI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "546717814026-dh1d2pmelilpkkuniq0jk82gdmp4d706.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "546717814026-1a9q68mtl79c7q34fs0vsh9hupugljmp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ohealth.patientapp.preview"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

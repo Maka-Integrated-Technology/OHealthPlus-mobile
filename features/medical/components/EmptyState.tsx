@@ -13,7 +13,7 @@ export function EmptyState({ icon, title, subtitle }: EmptyStateProps) {
   return (
     <View style={styles.container}>
       <View style={styles.iconWrapper}>
-        <Ionicons name={icon} size={28} color={Colors.neutral600} />
+        <Ionicons name={icon} size={48} color={Colors.neutral600} />
       </View>
       <Text weight="semibold" style={styles.title}>
         {title}
@@ -31,30 +31,30 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: "center",
-    justifyContent: "center",
+    justifyContent: "flex-start",
+    paddingTop: 12,
     paddingHorizontal: 32,
     gap: 8,
   },
   iconWrapper: {
-    width: 64,
-    height: 64,
-    borderRadius: 20,
-    backgroundColor: Colors.homeneutral,
+    width: 48,
+    height: 48,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 8,
+    marginBottom: 4,
   },
   title: {
     fontSize: 16,
-    lineHeight: 19.2,
-    letterSpacing: -0.4,
-    color: Colors.black100,
+    lineHeight: 17.6,
+    letterSpacing: -0.8,
+    color: "#4D5761",
     textAlign: "center",
   },
   subtitle: {
-    fontSize: 13,
-    lineHeight: 19,
-    color: Colors.neutral,
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#4D5761",
     textAlign: "center",
   },
 });

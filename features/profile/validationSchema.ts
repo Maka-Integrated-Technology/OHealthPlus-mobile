@@ -13,13 +13,9 @@ export const personalInfoSchema = z.object({
     .refine((val) => NAME_PART_REGEX.test(val), {
       message: "Please enter a valid name",
     })
-    .refine(
-      (val) => {
-        const parts = val.trim().split(/\s+/).filter(Boolean);
-        return parts.length >= 2 && parts.every((p) => NAME_PART_REGEX.test(p));
-      },
-      { message: "Please enter your first and last name using letters only" },
-    ),
+    .refine((val) => val.trim().split(/\s+/).filter(Boolean).length >= 2, {
+      message: "Please enter your first and last name",
+    }),
   email: z.string().trim().email("Please enter a valid email address"),
 });
 

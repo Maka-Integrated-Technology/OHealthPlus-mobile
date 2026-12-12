@@ -1,7 +1,6 @@
 import Avatar, { AvatarFallback } from "@/components/Avatar";
 import { getNameInitials } from "@/utils/avatar";
 import Button from "@/components/Button";
-import Pressable from "@/components/Pressable";
 import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
@@ -29,31 +28,28 @@ export default function AvailableProfessionalCard({
   };
 
   return (
-    <Pressable
-      style={[styles.container, isSelected && styles.containerSelected]}
-      onPress={onSelect}
-    >
-      <View style={styles.professionalImage}>
-        <Avatar
-          imageUrl={professional.image}
-          size="4xl"
-          rounded="lg"
-          style={{ width: "100%", height: "100%" }}
-          accessibilityLabel={professional.name}
-        >
-          <AvatarFallback size="4xl" rounded="lg" style={{ width: "100%", height: "100%" }}>
-            {getNameInitials(professional.name)}
-          </AvatarFallback>
-        </Avatar>
-        <View style={styles.verificationBadge}>
-          <Image source={verification_icon} style={{ height: 20, width: 20 }} />
+    <View style={styles.container}>
+      <View style={{ flexDirection: "row", gap: 12 }}>
+        <View style={styles.professionalImage}>
+          <Avatar
+            imageUrl={professional.image}
+            size="4xl"
+            rounded="lg"
+            style={{ width: "100%", height: "100%" }}
+            accessibilityLabel={professional.name}
+          >
+            <AvatarFallback size="4xl" rounded="lg" style={{ width: "100%", height: "100%" }}>
+              {getNameInitials(professional.name)}
+            </AvatarFallback>
+          </Avatar>
+          <View style={styles.verificationBadge}>
+            <Image source={verification_icon} style={{ height: 20, width: 20 }} />
+          </View>
         </View>
-      </View>
 
-      <View style={{ flex: 1, gap: 12 }}>
-        <View style={{ gap: 8 }}>
-          <View>
-            <Text weight="semibold" style={styles.name}>
+        <View style={{ flex: 1, gap: 8, justifyContent: "center" }}>
+          <View style={{ gap: 6 }}>
+            <Text weight="semibold" style={styles.name} numberOfLines={1}>
               {professional.name}
             </Text>
             <Text weight="regular" style={styles.role}>
@@ -70,27 +66,25 @@ export default function AvailableProfessionalCard({
             <Text weight="regular" style={styles.reviews}>
               ({professional.total_reviews} reviews)
             </Text>
+            <View style={{ flex: 1 }} />
+            <Text weight="semibold" style={styles.consultationFee}>
+              {formatNaira(professional.consultation_fee)}/hr
+            </Text>
           </View>
         </View>
-
-        <Text weight="semibold" style={styles.consultationFee}>
-          {formatNaira(professional.consultation_fee)}
-        </Text>
-
-        {isSelected && (
-          <Button onPress={handleViewProfile} style={styles.viewProfileButton}>
-            View Profile →
-          </Button>
-        )}
       </View>
-    </Pressable>
+
+      <Button onPress={handleViewProfile} style={styles.viewProfileButton}>
+        View Profile
+      </Button>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   professionalImage: {
-    height: 100,
-    aspectRatio: 1,
+    width: 80,
+    height: 80,
     borderRadius: 12,
   },
   verificationBadge: {
@@ -113,7 +107,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 16.8,
     letterSpacing: -0.5,
-    color: Colors.primary,
+    color: "#1570EF",
   },
   rating: {
     fontSize: 12,
@@ -127,16 +121,14 @@ const styles = StyleSheet.create({
     color: Colors.neutral,
   },
   consultationFee: {
-    fontSize: 18,
-    lineHeight: 19.8,
-    letterSpacing: -0.8,
-    color: Colors.black300,
+    fontSize: 12,
+    lineHeight: 14.4,
+    color: "#D92D20",
   },
   container: {
-    flexDirection: "row",
-    gap: 12,
+    gap: 10,
     borderWidth: 1,
-    backgroundColor: Colors.lightBeige,
+    backgroundColor: "#FAFAFA",
     borderColor: Colors.homeneutral,
     padding: 14,
     borderRadius: 16,
@@ -161,6 +153,7 @@ const styles = StyleSheet.create({
   },
   viewProfileButton: {
     width: "100%",
-    marginTop: 4,
+    borderRadius: 12,
+    paddingVertical: 14,
   },
 });

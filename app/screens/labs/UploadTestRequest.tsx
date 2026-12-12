@@ -1,5 +1,5 @@
 import { BackButton } from "@/components/BackButton";
-import Button from "@/components/Button";
+import Button from "@/features/labs/components/LabButton";
 import Screen from "@/components/Screen";
 import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
@@ -51,8 +51,6 @@ export default function UploadTestRequest() {
 
 const styles = StyleSheet.create({
   header: {
-    borderBottomWidth: 1,
-    borderColor: Colors.homeneutral,
     paddingTop: 8,
     paddingBottom: 12,
     marginTop: 12,

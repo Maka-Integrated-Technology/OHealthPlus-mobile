@@ -1,4 +1,5 @@
 import Button, { AppleButton, GoogleButton } from "@/components/Button";
+import { sheetColumn } from "@/constants/layout";
 import React from "react";
 import { Image, Modal, Pressable, StyleSheet, View } from "react-native";
 import { authAssets } from "../assets";
@@ -28,7 +29,7 @@ export default function AuthModal({
     <Modal
       animationType="slide"
       visible={modalVisible}
-      backdropColor={"#0000"}
+      transparent
       statusBarTranslucent
       onDismiss={handleClose}
       onRequestClose={handleClose}
@@ -38,6 +39,8 @@ export default function AuthModal({
           <View style={styles.buttonContainer}>
             <Button
               style={{ width: "100%" }}
+              size="lg"
+              arrowRight
               onPress={() => {
                 createAccount();
                 handleClose();
@@ -48,6 +51,8 @@ export default function AuthModal({
             <Button
               type="secondary"
               style={{ width: "100%" }}
+              size="lg"
+              arrowRight
               onPress={() => {
                 signIn();
                 handleClose();
@@ -83,10 +88,10 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "flex-end",
     alignItems: "center",
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    backgroundColor: "rgba(0, 0, 0, 0.4)",
   },
   modalView: {
-    width: "100%",
+    ...sheetColumn,
     // height: "100%",
     backgroundColor: "white",
     borderRadius: 20,

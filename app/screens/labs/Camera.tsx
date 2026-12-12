@@ -25,22 +25,22 @@ export default function Camera() {
         resizeMode="cover"
       />
 
+      {captured && (
+        <Pressable
+          onPress={() => router.toReadingTestRequest()}
+          style={styles.uploadPill}
+        >
+          <Text weight="semibold" style={styles.uploadText}>
+            Upload
+          </Text>
+          <Ionicons name="checkmark" size={16} color="#1F2A37" />
+        </Pressable>
+      )}
+
       <View style={styles.bottomBar}>
-        {captured ? (
-          <Pressable
-            onPress={() => router.toReadingTestRequest()}
-            style={styles.uploadPill}
-          >
-            <Text weight="semibold" style={styles.uploadText}>
-              Upload
-            </Text>
-            <Ionicons name="checkmark" size={16} color="#1F2A37" />
-          </Pressable>
-        ) : (
-          <Pressable onPress={() => setCaptured(true)} style={styles.shutter}>
-            <View style={styles.shutterInner} />
-          </Pressable>
-        )}
+        <Pressable onPress={() => setCaptured(true)} style={styles.shutter}>
+          <View style={styles.shutterInner} />
+        </Pressable>
       </View>
     </View>
   );
@@ -68,9 +68,10 @@ const styles = StyleSheet.create({
   preview: {
     flex: 1,
     width: "100%",
+    maxHeight: 516,
   },
   bottomBar: {
-    height: 140,
+    height: 214,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -78,18 +79,22 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    borderWidth: 4,
+    borderWidth: 2.5,
     borderColor: "white",
     alignItems: "center",
     justifyContent: "center",
   },
   shutterInner: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: 70,
+    height: 70,
+    borderRadius: 35,
     backgroundColor: "white",
   },
   uploadPill: {
+    position: "absolute",
+    alignSelf: "center",
+    bottom: 214 + 13,
+    zIndex: 2,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",

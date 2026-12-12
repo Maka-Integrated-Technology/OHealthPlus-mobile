@@ -111,11 +111,11 @@ export default function SignUpScreen() {
           <BackButton onPress={() => router.toWelcome()} />
 
           <View style={styles.header}>
-            <Text weight="bold" style={styles.title}>
+            <Text weight="semibold" style={styles.title}>
               Create Your Account
             </Text>
             <Text style={styles.subtitle}>
-              Enter your info to create your OHealth account today.
+              Enter your info to create your OHealth+ account today.
             </Text>
           </View>
 
@@ -179,7 +179,7 @@ export default function SignUpScreen() {
                     icon="name"
                     placeholder="Name"
                     autoCapitalize="words"
-                    placeholderTextColor="#9CA3AF"
+                    placeholderTextColor="#9DA4AE"
                   />
 
                   <FormInputField
@@ -188,7 +188,7 @@ export default function SignUpScreen() {
                     placeholder="Email"
                     keyboardType="email-address"
                     autoCapitalize="none"
-                    placeholderTextColor="#9CA3AF"
+                    placeholderTextColor="#9DA4AE"
                   />
 
                   <FormInputField
@@ -196,7 +196,7 @@ export default function SignUpScreen() {
                     icon="password"
                     placeholder="Password"
                     secureTextEntry={!showPassword}
-                    placeholderTextColor="#9CA3AF"
+                    placeholderTextColor="#9DA4AE"
                     rightIcon={showPassword ? "eye-off-outline" : "eye-outline"}
                     onRightIconPress={() => setShowPassword((v) => !v)}
                   />
@@ -206,7 +206,7 @@ export default function SignUpScreen() {
                     icon="password"
                     placeholder="Confirm Password"
                     secureTextEntry={!showConfirmPassword}
-                    placeholderTextColor="#9CA3AF"
+                    placeholderTextColor="#9DA4AE"
                     rightIcon={
                       showConfirmPassword ? "eye-off-outline" : "eye-outline"
                     }
@@ -240,10 +240,13 @@ export default function SignUpScreen() {
 
                 <Button
                   onPress={() => handleSubmit()}
-                  disabled={isSubmitting}
+                  isLoading={isSubmitting}
+                  loadingText="Creating Account…"
                   style={styles.submitBtn}
+                  size="lg"
+                  arrowRight
                 >
-                  {isSubmitting ? "Creating Account…" : "Sign Up →"}
+                  Sign Up
                 </Button>
 
                 <View style={styles.dividerRow}>
@@ -283,9 +286,9 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 26,
     marginBottom: 8,
-    lineHeight: 26,
+    lineHeight: 28.6,
     color: "#161A1D",
-    letterSpacing: -0.5,
+    letterSpacing: -0.8,
   },
   subtitle: {
     color: "#6B7280",

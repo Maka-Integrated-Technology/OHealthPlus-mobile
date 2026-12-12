@@ -48,17 +48,13 @@ export default function GeneralInformationScreen() {
                   {row.label}
                 </Text>
                 <View style={styles.right}>
-                  <Text
-                    weight="medium"
-                    style={[styles.value, !row.value && styles.placeholder]}
-                  >
-                    {row.value ?? "Not set"}
-                  </Text>
-                  <Ionicons
-                    name="ellipsis-horizontal"
-                    size={18}
-                    color={Colors.neutral300}
-                  />
+                  {row.value ? (
+                    <Text weight="medium" style={styles.value}>
+                      {row.value}
+                    </Text>
+                  ) : (
+                    <Ionicons name="ellipsis-horizontal" size={24} color="#9DA4AE" />
+                  )}
                 </View>
               </View>
             ))}
@@ -67,7 +63,7 @@ export default function GeneralInformationScreen() {
       )}
 
       <View style={styles.footer}>
-        <Button onPress={() => router.toUpdateGeneralInformation()}>
+        <Button size="lg" onPress={() => router.toUpdateGeneralInformation()}>
           Update Information
         </Button>
       </View>
@@ -86,23 +82,25 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   group: {
-    gap: 12,
+    gap: 8,
   },
   row: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: Colors.lightBeige,
+    backgroundColor: "#FAFAFA",
     borderWidth: 1,
     borderColor: Colors.homeneutral,
     borderRadius: 16,
+    height: 52,
     paddingHorizontal: 16,
-    paddingVertical: 18,
   },
   label: {
-    fontSize: 15,
-    letterSpacing: -0.3,
-    color: Colors.neutral,
+    fontFamily: "Inter-Medium",
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#4D5761",
   },
   right: {
     flexDirection: "row",
@@ -110,14 +108,16 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   value: {
-    fontSize: 15,
-    letterSpacing: -0.3,
-    color: Colors.black300,
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#4D5761",
   },
   placeholder: {
     color: Colors.neutral300,
   },
   footer: {
-    paddingVertical: 16,
+    paddingTop: 16,
+    paddingBottom: 20,
   },
 });

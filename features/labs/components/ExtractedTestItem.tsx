@@ -14,13 +14,13 @@ export default function ExtractedTestItem({ test, onRemove }: ExtractedTestItemP
   return (
     <View style={styles.container}>
       <View style={styles.info}>
-        <Ionicons name="checkmark-circle" size={24} color={Colors.black100} />
+        <Ionicons name="checkmark-circle-outline" size={24} color={Colors.black100} />
         <Text weight="medium" style={styles.name}>
           {test.name}
         </Text>
       </View>
       <Pressable onPress={onRemove} hitSlop={8} style={styles.removeButton}>
-        <Ionicons name="close-circle-outline" size={20} color={Colors.red500} />
+        <Ionicons name="trash-outline" size={20} color={Colors.red500} />
       </Pressable>
     </View>
   );

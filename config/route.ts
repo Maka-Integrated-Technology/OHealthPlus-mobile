@@ -86,6 +86,8 @@ export const useAppRouter = () => {
         /** Kept original (misspelled) name for call-site compatibility. */
         toAvailabeleProfessionals: (params?: { specialityId?: string; specialityName?: string }) =>
             navigate(ROUTES.AVAILABLE_PROFESSIONALS, params),
+        toNurseCareCategory: (params?: { specialityId?: string; specialityName?: string }) =>
+            navigate(ROUTES.NURSE_CARE_CATEGORY, params),
         toProfessionalProfile: (params?: { professionalId?: string }) =>
             navigate(ROUTES.PROFESSIONAL_PROFILE, params),
         toSelectDateTime: (params?: { professionalId?: string; consultationType?: string }) =>
@@ -107,6 +109,31 @@ export const useAppRouter = () => {
             navigate(ROUTES.VIDEO_CALL, params),
         toConsultationCompleted: (params?: { doctorName?: string; appointmentId?: string }) =>
             navigate(ROUTES.CONSULTATION_COMPLETED, params),
+        toNurseSchedule: (params?: { professionalId?: string }) =>
+            navigate(ROUTES.NURSE_SCHEDULE, params),
+        toNursePatientDetails: (params?: Record<string, string>) =>
+            navigate(ROUTES.NURSE_PATIENT_DETAILS, params),
+        toNurseConfirm: (params?: Record<string, string>) =>
+            navigate(ROUTES.NURSE_CONFIRM, params),
+        toNursePayment: () =>
+            navigate(ROUTES.APPOINTMENT_PAYMENT_METHOD, { kind: "nurse" }),
+        toNurseSuccess: () => navigateReplace(ROUTES.NURSE_SUCCESS),
+        toAppointmentPaymentMethod: (params?: {
+            professionalId?: string;
+            consultationType?: string;
+            bookingDate?: string;
+            bookingTime?: string;
+            cardLast4?: string;
+        }) => navigate(ROUTES.APPOINTMENT_PAYMENT_METHOD, params),
+        toAddCard: (params?: {
+            kind?: string;
+            professionalId?: string;
+            consultationType?: string;
+            bookingDate?: string;
+            bookingTime?: string;
+        }) => navigate(ROUTES.ADD_CARD, params),
+        toChatConsultation: (params?: { appointmentId?: string; doctorName?: string }) =>
+            navigate(ROUTES.CHAT_CONSULTATION, params),
         toAppointmentSummary: (params?: { appointmentId?: string }) =>
             navigate(ROUTES.APPOINTMENT_SUMMARY, params),
 
@@ -135,6 +162,22 @@ export const useAppRouter = () => {
         toLabTestResultDetail: (params?: { id?: string }) =>
             navigate(ROUTES.LAB_TEST_RESULT_DETAIL, params),
 
+        // ============================================
+        // Pharmacy Navigation
+        // ============================================
+        toFindPharmacy: () => navigate(ROUTES.FIND_PHARMACY),
+        toPharmacies: () => navigate(ROUTES.PHARMACIES),
+        toPharmacyMarketplace: (params?: { pharmacyId?: string; tab?: string }) =>
+            navigate(ROUTES.PHARMACY_MARKETPLACE, params),
+        toMedicineOverview: (params: { id: string }) =>
+            navigate(ROUTES.MEDICINE_OVERVIEW, params),
+        toPharmacyCart: () => navigate(ROUTES.PHARMACY_CART),
+        toPharmacyCheckout: () => navigate(ROUTES.PHARMACY_CHECKOUT),
+        toPharmacyPaymentSuccess: (params?: { orderId?: string }) =>
+            navigateReplace(ROUTES.PHARMACY_PAYMENT_SUCCESS, params),
+        toTrackOrder: (params?: { orderId?: string }) =>
+            navigate(ROUTES.TRACK_ORDER, params),
+
         toAIHealthAssistant: () => navigate(ROUTES.AI_HEALTH_ASSISTANT),
 
         // ============================================
@@ -144,6 +187,8 @@ export const useAppRouter = () => {
         toChangePassword: () => navigate(ROUTES.CHANGE_PASSWORD),
         toNotifications: () => navigate(ROUTES.NOTIFICATIONS),
         toTermsAndConditions: () => navigate(ROUTES.TERMS_AND_CONDITIONS),
+        toLanguage: () => navigate(ROUTES.LANGUAGE),
+        toHelp: () => navigate(ROUTES.HELP),
         toPrivacyPolicy: () => navigate(ROUTES.PRIVACY_POLICY),
 
         // ============================================
@@ -183,9 +228,15 @@ export const useAppRouter = () => {
         // Paywall Navigation
         // ============================================
         toSubscription: () => navigate(ROUTES.SUBSCRIPTION),
-        toUpgradePlan: () => navigate(ROUTES.UPGRADE_PLAN),
+        toUpgradePlan: (params?: { plan?: string; cycle?: string }) =>
+            navigate(ROUTES.UPGRADE_PLAN, params),
+        toPaywall: () => navigate(ROUTES.PREMIUM_PAYWALL),
+        toAIPaywall: () => navigate(ROUTES.AI_PAYWALL),
+        toMySubscription: () => navigate(ROUTES.MY_SUBSCRIPTION),
         toPaymentSuccess: (params?: { plan?: string; amount?: string }) =>
             navigate(ROUTES.PAYMENT_SUCCESS, params),
+
+        toHealthTracker: () => navigate(ROUTES.HEALTH_TRACKER),
 
         // ============================================
         // Profile Navigation (uncomment when routes are added)

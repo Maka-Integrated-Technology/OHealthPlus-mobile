@@ -1,5 +1,6 @@
 import Avatar, { AvatarFallback } from "@/components/Avatar";
 import Button from "@/components/Button";
+import { BackButton } from "@/components/BackButton";
 import DetailHeader from "@/components/DetailHeader";
 import { FormInputField } from "@/components/forms";
 import Screen from "@/components/Screen";
@@ -121,12 +122,20 @@ export default function PersonalInformationScreen() {
   const profileImage = photoPreview ?? user?.image;
 
   return (
-    <Screen>
+    <Screen style={{ paddingHorizontal: 0 }}>
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
-        <DetailHeader title="Personal Information" />
+        {/* Figma: blue 196px band with a white title and the avatar overlapping it */}
+        <View style={styles.band}>
+          <View style={styles.bandHeader}>
+            <BackButton style={{ marginBottom: 0 }} />
+            <Text weight="semibold" style={styles.bandTitle}>
+              Personal Information
+            </Text>
+          </View>
+        </View>
 
         <Formik<PersonalInfoValues>
           initialValues={initialValues}
@@ -174,13 +183,13 @@ export default function PersonalInformationScreen() {
                 <View style={styles.avatarWrapper}>
                   <Avatar
                     imageUrl={profileImage}
-                    size="4xl"
-                    rounded="full"
+                    size="5xl"
+                    rounded="2xl"
                     accessibilityLabel={`${user?.first_name ?? ""} ${
                       user?.last_name ?? ""
                     }`.trim()}
                   >
-                    <AvatarFallback size="4xl" rounded="full">
+                    <AvatarFallback size="5xl" rounded="2xl">
                       {getNameInitials(
                         [user?.first_name, user?.last_name]
                           .filter(Boolean)
@@ -196,15 +205,12 @@ export default function PersonalInformationScreen() {
                     accessibilityLabel="Edit profile photo"
                   >
                     {isPending ? (
-                      <ActivityIndicator size="small" color="white" />
+                      <ActivityIndicator size="small" color="#161A1D" />
                     ) : (
-                      <Ionicons name="pencil" size={14} color="white" />
+                      <Ionicons name="create-outline" size={20} color="#161A1D" />
                     )}
                   </Pressable>
                 </View>
-                <Text weight="medium" style={styles.photoHint}>
-                  {profileImage ? "Tap to change photo" : "Add a profile photo"}
-                </Text>
               </View>
 
               {/* Form */}
@@ -215,7 +221,7 @@ export default function PersonalInformationScreen() {
                   icon="name"
                   placeholder="Full Name"
                   autoCapitalize="words"
-                  placeholderTextColor="#9CA3AF"
+                  placeholderTextColor="#9DA4AE"
                 />
 
                 <FormInputField
@@ -226,7 +232,7 @@ export default function PersonalInformationScreen() {
                   keyboardType="email-address"
                   autoCapitalize="none"
                   editable={false}
-                  placeholderTextColor="#9CA3AF"
+                  placeholderTextColor="#9DA4AE"
                 />
               </View>
 
@@ -236,12 +242,10 @@ export default function PersonalInformationScreen() {
                   onPress={() => handleSubmit()}
                   isLoading={isPending || isSubmitting}
                   loadingText="Saving…"
+                  size="lg"
                 >
                   Save Changes
                 </Button>
-                <Text weight="regular" style={styles.unavailableNote}>
-                  Email cannot be changed from the app.
-                </Text>
               </View>
             </ScrollView>
           )}
@@ -270,15 +274,24 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.primary,
   },
+  band: {
+    height: 196,
+    backgroundColor: Colors.primary,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+  },
+  bandHeader: { flexDirection: "row", alignItems: "center", gap: 12, paddingTop: 8 },
+  bandTitle: { fontSize: 18, lineHeight: 19.8, letterSpacing: -0.8, color: "white" },
   scrollContent: {
-    paddingTop: 16,
+    paddingTop: 0,
     paddingBottom: 40,
+    paddingHorizontal: 16,
     gap: 16,
   },
   photoSection: {
     alignItems: "center",
-    gap: 8,
-    paddingVertical: 8,
+    marginTop: -80,
+    marginBottom: 8,
   },
   avatarWrapper: {
     position: "relative",
@@ -287,21 +300,20 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: 0,
     bottom: 0,
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: Colors.primary,
+    width: 36,
+    height: 36,
+    borderTopLeftRadius: 16,
+    borderBottomRightRadius: 24,
+    backgroundColor: "#EFEFEF",
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 2,
-    borderColor: "white",
   },
   photoHint: {
     fontSize: 13,
     color: Colors.neutral400,
   },
   form: {
-    gap: 16,
+    gap: 24,
   },
   buttonWrapper: {
     marginTop: 8,

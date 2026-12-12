@@ -6,25 +6,18 @@ import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
 import { appointmentAssets } from "@/features/appointments/assets";
-import apple_icon from "@/features/appointments/assets/icons/apple.png";
-import google_icon from "@/features/appointments/assets/icons/google.png";
 import message_icon from "@/features/appointments/assets/icons/message_icon.png";
 import verification_icon from "@/features/appointments/assets/icons/verification_icon.png";
 import video_icon from "@/features/appointments/assets/icons/video_icon_2.png";
-import {
-  useCreateBooking,
-  useProfessional,
-} from "@/features/appointments/hooks/useAppointments";
-import type { BookingConsultationType } from "@/features/appointments/types";
+import { useProfessional } from "@/features/appointments/hooks/useAppointments";
 import {
   formatBookingDate,
   formatBookingTime,
   formatNaira,
 } from "@/features/appointments/utils/formatters";
-import { getApiErrorMessage } from "@/utils/apiError";
 import { getNameInitials } from "@/utils/avatar";
 import { useLocalSearchParams } from "expo-router";
-import { Image, Platform, ScrollView, StyleSheet, View } from "react-native";
+import { Image, ScrollView, StyleSheet, View } from "react-native";
 
 export default function ConfirmAppointment() {
   const router = useAppRouter();
@@ -37,32 +30,10 @@ export default function ConfirmAppointment() {
     }>();
 
   const { data: professional } = useProfessional(professionalId ?? "");
-  const { mutate: createBooking, isPending, error } = useCreateBooking();
 
   const consultationFee = professional?.consultation_fee ?? 0;
   const discount = 0;
   const total = consultationFee - discount;
-
-  const errorMessage = error ? getApiErrorMessage(error) : null;
-
-  const handleConfirm = () => {
-    if (!professionalId || !bookingDate || !bookingTime || !consultationType)
-      return;
-
-    createBooking(
-      {
-        professional_id: professionalId,
-        booking_date: bookingDate,
-        booking_time: bookingTime,
-        consultation_type: consultationType as BookingConsultationType,
-      },
-      {
-        onSuccess: (booking) => {
-          router.toAppointmentConfirmed({ bookingId: booking.id });
-        },
-      }
-    );
-  };
 
   const displayDate = bookingDate ? formatBookingDate(bookingDate) : "—";
   const displayTime = bookingTime ? formatBookingTime(bookingTime) : "—";
@@ -170,7 +141,7 @@ export default function ConfirmAppointment() {
           <View style={styles.paymentSummaryContent}>
             <View style={styles.paymentRow}>
               <Text weight="regular" style={styles.paymentLabel}>
-                Consultation fee
+                Consultation Fee
               </Text>
               <Text weight="semibold" style={styles.paymentValue}>
                 {formatNaira(consultationFee)}
@@ -195,42 +166,28 @@ export default function ConfirmAppointment() {
           </View>
         </View>
 
-        {errorMessage && (
-          <Text weight="regular" style={styles.errorText}>
-            {errorMessage}
-          </Text>
-        )}
-
         <Text weight="regular" style={styles.noteText}>
           You'll receive a reminder before your appointment. You can cancel or
           reschedule if needed.
         </Text>
       </ScrollView>
 
-      {/* Create booking — payment SDK not integrated yet */}
+      {/* Figma: single "Pay" CTA -> Payment Method (booking is created there) */}
       <View style={styles.paymentSection}>
-        {Platform.OS === "ios" && (
-          <Button
-            type="applePay"
-            onPress={handleConfirm}
-            icon={apple_icon}
-            style={styles.paymentButton}
-            disabled={isPending}
-          >
-            {isPending ? "Creating booking…" : "Pay with Apple Pay"}
-          </Button>
-        )}
-        {(Platform.OS === "android" || Platform.OS === "web") && (
-          <Button
-            type="googlePay"
-            onPress={handleConfirm}
-            icon={google_icon}
-            style={styles.paymentButton}
-            disabled={isPending}
-          >
-            {isPending ? "Creating booking…" : "Pay with Google Pay"}
-          </Button>
-        )}
+        <Button
+          size="lg"
+          onPress={() =>
+            router.toAppointmentPaymentMethod({
+              professionalId,
+              consultationType,
+              bookingDate,
+              bookingTime,
+            })
+          }
+          style={styles.paymentButton}
+        >
+          Pay
+        </Button>
       </View>
     </Screen>
   );

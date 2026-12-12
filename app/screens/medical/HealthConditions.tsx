@@ -70,7 +70,7 @@ export default function HealthConditionsScreen() {
       )}
 
       <View style={styles.footer}>
-        <Button onPress={() => router.toAddHealthCondition()}>
+        <Button size="lg" onPress={() => router.toAddHealthCondition()}>
           Add Condition
         </Button>
       </View>

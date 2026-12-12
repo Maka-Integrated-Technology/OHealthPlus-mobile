@@ -100,7 +100,7 @@ export default function ChangePasswordScreen() {
                   label="Current Password"
                   icon="password"
                   placeholder="Current Password"
-                  placeholderTextColor="#9CA3AF"
+                  placeholderTextColor="#9DA4AE"
                   secureTextEntry={!showCurrent}
                   rightIcon={showCurrent ? "eye-off-outline" : "eye-outline"}
                   onRightIconPress={() => setShowCurrent((v) => !v)}
@@ -111,7 +111,7 @@ export default function ChangePasswordScreen() {
                   label="New Password"
                   icon="password"
                   placeholder="New Password"
-                  placeholderTextColor="#9CA3AF"
+                  placeholderTextColor="#9DA4AE"
                   secureTextEntry={!showNew}
                   rightIcon={showNew ? "eye-off-outline" : "eye-outline"}
                   onRightIconPress={() => setShowNew((v) => !v)}
@@ -122,7 +122,7 @@ export default function ChangePasswordScreen() {
                   label="Confirm New Password"
                   icon="password"
                   placeholder="Confirm New Password"
-                  placeholderTextColor="#9CA3AF"
+                  placeholderTextColor="#9DA4AE"
                   secureTextEntry={!showConfirm}
                   rightIcon={showConfirm ? "eye-off-outline" : "eye-outline"}
                   onRightIconPress={() => setShowConfirm((v) => !v)}

@@ -1,3 +1,4 @@
+import ChevronRight from "@/assets/icons/figma/chevron-right.svg";
 import Pressable from "@/components/Pressable";
 import { Text } from "@/components/Text";
 import Colors from "@/constants/Colors";
@@ -27,9 +28,9 @@ export default function PaymentMethodRow({
       <Text weight="medium" style={styles.label}>
         {method.label}
       </Text>
-      <Ionicons
-        name="chevron-forward"
-        size={17}
+      <ChevronRight
+        width={8}
+        height={14}
         color={isSelected ? Colors.primary : Colors.neutral400}
       />
     </Pressable>

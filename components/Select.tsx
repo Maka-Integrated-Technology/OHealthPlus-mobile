@@ -1,5 +1,5 @@
 import Colors from "@/constants/Colors";
-import { Ionicons } from "@expo/vector-icons";
+import Svg, { Polyline } from "react-native-svg";
 import { useState } from "react";
 import {
   LayoutAnimation,
@@ -18,6 +18,35 @@ if (
   UIManager.setLayoutAnimationEnabledExperimental
 ) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
+}
+
+// Figma "Input dropdown" glyphs (19x19 box): chevron 10x5 stroke #6C737F, check 13x9 stroke #155EEF, both 1.6 wide.
+function Chevron({ up }: { up: boolean }) {
+  return (
+    <Svg width={19} height={19} viewBox="0 0 19 19" fill="none">
+      <Polyline
+        points={up ? "4.5,11.7 9.5,6.9 14.5,11.7" : "4.5,7.3 9.5,12.1 14.5,7.3"}
+        stroke="#6C737F"
+        strokeWidth={1.6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+function Check() {
+  return (
+    <Svg width={19} height={19} viewBox="0 0 19 19" fill="none">
+      <Polyline
+        points="3.2,9.8 7.1,13.6 15.8,5.4"
+        stroke="#155EEF"
+        strokeWidth={1.6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
 }
 
 export interface SelectOption<T extends string = string> {
@@ -83,11 +112,7 @@ export function Select<T extends string = string>({
         >
           {selected ? selected.label : placeholder}
         </Text>
-        <Ionicons
-          name={open ? "chevron-up" : "chevron-down"}
-          size={20}
-          color={Colors.neutral}
-        />
+        <Chevron up={open} />
       </TouchableOpacity>
 
       {open && (
@@ -99,10 +124,10 @@ export function Select<T extends string = string>({
                 key={option.value}
                 activeOpacity={0.7}
                 onPress={() => handleSelect(option)}
-                style={styles.optionRow}
+                style={[styles.optionRow, isSelected && { backgroundColor: "#FCFCFD" }]}
               >
                 <Text
-                  weight={isSelected ? "medium" : "regular"}
+                  weight="regular"
                   style={[
                     styles.optionText,
                     isSelected && styles.optionTextSelected,
@@ -110,13 +135,7 @@ export function Select<T extends string = string>({
                 >
                   {option.label}
                 </Text>
-                {isSelected && (
-                  <Ionicons
-                    name="checkmark"
-                    size={18}
-                    color={Colors.primary}
-                  />
-                )}
+                {isSelected && <Check />}
               </TouchableOpacity>
             );
           })}
@@ -126,58 +145,70 @@ export function Select<T extends string = string>({
   );
 }
 
+// Figma "Input dropdown" (add allergy / general information): 43px field, 7.7 radius,
+// white fill, #D2D6DB border (open: #84ADFF), Open Sans 15.4/23.1 #111927 (Open Sans is
+// not bundled, Inter is used), menu with #EFF4FF border + soft shadow, 43px items,
+// selected item #FCFCFD with a blue check.
 const styles = StyleSheet.create({
   field: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: Colors.neutral50,
-    borderRadius: 16,
-    paddingHorizontal: 14,
-    paddingVertical: 14,
-    borderWidth: 0.5,
-    borderColor: Colors.neutral200,
+    backgroundColor: "#FFFFFF",
+    borderRadius: 7.7,
+    paddingHorizontal: 13.5,
+    paddingVertical: 9.6,
+    minHeight: 43,
+    gap: 7.7,
+    borderWidth: 0.96,
+    borderColor: "#D2D6DB",
+    shadowColor: "#101828",
+    shadowOffset: { width: 0, height: 0.96 },
+    shadowOpacity: 0.05,
+    shadowRadius: 1.9,
   },
   fieldOpen: {
-    borderColor: Colors.primary,
-    borderWidth: 1,
+    borderColor: "#84ADFF",
   },
   fieldError: {
     borderColor: Colors.red500,
   },
   valueText: {
     flex: 1,
-    fontSize: 16,
-    lineHeight: 19.2,
-    letterSpacing: -0.4,
-    color: "black",
+    fontSize: 15.4,
+    lineHeight: 23.1,
+    color: "#111927",
   },
   placeholderText: {
-    color: "#9CA3AF",
+    color: "#6C737F",
   },
   options: {
-    marginTop: 6,
-    backgroundColor: Colors.neutral50,
-    borderRadius: 16,
-    borderWidth: 0.5,
-    borderColor: Colors.neutral200,
-    overflow: "hidden",
+    marginTop: 4,
+    paddingVertical: 3.85,
+    backgroundColor: "#FFFFFF",
+    borderRadius: 7.7,
+    borderWidth: 0.96,
+    borderColor: "#EFF4FF",
+    shadowColor: "#101828",
+    shadowOffset: { width: 0, height: 11.5 },
+    shadowOpacity: 0.08,
+    shadowRadius: 15.4,
+    elevation: 6,
   },
   optionRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingHorizontal: 14,
-    paddingVertical: 14,
-    borderBottomWidth: 0.5,
-    borderBottomColor: Colors.neutral200,
+    paddingHorizontal: 13.5,
+    paddingVertical: 9.6,
+    minHeight: 43,
   },
   optionText: {
-    fontSize: 15,
-    letterSpacing: -0.3,
-    color: Colors.neutral,
+    fontSize: 15.4,
+    lineHeight: 23.1,
+    color: "#111927",
   },
   optionTextSelected: {
-    color: Colors.black300,
+    color: "#111927",
   },
 });

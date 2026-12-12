@@ -1,5 +1,5 @@
 import { BackButton } from "@/components/BackButton";
-import Button from "@/components/Button";
+import Button from "@/features/labs/components/LabButton";
 import Pressable from "@/components/Pressable";
 import Screen from "@/components/Screen";
 import { Text } from "@/components/Text";
@@ -97,8 +97,6 @@ export default function ExtractedTests() {
 
 const styles = StyleSheet.create({
   header: {
-    borderBottomWidth: 1,
-    borderColor: Colors.homeneutral,
     paddingTop: 8,
     paddingBottom: 12,
     marginTop: 12,

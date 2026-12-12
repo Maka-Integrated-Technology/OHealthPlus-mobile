@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
     marginLeft: 4,
   },
   modalOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   modalContent: {
     position: "absolute",

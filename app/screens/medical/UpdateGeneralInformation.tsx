@@ -2,6 +2,7 @@ import Button from "@/components/Button";
 import DetailHeader from "@/components/DetailHeader";
 import { FormInputField, FormSelectField } from "@/components/forms";
 import Screen from "@/components/Screen";
+import { medicalInputContainer, medicalInputText, medicalLabel } from "@/features/medical/formStyles";
 import { useAppRouter } from "@/config/route";
 import {
   useGeneralInfo,
@@ -84,29 +85,39 @@ export default function UpdateGeneralInformationScreen() {
                   label="Height"
                   placeholder="Height (cm)"
                   keyboardType="numeric"
+                  labelStyle={medicalLabel}
+                  containerStyle={medicalInputContainer}
+                  style={medicalInputText}
+                  placeholderTextColor="#6C737F"
                 />
                 <FormInputField
                   name="weight"
                   label="Weight"
                   placeholder="Weight (kg)"
                   keyboardType="numeric"
+                  labelStyle={medicalLabel}
+                  containerStyle={medicalInputContainer}
+                  style={medicalInputText}
+                  placeholderTextColor="#6C737F"
                 />
                 <FormSelectField
                   name="bloodGroup"
                   label="Blood Group"
                   placeholder="Select blood group"
+                  labelStyle={medicalLabel}
                   options={bloodGroupOptions}
                 />
                 <FormSelectField
                   name="genotype"
                   label="Genotype"
                   placeholder="Select genotype"
+                  labelStyle={medicalLabel}
                   options={genotypeOptions}
                 />
               </ScrollView>
 
               <View style={styles.footer}>
-                <Button onPress={() => handleSubmit()} disabled={isSubmitting}>
+                <Button size="lg" onPress={() => handleSubmit()} disabled={isSubmitting}>
                   {isSubmitting ? "Updating…" : "Update Information"}
                 </Button>
               </View>

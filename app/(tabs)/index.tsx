@@ -1,5 +1,4 @@
 import AIHealthAssistantIcon from "@/assets/icons/AI-Health-Assistant.png";
-import notificationIcon from "@/assets/icons/notification.png";
 import Avatar, { AvatarFallback } from "@/components/Avatar";
 import Button from "@/components/Button";
 import Pressable from "@/components/Pressable";
@@ -8,18 +7,28 @@ import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
 import { useBookings } from "@/features/appointments/hooks/useAppointments";
-import { appointmentAssets } from "@/features/appointments/assets";
 import AppointmentCard from "@/features/appointments/components/AppointmentCard";
 import {
   formatBookingDateTime,
   isUpcomingBooking,
 } from "@/features/appointments/utils/formatters";
 import { useGetMe } from "@/features/auth/hooks/useAuth";
+import PremiumUpgradeModal from "@/features/premium/components/PremiumUpgradeModal";
+import { shouldShowUpgradeModal } from "@/features/subscription/access";
 import { getInitials } from "@/utils/avatar";
+import CalendarAdd from "@/assets/icons/figma/calendar-add.svg";
+import Hospital from "@/assets/icons/figma/hospital.svg";
+import Bell from "@/assets/icons/figma/notification.svg";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, Image, ScrollView, StyleSheet, View } from "react-native";
 
 export default function TabOneScreen() {
   const router = useAppRouter();
+  const [upgradeVisible, setUpgradeVisible] = useState(false);
+  useEffect(() => {
+    // Figma home state with the "Upgrade to Premium Care" overlay (once per launch).
+    if (shouldShowUpgradeModal()) setUpgradeVisible(true);
+  }, []);
 
   const { data: user } = useGetMe();
   const { data: bookings, isLoading: bookingsLoading } = useBookings();
@@ -39,13 +48,15 @@ export default function TabOneScreen() {
 
   const QuickAction = [
     {
-      icon: appointmentAssets.icons.bookconsultation,
+      Icon: CalendarAdd,
+      color: "#039855",
       onPress: () => router.toBookAppointments(),
       description: `Book a\nconsultation`,
     },
     {
-      icon: appointmentAssets.icons.bookappointment,
-      onPress: () => router.toBookAppointments(),
+      Icon: Hospital,
+      color: "#DC6803",
+      onPress: () => router.replace("/(tabs)/labs" as any),
       description: `Book a\nlab-test`,
     },
   ];
@@ -74,10 +85,7 @@ export default function TabOneScreen() {
           </Text>
         </View>
         <Pressable style={styles.notificationButton}>
-          <Image
-            style={{ height: 24, resizeMode: "contain" }}
-            source={notificationIcon}
-          />
+          <Bell width={24} height={24} color="#155EEF" />
         </Pressable>
       </View>
 
@@ -104,8 +112,11 @@ export default function TabOneScreen() {
               </Text>
             </View>
           </View>
-          <Button onPress={() => router.toAIHealthAssistant()}>
-            Start Conversation →
+          <Button
+            onPress={() => router.toAIHealthAssistant()}
+            style={{ alignSelf: "flex-start", marginLeft: 36, borderRadius: 12 }}
+          >
+            Start conversation
           </Button>
         </View>
 
@@ -120,10 +131,18 @@ export default function TabOneScreen() {
                   onPress={action.onPress}
                   style={styles.quickActionButton}
                 >
-                  <Image
-                    style={{ height: 40, width: 40, resizeMode: "cover" }}
-                    source={action.icon}
-                  />
+                  <View
+                    style={{
+                      height: 40,
+                      width: 40,
+                      borderRadius: 80,
+                      backgroundColor: action.color,
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <action.Icon width={24} height={24} color="white" />
+                  </View>
                   <View style={styles.quickActionButtonDescription}>
                     <Text
                       weight="regular"
@@ -147,7 +166,7 @@ export default function TabOneScreen() {
               onPress={() => router.replace("/(tabs)/appointments" as any)}
             >
               <Text weight="medium" style={styles.viewAllText}>
-                View All
+                View all
               </Text>
             </Pressable>
           </View>
@@ -183,6 +202,14 @@ export default function TabOneScreen() {
           )}
         </View>
       </ScrollView>
+      <PremiumUpgradeModal
+        visible={upgradeVisible}
+        onClose={() => setUpgradeVisible(false)}
+        onViewPlans={() => {
+          setUpgradeVisible(false);
+          router.toPaywall();
+        }}
+      />
     </Screen>
   );
 }

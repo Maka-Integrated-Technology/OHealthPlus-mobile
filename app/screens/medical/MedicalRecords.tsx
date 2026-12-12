@@ -2,7 +2,12 @@ import DetailHeader from "@/components/DetailHeader";
 import Screen from "@/components/Screen";
 import { useAppRouter } from "@/config/route";
 import { RecordRow } from "@/features/medical/components";
-import { Ionicons } from "@expo/vector-icons";
+import MedBlend from "@/assets/icons/figma/med-blend.svg";
+import MedDocument from "@/assets/icons/figma/med-document.svg";
+import MedHealth from "@/assets/icons/figma/med-health.svg";
+import MedHeart from "@/assets/icons/figma/med-heart.svg";
+import type { ComponentType } from "react";
+import type { SvgProps } from "react-native-svg";
 import { ScrollView, StyleSheet, View } from "react-native";
 
 export default function MedicalRecordsScreen() {
@@ -11,32 +16,39 @@ export default function MedicalRecordsScreen() {
   const rows: {
     id: string;
     label: string;
-    icon: keyof typeof Ionicons.glyphMap;
+    Icon: ComponentType<SvgProps>;
     onPress: () => void;
   }[] = [
     {
       id: "general",
       label: "General",
-      icon: "heart-outline",
+      Icon: MedHeart,
       onPress: () => router.toGeneralInformation(),
     },
     {
       id: "allergies",
       label: "Allergies",
-      icon: "alert-circle-outline",
+      Icon: MedBlend,
       onPress: () => router.toAllergies(),
     },
     {
       id: "lab-results",
       label: "Lab Results",
-      icon: "flask-outline",
+      Icon: MedDocument,
       onPress: () => router.toLabResults(),
     },
     {
       id: "health-conditions",
       label: "Health Conditions",
-      icon: "fitness-outline",
+      Icon: MedHealth,
       onPress: () => router.toHealthConditions(),
+    },
+    {
+      // Inferred entry point: Figma has no frame linking to the tracker.
+      id: "health-tracker",
+      label: "Health Tracker",
+      Icon: MedHealth,
+      onPress: () => router.toHealthTracker(),
     },
   ];
 
@@ -51,7 +63,7 @@ export default function MedicalRecordsScreen() {
           {rows.map((row) => (
             <RecordRow
               key={row.id}
-              icon={row.icon}
+              Icon={row.Icon}
               label={row.label}
               onPress={row.onPress}
             />

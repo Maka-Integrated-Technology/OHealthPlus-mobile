@@ -81,15 +81,9 @@ export const signUpSchema = z
       .refine((val) => NAME_PART_REGEX.test(val), {
         message: "Please enter a valid name",
       })
-      .refine(
-        (val) => {
-          const tokens = val.trim().split(/\s+/).filter(Boolean);
-          return tokens.length >= 2 && tokens.every((t) => NAME_PART_REGEX.test(t));
-        },
-        {
-          message: "Please enter your first and last name using letters only",
-        },
-      ),
+      .refine((val) => val.trim().split(/\s+/).filter(Boolean).length >= 2, {
+        message: "Please enter your first and last name",
+      }),
     email: z
       .string()
       .trim()

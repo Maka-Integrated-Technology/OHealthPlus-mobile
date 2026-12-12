@@ -1,3 +1,4 @@
+import { sheetColumn } from "@/constants/layout";
 import Button from "@/components/Button";
 import { Text } from "@/components/Text";
 import Colors from "@/constants/Colors";
@@ -144,6 +145,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   sheet: {
+    ...sheetColumn,
     backgroundColor: "white",
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,

@@ -1,8 +1,8 @@
-import premiumIcon from "@/assets/icons/lock-circle.png";
+import Ranking from "@/assets/icons/figma/ranking.svg";
 import Button from "@/components/Button";
 import { Text } from "@/components/Text";
 import Colors from "@/constants/Colors";
-import { Image, Modal, Pressable, StyleSheet, View } from "react-native";
+import { Modal, Pressable, StyleSheet, View } from "react-native";
 
 interface PremiumUpgradeModalProps {
   visible: boolean;
@@ -27,9 +27,11 @@ export default function PremiumUpgradeModal({
           style={styles.modalContainer}
           onPress={(e) => e.stopPropagation()}
         >
-          {/* Premium Icon */}
+          {/* Premium Icon: 56px #155EEF circle with white "ranking" glyph */}
           <View style={styles.iconContainer}>
-            <Image source={premiumIcon} resizeMode="contain" />
+            <View style={styles.iconCircle}>
+              <Ranking width={32} height={32} color="white" />
+            </View>
           </View>
 
           <View>
@@ -45,8 +47,10 @@ export default function PremiumUpgradeModal({
 
           {/* Buttons */}
           <View style={styles.buttonContainer}>
-            <Button onPress={onViewPlans}>View Plans</Button>
-            <Button onPress={onClose} type="secondary">
+            <Button onPress={onViewPlans} size="lg">
+              View Plans
+            </Button>
+            <Button onPress={onClose} type="secondary" size="lg">
               Not Now
             </Button>
           </View>
@@ -59,15 +63,15 @@ export default function PremiumUpgradeModal({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    backgroundColor: "rgba(0, 0, 0, 0.48)",
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 20,
   },
   modalContainer: {
     width: "100%",
-    maxWidth: 343,
-    backgroundColor: "white",
+    maxWidth: 346,
+    backgroundColor: "#FAFAFA",
     borderRadius: 24,
     padding: 16,
     gap: 14,
@@ -83,6 +87,14 @@ const styles = StyleSheet.create({
   },
   iconContainer: {
     alignItems: "center",
+  },
+  iconCircle: {
+    width: 56,
+    height: 56,
+    borderRadius: 80,
+    backgroundColor: "#155EEF",
+    alignItems: "center",
+    justifyContent: "center",
   },
   title: {
     fontSize: 26,
@@ -102,6 +114,6 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     width: "100%",
-    gap: 12,
+    gap: 16,
   },
 });

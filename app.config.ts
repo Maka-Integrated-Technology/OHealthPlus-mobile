@@ -44,12 +44,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   icon: "./assets/icons/logo.png",
   scheme: getAppScheme(),
   userInterfaceStyle: "automatic",
-  newArchEnabled: true,
-  splash: {
-    image: "./assets/icons/logo.png",
-    resizeMode: "contain",
-    backgroundColor: "#ffffff",
-  },
   ios: {
     supportsTablet: true,
     bundleIdentifier: getUniqueIdentifier(),
@@ -63,7 +57,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       foregroundImage: "./assets/icons/logo.png",
       backgroundColor: "#ffffff",
     },
-    edgeToEdgeEnabled: true,
     predictiveBackGestureEnabled: false,
     package: getUniqueIdentifier(),
   },
@@ -76,19 +69,23 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     "expo-router",
     "expo-font",
     "expo-web-browser",
+    [
+      "expo-splash-screen",
+      {
+        image: "./assets/icons/logo.png",
+        resizeMode: "contain",
+        backgroundColor: "#ffffff",
+      },
+    ],
     ...googleSignInPlugins,
     [
       "expo-build-properties",
       {
         ios: {
           deploymentTarget: "16.4",
-          newArchEnabled: true,
         },
         android: {
           minSdkVersion: 24,
-          compileSdkVersion: 35,
-          targetSdkVersion: 35,
-          newArchEnabled: true,
         },
       },
     ],

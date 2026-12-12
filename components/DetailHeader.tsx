@@ -1,4 +1,3 @@
-import Colors from "@/constants/Colors";
 import React from "react";
 import {
   StyleProp,
@@ -35,15 +34,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
     // paddingHorizontal: 16,
     paddingTop: 8,
-    paddingBottom: 12,
-    borderBottomWidth: 1,
-    borderColor: Colors.homeneutral,
+    // Figma "Header" (343x56, pad 8/0/8/0): no bottom divider.
+    paddingBottom: 8,
     gap: 12,
   },
   headerTitle: {
     fontSize: 18,
     lineHeight: 19.8,
     letterSpacing: -0.8,
-    color: Colors.black100,
+    color: "#161A1D",
   },
 });

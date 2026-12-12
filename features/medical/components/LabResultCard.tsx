@@ -3,7 +3,7 @@ import Colors from "@/constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import type { LabResultSummary } from "../types";
-import { formatLongDate } from "../utils/formatters";
+import { formatNumericDate } from "../utils/formatters";
 
 interface LabResultCardProps {
   result: LabResultSummary;
@@ -21,7 +21,7 @@ export function LabResultCard({ result, onDownload }: LabResultCardProps) {
           {result.name}
         </Text>
         <Text weight="regular" style={styles.meta}>
-          {formatLongDate(result.result_date)}
+          {formatNumericDate(result.result_date)}
         </Text>
         <Text weight="regular" style={styles.meta}>
           {result.lab_name}
@@ -43,19 +43,20 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: Colors.lightBeige,
-    borderWidth: 1,
-    borderColor: Colors.homeneutral,
+    backgroundColor: "#FAFAFA",
+    borderWidth: 0.5,
+    borderColor: "#E5E7EB",
     borderRadius: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingHorizontal: 10,
+    paddingVertical: 12,
+    minHeight: 77,
     gap: 12,
   },
   iconWrapper: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
-    backgroundColor: Colors.lightBlue2,
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: "#D1E0FF",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -64,15 +65,16 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   name: {
-    fontSize: 15,
-    lineHeight: 18,
-    letterSpacing: -0.3,
-    color: Colors.black300,
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#1B1B1D",
   },
   meta: {
     fontSize: 12,
-    lineHeight: 16,
-    color: Colors.neutral,
+    lineHeight: 14.4,
+    letterSpacing: -0.2,
+    color: "#7E7E7E",
   },
   downloadButton: {
     padding: 4,

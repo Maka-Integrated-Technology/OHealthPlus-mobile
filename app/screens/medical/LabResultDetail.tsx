@@ -13,6 +13,7 @@ import { formatLongDate } from "@/features/medical/utils/formatters";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
+import Svg, { Circle, Path, Polyline } from "react-native-svg";
 import {
   ActivityIndicator,
   Alert,
@@ -33,6 +34,7 @@ export default function LabResultDetailScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { data, isLoading } = useLabResult(id ?? "");
   const [shareOpen, setShareOpen] = useState(false);
+  const [toastVisible, setToastVisible] = useState(true);
 
   const handleShare = (method: ShareMethod) => {
     setShareOpen(false);
@@ -44,7 +46,7 @@ export default function LabResultDetailScreen() {
     <Screen>
       <View style={styles.header}>
         <BackButton />
-        <Text weight="semibold" style={styles.headerTitle}>
+        <Text weight="semibold" style={styles.headerTitle} numberOfLines={1}>
           {data?.name ?? "Lab Result"}
         </Text>
         <TouchableOpacity
@@ -53,7 +55,7 @@ export default function LabResultDetailScreen() {
           disabled={!data}
           hitSlop={8}
         >
-          <Ionicons name="share-social-outline" size={20} color={Colors.primary} />
+          <Ionicons name="share-social-outline" size={22} color={Colors.primary} />
         </TouchableOpacity>
       </View>
 
@@ -73,49 +75,63 @@ export default function LabResultDetailScreen() {
             contentContainerStyle={styles.content}
             showsVerticalScrollIndicator={false}
           >
-            <View style={styles.successBanner}>
-              <Ionicons name="checkmark-circle" size={18} color="#16A34A" />
-              <Text weight="medium" style={styles.successText}>
-                Download Successful
-              </Text>
-            </View>
-
-            {/* Lab header */}
-            <View style={styles.labHeader}>
-              <View style={styles.labIcon}>
-                <Ionicons name="business-outline" size={18} color={Colors.primary} />
+            {toastVisible ? (
+              <View style={styles.toast}>
+                <View style={styles.toastMessage}>
+                  <TickCircle />
+                  <Text weight="medium" style={styles.toastText}>
+                    Download Successful
+                  </Text>
+                </View>
+                <TouchableOpacity hitSlop={8} onPress={() => setToastVisible(false)}>
+                  <CloseX />
+                </TouchableOpacity>
               </View>
-              <View style={{ flex: 1 }}>
-                <Text weight="semibold" style={styles.labName}>
-                  {data.lab_name}
-                </Text>
-                <Text weight="regular" style={styles.labMeta}>
-                  {data.reference_no} · Generated {formatLongDate(data.generated_at)}
-                </Text>
+            ) : null}
+
+            <View style={styles.sheet}>
+              {/* Lab header */}
+              <View style={styles.labBlock}>
+                <View style={styles.labHeader}>
+                  {/* Placeholder: Figma shows the lab's own logo (36x36) */}
+                  <View style={styles.labLogo}>
+                    <Ionicons name="flask-outline" size={22} color={Colors.primary} />
+                  </View>
+                  <View style={{ flex: 1, gap: 8 }}>
+                    <Text weight="medium" style={styles.labName}>
+                      {data.lab_name.toUpperCase()}
+                    </Text>
+                  </View>
+                </View>
+                <View style={styles.refRow}>
+                  <Text weight="regular" style={styles.refText}>
+                    Ref ID: {data.reference_no}
+                  </Text>
+                  <Text weight="regular" style={[styles.refText, { textAlign: "right" }]}>
+                    Generated: {formatLongDate(data.generated_at)}
+                  </Text>
+                </View>
               </View>
-            </View>
 
-            {/* Patient information */}
-            <View style={styles.section}>
-              <Text weight="medium" style={styles.sectionTitle}>
-                PATIENT INFORMATION
-              </Text>
-              <InfoRow label="PATIENT NAME" value={data.patient_name} />
-              <InfoRow label="PATIENT ID" value={data.patient_id} />
-              <InfoRow
-                label="ORDERING PHYSICIAN"
-                value={data.ordering_physician}
-              />
-            </View>
+              {/* Patient information */}
+              <View style={styles.patientCard}>
+                <Text weight="medium" style={styles.sectionTitle}>
+                  PATIENT INFORMATION
+                </Text>
+                <InfoRow label="PATIENT NAME:" value={data.patient_name} />
+                <InfoRow label="PATIENT ID:" value={data.patient_id} />
+                <InfoRow label="ORDERING PHYSICIAN:" value={data.ordering_physician} />
+              </View>
 
-            {/* Parameters */}
-            <View style={styles.section}>
-              <LabParameterTable parameters={data.parameters} />
+              {/* Parameters */}
+              <View style={styles.tableCard}>
+                <LabParameterTable parameters={data.parameters} />
+              </View>
             </View>
           </ScrollView>
 
           <View style={styles.footer}>
-            <Button onPress={() => Alert.alert("View Full Report", "Coming soon")}>
+            <Button size="lg" onPress={() => Alert.alert("View Full Report", "Coming soon")}>
               View Full Report
             </Button>
           </View>
@@ -131,13 +147,37 @@ export default function LabResultDetailScreen() {
   );
 }
 
+// Figma "tick-circle" (bold, 24px, #039855) and "close" (14px cross) — drawn, not exported.
+function TickCircle() {
+  return (
+    <Svg width={24} height={24} viewBox="0 0 24 24" fill="none">
+      <Circle cx={12} cy={12} r={10} fill="#039855" />
+      <Polyline
+        points="7.8,12.3 10.7,15.2 16.3,9.4"
+        stroke="#D1FADF"
+        strokeWidth={1.6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+function CloseX() {
+  return (
+    <Svg width={24} height={24} viewBox="0 0 24 24" fill="none">
+      <Path d="M7 7L17 17M17 7L7 17" stroke="#039855" strokeWidth={1.5} strokeLinecap="round" />
+    </Svg>
+  );
+}
+
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <View style={styles.infoRow}>
       <Text weight="regular" style={styles.infoLabel}>
         {label}
       </Text>
-      <Text weight="medium" style={styles.infoValue}>
+      <Text weight="regular" style={styles.infoValue}>
         {value}
       </Text>
     </View>
@@ -149,17 +189,16 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     paddingTop: 8,
-    paddingBottom: 12,
-    borderBottomWidth: 1,
-    borderColor: Colors.homeneutral,
+    paddingBottom: 8,
     gap: 12,
   },
   headerTitle: {
     flex: 1,
+    textAlign: "center",
     fontSize: 18,
     lineHeight: 19.8,
     letterSpacing: -0.8,
-    color: Colors.black100,
+    color: "#161A1D",
   },
   shareButton: {
     width: 40,
@@ -169,7 +208,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.primary,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: Colors.beige,
+    backgroundColor: "#FAFAFA",
   },
   loader: {
     flex: 1,
@@ -181,75 +220,106 @@ const styles = StyleSheet.create({
     color: Colors.neutral,
   },
   content: {
-    paddingTop: 16,
+    paddingTop: 12,
     paddingBottom: 24,
-    gap: 16,
+    gap: 24,
   },
-  successBanner: {
+  toast: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 16,
+    backgroundColor: "#D1FADF",
+    borderRadius: 8,
+    padding: 16,
+  },
+  toastMessage: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    backgroundColor: "#F0FDF4",
-    borderWidth: 1,
-    borderColor: "#BBF7D0",
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
   },
-  successText: {
+  toastText: {
     fontSize: 14,
-    color: "#15803D",
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#039855",
+  },
+  sheet: {
+    backgroundColor: "#FAFAFA",
+    borderRadius: 24,
+    paddingTop: 16,
+    paddingHorizontal: 8,
+    paddingBottom: 8,
+    gap: 24,
+  },
+  labBlock: {
+    gap: 12,
   },
   labHeader: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
+    gap: 8,
   },
-  labIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: Colors.lightBlue2,
+  labLogo: {
+    width: 36,
+    height: 36,
+    borderRadius: 8,
+    backgroundColor: "#D1E0FF",
     alignItems: "center",
     justifyContent: "center",
   },
   labName: {
-    fontSize: 15,
-    letterSpacing: -0.3,
-    color: Colors.black300,
+    fontSize: 16,
+    lineHeight: 17.6,
+    letterSpacing: -0.8,
+    color: "#1A1A1A",
   },
-  labMeta: {
-    fontSize: 12,
-    lineHeight: 16,
-    color: Colors.neutral,
-    marginTop: 2,
+  refRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 16,
   },
-  section: {
-    backgroundColor: Colors.lightBeige,
-    borderWidth: 1,
-    borderColor: Colors.homeneutral,
-    borderRadius: 16,
-    padding: 16,
-    gap: 10,
+  refText: {
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#6C737F",
+  },
+  patientCard: {
+    paddingVertical: 16,
+    gap: 12,
+    borderRadius: 10,
   },
   sectionTitle: {
-    fontSize: 11,
-    letterSpacing: 0.4,
-    color: Colors.neutral600,
-    marginBottom: 2,
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#1A1A1A",
   },
   infoRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    gap: 4,
   },
   infoLabel: {
-    fontSize: 12,
-    color: Colors.neutral,
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#4D5761",
   },
   infoValue: {
-    fontSize: 13,
-    color: Colors.black300,
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#1A1A1A",
+    textAlign: "right",
+  },
+  tableCard: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: 16,
+    padding: 8,
   },
   footer: {
     paddingVertical: 16,

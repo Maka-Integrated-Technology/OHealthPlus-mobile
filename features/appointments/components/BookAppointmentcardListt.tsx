@@ -22,6 +22,12 @@ const SPECIALITY_IMAGE_MAP: Record<string, ImageSourcePropType> = {
   Counsellor: appointmentAssets.images.counsellor,
 };
 
+/** Figma labels: "General Doctor", "Counselor". */
+const DISPLAY_NAMES: Record<string, string> = {
+  doctor: "General Doctor",
+  counsellor: "Counselor",
+};
+
 function getSpecialityImage(name: string): ImageSourcePropType {
   return SPECIALITY_IMAGE_MAP[name] ?? appointmentAssets.images.doctor;
 }
@@ -95,12 +101,17 @@ export default function BookAppointmentCardList() {
     )
     .map((s) => ({
       image: getSpecialityImage(s.name),
-      text: s.name,
+      text: DISPLAY_NAMES[s.name.trim().toLowerCase()] ?? s.name,
       onPress: () =>
-        router.toAvailabeleProfessionals({
-          specialityId: s.id,
-          specialityName: s.name,
-        }),
+        s.name.trim().toLowerCase() === "nurse"
+          ? router.toNurseCareCategory({
+              specialityId: s.id,
+              specialityName: s.name,
+            })
+          : router.toAvailabeleProfessionals({
+              specialityId: s.id,
+              specialityName: s.name,
+            }),
     }));
 
   return (

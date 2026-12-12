@@ -120,7 +120,7 @@ export default function AddOtherConditionScreen() {
               </ScrollView>
 
               <View style={styles.footer}>
-                <Button onPress={() => handleSubmit()} disabled={isSubmitting}>
+                <Button size="lg" onPress={() => handleSubmit()} disabled={isSubmitting}>
                   {isSubmitting ? "Saving…" : "Save Condition"}
                 </Button>
               </View>

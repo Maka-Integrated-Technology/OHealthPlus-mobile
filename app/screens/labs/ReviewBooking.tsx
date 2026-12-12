@@ -5,6 +5,8 @@ import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
 import BookingSummaryCard from "@/features/labs/components/BookingSummaryCard";
 import PaymentInformationModal from "@/features/labs/components/PaymentInformationModal";
+import BankTransferSheet from "@/features/labs/components/BankTransferSheet";
+import UssdSheet from "@/features/labs/components/UssdSheet";
 import PaymentMethodRow from "@/features/labs/components/PaymentMethodRow";
 import { extractedTestsData } from "@/features/labs/constants/extractedTests";
 import { labsData } from "@/features/labs/constants/labs";
@@ -29,11 +31,17 @@ export default function ReviewBooking() {
     null
   );
   const [paymentModalVisible, setPaymentModalVisible] = useState(false);
+  const [bankVisible, setBankVisible] = useState(false);
+  const [ussdVisible, setUssdVisible] = useState(false);
 
   const handleSelectMethod = (id: PaymentMethodId) => {
     setSelectedMethod(id);
     if (id === "card") {
       setPaymentModalVisible(true);
+    } else if (id === "bank_transfer") {
+      setBankVisible(true);
+    } else if (id === "ussd") {
+      setUssdVisible(true);
     }
   };
 
@@ -60,10 +68,18 @@ export default function ReviewBooking() {
             Booking Details
           </Text>
           {(date || time) && (
-            <Text weight="regular" style={styles.dateTimeText}>
-              {date}
-              {time ? ` · ${time}` : ""}
-            </Text>
+            <View style={{ gap: 5 }}>
+              {date ? (
+                <Text weight="medium" style={styles.dateTimeText}>
+                  Date: {date}
+                </Text>
+              ) : null}
+              {time ? (
+                <Text weight="medium" style={styles.dateTimeText}>
+                  Time: {time.replace(" ", "")}
+                </Text>
+              ) : null}
+            </View>
           )}
           <BookingSummaryCard tests={extractedTestsData} serviceFee={SERVICE_FEE} />
         </View>
@@ -85,6 +101,23 @@ export default function ReviewBooking() {
         </View>
       </ScrollView>
 
+      <BankTransferSheet
+        visible={bankVisible}
+        amount={extractedTestsData.reduce((sum, t) => sum + t.price, 0) + SERVICE_FEE}
+        onClose={() => setBankVisible(false)}
+        onConfirmed={() => {
+          setBankVisible(false);
+          handlePaymentSubmit();
+        }}
+      />
+      <UssdSheet
+        visible={ussdVisible}
+        onClose={() => setUssdVisible(false)}
+        onPaid={() => {
+          setUssdVisible(false);
+          handlePaymentSubmit();
+        }}
+      />
       <PaymentInformationModal
         visible={paymentModalVisible}
         onClose={() => setPaymentModalVisible(false)}
@@ -96,8 +129,6 @@ export default function ReviewBooking() {
 
 const styles = StyleSheet.create({
   header: {
-    borderBottomWidth: 1,
-    borderColor: Colors.homeneutral,
     paddingTop: 8,
     paddingBottom: 12,
     marginTop: 12,
@@ -112,11 +143,11 @@ const styles = StyleSheet.create({
     color: Colors.black100,
   },
   content: {
-    gap: 39,
+    gap: 20,
     paddingBottom: 24,
   },
   section: {
-    gap: 13,
+    gap: 15,
   },
   sectionTitle: {
     fontSize: 18,
@@ -125,8 +156,8 @@ const styles = StyleSheet.create({
   },
   dateTimeText: {
     fontSize: 14,
-    lineHeight: 20,
-    color: Colors.neutral,
+    lineHeight: 24,
+    color: "#1F2A37",
   },
   paymentList: {
     gap: 20,

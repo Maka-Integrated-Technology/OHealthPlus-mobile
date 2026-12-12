@@ -1,3 +1,4 @@
+import { sheetColumn } from "@/constants/layout";
 import { Text } from "@/components/Text";
 import Colors from "@/constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
@@ -72,13 +73,14 @@ export function ShareResultSheet({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: "rgba(15, 23, 42, 0.4)",
+    backgroundColor: "rgba(0, 0, 0, 0.4)",
     justifyContent: "flex-end",
   },
   sheet: {
+    ...sheetColumn,
     backgroundColor: "white",
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
     paddingHorizontal: 20,
     paddingTop: 28,
     paddingBottom: 36,
@@ -92,23 +94,25 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   iconWrapper: {
-    width: 56,
-    height: 56,
-    borderRadius: 18,
-    backgroundColor: Colors.lightBlue2,
+    width: 48,
+    height: 48,
+    borderRadius: 12,
+    backgroundColor: "#D1E0FF",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 4,
   },
   title: {
-    fontSize: 16,
-    letterSpacing: -0.4,
-    color: Colors.black100,
+    fontSize: 18,
+    lineHeight: 19.8,
+    letterSpacing: -0.8,
+    color: "#161A1D",
   },
   subtitle: {
-    fontSize: 13,
-    lineHeight: 18,
-    color: Colors.neutral,
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#4D5761",
     textAlign: "center",
   },
   options: {
@@ -123,15 +127,17 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   optionIcon: {
-    width: 52,
-    height: 52,
-    borderRadius: 16,
-    backgroundColor: Colors.lightBlue2,
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    backgroundColor: "#D1E0FF",
     alignItems: "center",
     justifyContent: "center",
   },
   optionLabel: {
-    fontSize: 12,
-    color: Colors.neutral,
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#1F2A37",
   },
 });
