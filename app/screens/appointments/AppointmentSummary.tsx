@@ -42,6 +42,8 @@ export default function AppointmentSummaryScreen() {
     useCreateProfessionalReview(booking?.professional_id ?? "");
 
   const handleReview = async (data: { rating: number; comment?: string }) => {
+    // The server ties every review to one of the patient's bookings.
+    if (!appointmentId) return;
     await createReview({
       rating: data.rating,
       comment: data.comment,

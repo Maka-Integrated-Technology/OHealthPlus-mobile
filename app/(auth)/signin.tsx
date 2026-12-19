@@ -109,8 +109,18 @@ export default function SignInScreen() {
             onSubmit={async (values, { setSubmitting }) => {
               setServerError(null);
               try {
-                await login(values);
-                router.toHome();
+                // Password accepted: the server emails a login code and the
+                // session is only issued once that code is verified.
+                const challenge = await login({
+                  email: values.email.trim(),
+                  password: values.password,
+                });
+                router.toEmailVerification({
+                  email: values.email.trim(),
+                  mode: "login",
+                  challengeId: challenge.challenge_id,
+                  resendAfterSeconds: challenge.resend_after_seconds,
+                });
               } catch (err) {
                 setServerError(getApiErrorMessage(err, "Invalid email or password."));
               } finally {

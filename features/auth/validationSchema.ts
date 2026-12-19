@@ -1,5 +1,13 @@
 import { z } from "zod";
 
+/**
+ * Server rule (`POST /auth/signup`, reset and change password): at least 8
+ * characters, no composition rules. Keep in step with `PASSWORD_MIN_LENGTH` in
+ * the backend's `password-policy.ts`. Checking it here avoids a round trip.
+ */
+export const PASSWORD_MIN_LENGTH = 8;
+const PASSWORD_TOO_SHORT = `Password must be at least ${PASSWORD_MIN_LENGTH} characters`;
+
 /** Allow letters (incl. common Latin diacritics), spaces, apostrophes, hyphens. */
 export const NAME_PART_REGEX = /^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/;
 
@@ -92,7 +100,7 @@ export const signUpSchema = z
       .refine(hasCommonEmailTld, {
         message: "Please use an email address with a valid domain",
       }),
-    password: z.string().min(8, "Password must be at least 8 characters"),
+    password: z.string().min(PASSWORD_MIN_LENGTH, PASSWORD_TOO_SHORT),
     confirmPassword: z.string().min(1, "Please confirm your password"),
     agreetoTerms: z.boolean().refine((val) => val === true, {
       message: "Please agree to the Terms & Conditions and Privacy Policy",
@@ -120,7 +128,9 @@ export type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>;
 
 export const newPasswordSchema = z
   .object({
-    password: z.string().min(8, "Password must be at least 8 characters"),
+    /** The 6-digit code from the recovery email. */
+    code: z.string().regex(/^\d{6}$/, "Please enter the 6-digit code"),
+    password: z.string().min(PASSWORD_MIN_LENGTH, PASSWORD_TOO_SHORT),
     confirmPassword: z.string().min(1, "Please confirm your password"),
   })
   .refine((data) => data.password === data.confirmPassword, {
@@ -142,7 +152,10 @@ export const changePasswordSchema = z
     currentPassword: z.string().min(1, "Current password is required"),
     newPassword: z
       .string()
-      .min(8, "New password must be at least 8 characters"),
+      .min(
+        PASSWORD_MIN_LENGTH,
+        `New password must be at least ${PASSWORD_MIN_LENGTH} characters`,
+      ),
     confirmNewPassword: z.string().min(1, "Please confirm your new password"),
   })
   .refine((data) => data.newPassword === data.confirmNewPassword, {

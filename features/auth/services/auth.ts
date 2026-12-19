@@ -1,59 +1,159 @@
 import { axiosPublic, axiosPrivate } from "@/config/axios";
+import { isAxiosError } from "axios";
 import type {
+  AccountContext,
   ApiResponse,
+  AuthChallenge,
+  AuthMeResponse,
   AuthSession,
   AuthUser,
   ChangePasswordPayload,
-  Enable2faResponse,
   ForgotPasswordRequest,
   GoogleLoginRequest,
   LoginRequest,
+  LoginVerifyResult,
   LogoutRequest,
+  MfaChallenge,
+  ProfilePhotoDownload,
   RefreshTokenRequest,
   RefreshTokenResponse,
+  RegistrationBootstrap,
+  RegistrationPending,
+  ResendChallengeRequest,
   ResetPasswordRequest,
+  SessionResponse,
   SignupRequest,
   UpdateProfilePayload,
-  VerifySignupRequest,
+  VerifyChallengeRequest,
 } from "@/features/auth/types/auth";
+import {
+  toAuthSession,
+  toAuthUser,
+} from "@/features/auth/utils/accountContext";
 import { unwrapApiData } from "@/utils/apiResponse";
 
+/** The server answers a login-code check with a session or an MFA challenge. */
+function isSessionResponse(
+  data: SessionResponse | MfaChallenge,
+): data is SessionResponse {
+  return "access_token" in data;
+}
+
 class AuthService {
-  static signup = async (data: SignupRequest): Promise<AuthSession> => {
-    const response = await axiosPublic.post<ApiResponse<AuthSession>>(
+  /** Current legal versions and the intents signup accepts. */
+  static getRegistrationBootstrap =
+    async (): Promise<RegistrationBootstrap> => {
+      const response = await axiosPublic.get<
+        ApiResponse<RegistrationBootstrap>
+      >("/auth/registration/bootstrap");
+      return unwrapApiData(response.data);
+    };
+
+  /**
+   * Starts signup. No session is issued: the account stays pending until the
+   * emailed code is verified against the returned challenge.
+   */
+  static signup = async (data: SignupRequest): Promise<RegistrationPending> => {
+    const response = await axiosPublic.post<ApiResponse<RegistrationPending>>(
       "/auth/signup",
-      data
+      data,
     );
     return unwrapApiData(response.data);
   };
 
-  static login = async (data: LoginRequest): Promise<AuthSession> => {
-    const response = await axiosPublic.post<ApiResponse<AuthSession>>(
+  static verifySignup = async (
+    data: VerifyChallengeRequest,
+  ): Promise<AuthSession> => {
+    const response = await axiosPublic.post<ApiResponse<SessionResponse>>(
+      "/auth/verify",
+      data,
+    );
+    return toAuthSession(unwrapApiData(response.data));
+  };
+
+  /** Returns the replacement challenge; the old handle is superseded. */
+  static resendVerification = async (
+    data: ResendChallengeRequest,
+  ): Promise<AuthChallenge> => {
+    const response = await axiosPublic.post<ApiResponse<AuthChallenge>>(
+      "/auth/verify/resend",
+      data,
+    );
+    return unwrapApiData(response.data);
+  };
+
+  /**
+   * Password accepted: the server emails a login code and returns its
+   * challenge. A session only exists after `verifyLogin`.
+   */
+  static login = async (data: LoginRequest): Promise<AuthChallenge> => {
+    const response = await axiosPublic.post<ApiResponse<AuthChallenge>>(
       "/auth/login",
-      data
+      data,
     );
     return unwrapApiData(response.data);
   };
 
-  static googleLogin = async (data: GoogleLoginRequest): Promise<AuthSession> => {
+  static verifyLogin = async (
+    data: VerifyChallengeRequest,
+  ): Promise<LoginVerifyResult> => {
+    const response = await axiosPublic.post<
+      ApiResponse<SessionResponse | MfaChallenge>
+    >("/auth/login/verify", data);
+    const body = unwrapApiData<SessionResponse | MfaChallenge>(response.data);
+    return isSessionResponse(body)
+      ? { kind: "session", session: toAuthSession(body) }
+      : { kind: "mfa", challenge: body };
+  };
+
+  static resendLogin = async (
+    data: ResendChallengeRequest,
+  ): Promise<AuthChallenge> => {
+    const response = await axiosPublic.post<ApiResponse<AuthChallenge>>(
+      "/auth/login/resend",
+      data,
+    );
+    return unwrapApiData(response.data);
+  };
+
+  /** `challenge_id` here is the `mfa_challenge_id` from the login step. */
+  static verifyMfaLogin = async (
+    data: VerifyChallengeRequest,
+  ): Promise<AuthSession> => {
+    const response = await axiosPublic.post<ApiResponse<SessionResponse>>(
+      "/auth/login/mfa/verify",
+      data,
+    );
+    return toAuthSession(unwrapApiData(response.data));
+  };
+
+  /**
+   * Legacy endpoint: the server removed it. Kept only so the Google buttons
+   * still compile until the nonce-bound transaction flow replaces them.
+   */
+  static googleLogin = async (
+    data: GoogleLoginRequest,
+  ): Promise<AuthSession> => {
     const response = await axiosPublic.post<ApiResponse<AuthSession>>(
       "/auth/google-login",
-      data
+      data,
     );
     return unwrapApiData(response.data);
   };
 
   static refreshToken = async (
-    data: RefreshTokenRequest
+    data: RefreshTokenRequest,
   ): Promise<RefreshTokenResponse> => {
     const response = await axiosPublic.post<ApiResponse<RefreshTokenResponse>>(
       "/auth/refresh",
-      data
+      data,
     );
     return unwrapApiData(response.data);
   };
 
-  static forgotPassword = async (data: ForgotPasswordRequest): Promise<void> => {
+  static forgotPassword = async (
+    data: ForgotPasswordRequest,
+  ): Promise<void> => {
     await axiosPublic.post("/auth/forgot-password", data);
   };
 
@@ -61,35 +161,29 @@ class AuthService {
     await axiosPublic.post("/auth/reset-password", data);
   };
 
-  static verifySignup = async (data: VerifySignupRequest): Promise<void> => {
-    await axiosPublic.post("/auth/verify", data);
-  };
-
-  static resendVerification = async (data: { email: string }): Promise<void> => {
-    await axiosPublic.post("/auth/verify/resend", data);
-  };
-
-  static activateAccount = async (userId: string): Promise<void> => {
-    await axiosPublic.patch(`/auth/users/${userId}/activate`);
-  };
-
   static getMe = async (options?: {
     signal?: AbortSignal;
   }): Promise<AuthUser> => {
-    const response = await axiosPrivate.get<ApiResponse<AuthUser>>("/auth/me", {
-      signal: options?.signal,
-    });
-    return unwrapApiData(response.data);
+    const response = await axiosPrivate.get<ApiResponse<AuthMeResponse>>(
+      "/auth/me",
+      { signal: options?.signal },
+    );
+    return toAuthUser(
+      unwrapApiData<AuthMeResponse>(response.data).account_context,
+    );
   };
 
   static updateProfile = async (
     data: UpdateProfilePayload,
   ): Promise<AuthUser> => {
-    const response = await axiosPrivate.patch<ApiResponse<AuthUser>>(
+    const response = await axiosPrivate.patch<ApiResponse<AuthMeResponse>>(
       "/auth/me",
       data,
     );
-    return unwrapApiData(response.data);
+    return toAuthUser(
+      unwrapApiData<{ account_context: AccountContext }>(response.data)
+        .account_context,
+    );
   };
 
   static changePassword = async (
@@ -106,11 +200,37 @@ class AuthService {
     await axiosPrivate.post("/auth/logout", data);
   };
 
-  static enable2fa = async (userId: string): Promise<Enable2faResponse> => {
-    const response = await axiosPrivate.post<Enable2faResponse>(
-      `/auth/2fa/enable/${userId}`
-    );
-    return response.data;
+  /**
+   * Owner-authorized signed URL for the profile photo, or null when the
+   * account has none (the server answers 404).
+   */
+  static getProfilePhoto = async (): Promise<ProfilePhotoDownload | null> => {
+    try {
+      const response = await axiosPrivate.get<
+        ApiResponse<ProfilePhotoDownload>
+      >("/auth/me/profile-photo");
+      return unwrapApiData<ProfilePhotoDownload>(response.data);
+    } catch (err) {
+      if (isAxiosError(err) && err.response?.status === 404) return null;
+      throw err;
+    }
+  };
+
+  /** Multipart `file`: JPEG, PNG or WebP up to 5 MB. Replaces any existing photo. */
+  static uploadProfilePhoto = async (photo: {
+    uri: string;
+    mimeType: string;
+  }): Promise<void> => {
+    const extension = photo.mimeType.split("/")[1] ?? "jpg";
+    const form = new FormData();
+    form.append("file", {
+      uri: photo.uri,
+      name: `profile.${extension}`,
+      type: photo.mimeType,
+    } as unknown as Blob);
+    await axiosPrivate.post("/auth/me/profile-photo", form, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
   };
 }
 
