@@ -6,7 +6,6 @@ import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
 import { ROUTES } from "@/constants/routes";
 import { useGoogleLogin, useSignup } from "@/features/auth/hooks/useAuth";
-import type { UserRole } from "@/features/auth/types/auth";
 import {
   SignUpValues,
   signUpSchema,
@@ -107,6 +106,7 @@ export default function SignUpScreen() {
         <ScrollView
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
         >
           <BackButton onPress={() => router.toWelcome()} />
 
@@ -130,16 +130,17 @@ export default function SignUpScreen() {
                   setServerError("Please enter your first and last name.");
                   return;
                 }
-                await signUp({
+                const pending = await signUp({
                   first_name: parts.first_name,
                   last_name: parts.last_name,
-                  email: values.email,
+                  email: values.email.trim(),
                   password: values.password,
-                  role: [values.role as UserRole],
                 });
                 router.toEmailVerification({
-                  email: values.email,
+                  email: values.email.trim(),
                   mode: "signup",
+                  challengeId: pending.challenge_id,
+                  resendAfterSeconds: pending.resend_after_seconds,
                 });
               } catch (err) {
                 setServerError(getApiErrorMessage(err));

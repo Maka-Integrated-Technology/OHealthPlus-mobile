@@ -9,7 +9,7 @@ import {
   NewPasswordValues,
   newPasswordSchema,
 } from "@/features/auth/validationSchema";
-import { getApiErrorMessage } from "@/utils/apiError";
+import { getApiErrorCode, getApiErrorMessage } from "@/utils/apiError";
 import { toFormikValidate } from "@/utils/formikZod";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Formik } from "formik";
@@ -22,14 +22,17 @@ import {
   View,
 } from "react-native";
 
-const initialValues: NewPasswordValues = { password: "", confirmPassword: "" };
+const initialValues: NewPasswordValues = {
+  code: "",
+  password: "",
+  confirmPassword: "",
+};
 
 export default function NewPasswordScreen() {
   const router = useRouter();
-  const { token, email: _email } = useLocalSearchParams<{
-    token: string;
-    email?: string;
-  }>();
+  // The recovery email's link carries only the challenge handle; the 6-digit
+  // code is typed from the same email.
+  const { challengeId } = useLocalSearchParams<{ challengeId?: string }>();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -61,13 +64,40 @@ export default function NewPasswordScreen() {
           onSubmit={async (values, { setSubmitting }) => {
             setServerError(null);
             try {
+              if (!challengeId) {
+                setServerError(
+                  "This reset link is incomplete. Please open the link from your email again.",
+                );
+                return;
+              }
               await resetPassword({
-                token: token ?? "",
+                challenge_id: challengeId,
+                code: values.code,
                 newPassword: values.password,
               });
               router.push(ROUTES.PASSWORD_SUCCESS);
             } catch (err) {
-              setServerError(getApiErrorMessage(err));
+              const errorCode = getApiErrorCode(err);
+              if (errorCode === "AUTH_CHALLENGE_CODE_INVALID") {
+                setServerError(
+                  "That code is incorrect. Check your email and try again.",
+                );
+              } else if (
+                errorCode &&
+                [
+                  "AUTH_CHALLENGE_INVALID",
+                  "AUTH_CHALLENGE_EXPIRED",
+                  "AUTH_CHALLENGE_CONSUMED",
+                  "AUTH_CHALLENGE_SUPERSEDED",
+                  "AUTH_CHALLENGE_ATTEMPTS_EXHAUSTED",
+                ].includes(errorCode)
+              ) {
+                setServerError(
+                  "This reset link is no longer valid. Please request a new one.",
+                );
+              } else {
+                setServerError(getApiErrorMessage(err));
+              }
             } finally {
               setSubmitting(false);
             }
@@ -75,6 +105,15 @@ export default function NewPasswordScreen() {
         >
           {({ handleSubmit, isSubmitting }) => (
             <View style={styles.form}>
+              <FormInputField
+                name="code"
+                placeholder="6-digit code from your email"
+                keyboardType="number-pad"
+                maxLength={6}
+                autoComplete="one-time-code"
+                placeholderTextColor="#9DA4AE"
+              />
+
               <FormInputField
                 name="password"
                 icon="password"

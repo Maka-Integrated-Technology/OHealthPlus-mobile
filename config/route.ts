@@ -72,9 +72,16 @@ export const useAppRouter = () => {
         toSignUp: () => navigate(ROUTES.SIGN_UP),
         toSignIn: () => navigateReplace(ROUTES.SIGN_IN),
         toForgotPassword: () => navigate(ROUTES.FORGOT_PASSWORD),
-        toEmailVerification: (params?: { email?: string; mode?: "signup" | "reset" }) =>
-            navigate(ROUTES.EMAIL_VERIFICATION, params),
-        toNewPassword: (params: { token: string; email: string }) =>
+        // `challengeId` is the opaque handle of the pending challenge (signup,
+        // login code or MFA). It is not a credential; the code arrives by email.
+        toEmailVerification: (params?: {
+            email?: string;
+            mode?: "signup" | "login" | "mfa";
+            challengeId?: string;
+            resendAfterSeconds?: number;
+        }) => navigate(ROUTES.EMAIL_VERIFICATION, params),
+        // `challengeId` comes from the recovery email's link.
+        toNewPassword: (params: { challengeId: string }) =>
             navigate(ROUTES.NEW_PASSWORD, params),
         toPasswordSuccess: () => navigate(ROUTES.PASSWORD_SUCCESS),
 

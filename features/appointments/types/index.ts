@@ -71,7 +71,8 @@ export interface CreateBookingPayload {
 export interface CreateReviewPayload {
   rating: number;
   comment?: string;
-  booking_id?: string;
+  /** Required by the server: a review belongs to one of the patient's bookings. */
+  booking_id: string;
 }
 
 export interface ApiBooking {
