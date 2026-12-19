@@ -20,6 +20,7 @@ import {
   StyleSheet,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const initialValues: ForgotPasswordValues = { email: "" };
 
@@ -29,81 +30,88 @@ export default function ForgotPasswordScreen() {
   const { mutateAsync: forgotPassword } = useForgotPassword();
 
   return (
-    <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-    >
-      <ScrollView
-        contentContainerStyle={styles.container}
-        keyboardShouldPersistTaps="handled"
+    <SafeAreaView style={styles.container}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
-        <BackButton onPress={() => router.back()} />
-
-        <View style={styles.header}>
-          <Text weight="semibold" style={styles.title}>
-            Forgot Password?
-          </Text>
-          <Text style={styles.subtitle}>
-            Enter the email address linked to your OHealth+ account.
-          </Text>
-        </View>
-
-        <Formik
-          initialValues={initialValues}
-          validate={toFormikValidate(forgotPasswordSchema)}
-          onSubmit={async (values, { setSubmitting }) => {
-            setServerError(null);
-            try {
-              await forgotPassword({ email: values.email });
-              router.toEmailVerification({ email: values.email, mode: "reset" });
-            } catch (err) {
-              setServerError(getApiErrorMessage(err));
-            } finally {
-              setSubmitting(false);
-            }
-          }}
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
         >
-          {({ handleSubmit, isSubmitting }) => (
-            <View style={styles.form}>
-              <FormInputField
-                name="email"
-                icon="email"
-                placeholder="Email"
-                keyboardType="email-address"
-                autoCapitalize="none"
-                autoComplete="email"
-                placeholderTextColor="#9DA4AE"
-              />
+          <BackButton onPress={() => router.back()} />
 
-              {serverError ? (
-                <Text style={styles.errorText}>{serverError}</Text>
-              ) : null}
+          <View style={styles.header}>
+            <Text weight="semibold" style={styles.title}>
+              Forgot Password?
+            </Text>
+            <Text style={styles.subtitle}>
+              Enter the email address linked to your OHealth+ account.
+            </Text>
+          </View>
 
-              <Button
-                onPress={() => handleSubmit()}
-                isLoading={isSubmitting}
-                loadingText="Sending Code…"
-                size="lg"
-                arrowRight
-              >
-                Send Code
-              </Button>
-            </View>
-          )}
-        </Formik>
-      </ScrollView>
-    </KeyboardAvoidingView>
+          <Formik
+            initialValues={initialValues}
+            validate={toFormikValidate(forgotPasswordSchema)}
+            onSubmit={async (values, { setSubmitting }) => {
+              setServerError(null);
+              try {
+                await forgotPassword({ email: values.email });
+                router.toEmailVerification({
+                  email: values.email,
+                  mode: "reset",
+                });
+              } catch (err) {
+                setServerError(getApiErrorMessage(err));
+              } finally {
+                setSubmitting(false);
+              }
+            }}
+          >
+            {({ handleSubmit, isSubmitting }) => (
+              <View style={styles.form}>
+                <FormInputField
+                  name="email"
+                  icon="email"
+                  placeholder="Email"
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  autoComplete="email"
+                  placeholderTextColor="#9DA4AE"
+                />
+
+                {serverError ? (
+                  <Text style={styles.errorText}>{serverError}</Text>
+                ) : null}
+
+                <Button
+                  onPress={() => handleSubmit()}
+                  isLoading={isSubmitting}
+                  loadingText="Sending Code…"
+                  size="lg"
+                  arrowRight
+                >
+                  Send Code
+                </Button>
+              </View>
+            )}
+          </Formik>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1, backgroundColor: Colors.white },
-  container: {
-    flexGrow: 1,
-    paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 40,
-  },
+  // flex: { flex: 1 },
+  // container: {
+  //   flexGrow: 1,
+  //   // paddingHorizontal: 16,
+  //   paddingTop: 12,
+  //   paddingBottom: 40,
+  // },
+  container: { flex: 1, backgroundColor: Colors.white },
+  scrollContent: { padding: 16 },
   header: { marginBlock: 12 },
   title: {
     fontSize: 26,

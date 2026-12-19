@@ -1,16 +1,16 @@
-import AppointmentsOutline from "@/assets/icons/figma/tab-appointments.svg";
 import AppointmentsFilled from "@/assets/icons/figma/tab-appointments-active.svg";
-import AssistantOutline from "@/assets/icons/figma/tab-assistant.svg";
+import AppointmentsOutline from "@/assets/icons/figma/tab-appointments.svg";
 import AssistantFilled from "@/assets/icons/figma/tab-assistant-active.svg";
-import HomeOutline from "@/assets/icons/figma/tab-home.svg";
+import AssistantOutline from "@/assets/icons/figma/tab-assistant.svg";
 import HomeFilled from "@/assets/icons/figma/tab-home-active.svg";
-import MedsOutline from "@/assets/icons/figma/tab-meds.svg";
+import HomeOutline from "@/assets/icons/figma/tab-home.svg";
 import MedsFilled from "@/assets/icons/figma/tab-meds-active.svg";
-import ProfileOutline from "@/assets/icons/figma/tab-profile.svg";
+import MedsOutline from "@/assets/icons/figma/tab-meds.svg";
 import ProfileFilled from "@/assets/icons/figma/tab-profile-active.svg";
+import ProfileOutline from "@/assets/icons/figma/tab-profile.svg";
 import Colors from "@/constants/Colors";
 import type { BottomTabBarProps } from "expo-router/tabs";
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import Animated, {
   useAnimatedStyle,
@@ -18,7 +18,7 @@ import Animated, {
   withSpring,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Text } from "./Text";
+import * as Text from "./Text";
 
 // Figma nav icons: outline (#2C3131) when inactive, filled white when active.
 const iconMap = {
@@ -121,21 +121,22 @@ export function CustomTabBar({
               onPress={onPress}
             >
               <AnimatedTabItem isFocused={isFocused}>
-                <Icon width={24} height={24} color={isFocused ? "#fff" : "#2C3131"} />
+                <Icon
+                  width={24}
+                  height={24}
+                  color={isFocused ? "#fff" : "#2C3131"}
+                />
               </AnimatedTabItem>
 
               {isFocused && (
-                <Text
-                  style={[styles.tabLabel, styles.tabLabelActive]}
-                >
+                <Text.Text style={[styles.tabLabel, styles.tabLabelActive]}>
                   {getLabel()}
-                </Text>
+                </Text.Text>
               )}
             </Pressable>
           );
         })}
       </View>
-
     </View>
   );
 }

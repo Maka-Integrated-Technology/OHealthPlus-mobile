@@ -1,5 +1,4 @@
 import BrandLogo from "@/components/BrandLogo";
-import { Text } from "@/components/Text";
 import AuthModal from "@/features/auth/components/AuthModal";
 import { OnboardingContent } from "@/features/auth/components/onboardComponent";
 
@@ -7,7 +6,7 @@ import { onboardingData } from "@/features/auth/constants/onboardingData";
 import useAuthModal from "@/features/auth/hooks/useAuthModal";
 import { OnboardingSlide } from "@/features/auth/types/onboarding";
 import { useContentWidth } from "@/hooks/useContentWidth";
-import { useCallback, useMemo, useRef, useState } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import {
   FlatList,
   Image,
@@ -34,7 +33,7 @@ export default function TabTwoScreen() {
   const onViewableItemsChanged = useCallback(
     ({ viewableItems }: { viewableItems: ViewToken[] }) => {
       if (viewableItems.length > 0) {
-          setCurrentIndex(viewableItems[0].index ?? 0);
+        setCurrentIndex(viewableItems[0].index ?? 0);
       }
     },
     [], // Empty dependency array - function never changes
@@ -62,7 +61,14 @@ export default function TabTwoScreen() {
   return (
     <SafeAreaView style={styles.container}>
       {/*image header */}
-      <View style={{ position: "absolute", top: 78 - 20, alignSelf: "center", zIndex: 2 }}>
+      <View
+        style={{
+          position: "absolute",
+          top: 78 - 20,
+          alignSelf: "center",
+          zIndex: 2,
+        }}
+      >
         <BrandLogo />
       </View>
 

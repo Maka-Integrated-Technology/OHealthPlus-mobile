@@ -57,7 +57,7 @@ export default function SignUpScreen() {
       if (!idToken) {
         Alert.alert(
           "Google Sign-Up",
-          "Could not retrieve a Google ID token. Please try again."
+          "Could not retrieve a Google ID token. Please try again.",
         );
         return;
       }
@@ -77,14 +77,14 @@ export default function SignUpScreen() {
         if (err.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
           Alert.alert(
             "Google Sign-Up",
-            "Google Play Services is required for Google Sign-In."
+            "Google Play Services is required for Google Sign-In.",
           );
           return;
         }
       }
       Alert.alert(
         "Google Sign-Up",
-        getApiErrorMessage(err, "Google sign-in failed. Please try again.")
+        getApiErrorMessage(err, "Google sign-in failed. Please try again."),
       );
     }
   };
@@ -94,7 +94,7 @@ export default function SignUpScreen() {
       "Apple Sign-In",
       Platform.OS === "ios"
         ? "Social sign-in is not available in this build yet. Please create an account with email and password."
-        : "Apple Sign-In is only available on iOS. Please create an account with email and password."
+        : "Apple Sign-In is only available on iOS. Please create an account with email and password.",
     );
   };
 
@@ -280,7 +280,7 @@ export default function SignUpScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "white" },
+  container: { flex: 1, backgroundColor: Colors.white },
   scrollContent: { padding: 16 },
   header: { marginBlock: 12 },
   title: {
