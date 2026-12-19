@@ -21,6 +21,7 @@ import {
   StyleSheet,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const initialValues: NewPasswordValues = {
   code: "",
@@ -39,119 +40,121 @@ export default function NewPasswordScreen() {
   const { mutateAsync: resetPassword } = useResetPassword();
 
   return (
-    <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-    >
-      <ScrollView
-        contentContainerStyle={styles.container}
-        keyboardShouldPersistTaps="handled"
+    <SafeAreaView style={styles.flex}>
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
-        <BackButton onPress={() => router.back()} />
-
-        <View style={styles.header}>
-          <Text weight="semibold" style={styles.title}>
-            New Password
-          </Text>
-          <Text style={styles.subtitle}>
-            Enter your new password to successfully reset it.
-          </Text>
-        </View>
-
-        <Formik
-          initialValues={initialValues}
-          validate={toFormikValidate(newPasswordSchema)}
-          onSubmit={async (values, { setSubmitting }) => {
-            setServerError(null);
-            try {
-              if (!challengeId) {
-                setServerError(
-                  "This reset link is incomplete. Please open the link from your email again.",
-                );
-                return;
-              }
-              await resetPassword({
-                challenge_id: challengeId,
-                code: values.code,
-                newPassword: values.password,
-              });
-              router.push(ROUTES.PASSWORD_SUCCESS);
-            } catch (err) {
-              const errorCode = getApiErrorCode(err);
-              if (errorCode === "AUTH_CHALLENGE_CODE_INVALID") {
-                setServerError(
-                  "That code is incorrect. Check your email and try again.",
-                );
-              } else if (
-                errorCode &&
-                [
-                  "AUTH_CHALLENGE_INVALID",
-                  "AUTH_CHALLENGE_EXPIRED",
-                  "AUTH_CHALLENGE_CONSUMED",
-                  "AUTH_CHALLENGE_SUPERSEDED",
-                  "AUTH_CHALLENGE_ATTEMPTS_EXHAUSTED",
-                ].includes(errorCode)
-              ) {
-                setServerError(
-                  "This reset link is no longer valid. Please request a new one.",
-                );
-              } else {
-                setServerError(getApiErrorMessage(err));
-              }
-            } finally {
-              setSubmitting(false);
-            }
-          }}
+        <ScrollView
+          contentContainerStyle={styles.container}
+          keyboardShouldPersistTaps="handled"
         >
-          {({ handleSubmit, isSubmitting }) => (
-            <View style={styles.form}>
-              <FormInputField
-                name="code"
-                placeholder="6-digit code from your email"
-                keyboardType="number-pad"
-                maxLength={6}
-                autoComplete="one-time-code"
-                placeholderTextColor="#9DA4AE"
-              />
+          <BackButton onPress={() => router.back()} />
 
-              <FormInputField
-                name="password"
-                icon="password"
-                placeholder="Enter password"
-                secureTextEntry={!showPassword}
-                placeholderTextColor="#9DA4AE"
-                rightIcon={showPassword ? "eye-off-outline" : "eye-outline"}
-                onRightIconPress={() => setShowPassword((v) => !v)}
-              />
+          <View style={styles.header}>
+            <Text weight="semibold" style={styles.title}>
+              New Password
+            </Text>
+            <Text style={styles.subtitle}>
+              Enter your new password to successfully reset it.
+            </Text>
+          </View>
 
-              <FormInputField
-                name="confirmPassword"
-                icon="password"
-                placeholder="Re-enter password"
-                secureTextEntry={!showConfirm}
-                placeholderTextColor="#9DA4AE"
-                rightIcon={showConfirm ? "eye-off-outline" : "eye-outline"}
-                onRightIconPress={() => setShowConfirm((v) => !v)}
-              />
+          <Formik
+            initialValues={initialValues}
+            validate={toFormikValidate(newPasswordSchema)}
+            onSubmit={async (values, { setSubmitting }) => {
+              setServerError(null);
+              try {
+                if (!challengeId) {
+                  setServerError(
+                    "This reset link is incomplete. Please open the link from your email again.",
+                  );
+                  return;
+                }
+                await resetPassword({
+                  challenge_id: challengeId,
+                  code: values.code,
+                  newPassword: values.password,
+                });
+                router.push(ROUTES.PASSWORD_SUCCESS);
+              } catch (err) {
+                const errorCode = getApiErrorCode(err);
+                if (errorCode === "AUTH_CHALLENGE_CODE_INVALID") {
+                  setServerError(
+                    "That code is incorrect. Check your email and try again.",
+                  );
+                } else if (
+                  errorCode &&
+                  [
+                    "AUTH_CHALLENGE_INVALID",
+                    "AUTH_CHALLENGE_EXPIRED",
+                    "AUTH_CHALLENGE_CONSUMED",
+                    "AUTH_CHALLENGE_SUPERSEDED",
+                    "AUTH_CHALLENGE_ATTEMPTS_EXHAUSTED",
+                  ].includes(errorCode)
+                ) {
+                  setServerError(
+                    "This reset link is no longer valid. Please request a new one.",
+                  );
+                } else {
+                  setServerError(getApiErrorMessage(err));
+                }
+              } finally {
+                setSubmitting(false);
+              }
+            }}
+          >
+            {({ handleSubmit, isSubmitting }) => (
+              <View style={styles.form}>
+                <FormInputField
+                  name="code"
+                  placeholder="6-digit code from your email"
+                  keyboardType="number-pad"
+                  maxLength={6}
+                  autoComplete="one-time-code"
+                  placeholderTextColor="#9DA4AE"
+                />
 
-              {serverError ? (
-                <Text style={styles.errorText}>{serverError}</Text>
-              ) : null}
+                <FormInputField
+                  name="password"
+                  icon="password"
+                  placeholder="Enter password"
+                  secureTextEntry={!showPassword}
+                  placeholderTextColor="#9DA4AE"
+                  rightIcon={showPassword ? "eye-off-outline" : "eye-outline"}
+                  onRightIconPress={() => setShowPassword((v) => !v)}
+                />
 
-              <Button
-                onPress={() => handleSubmit()}
-                isLoading={isSubmitting}
-                loadingText="Resetting…"
-                size="lg"
-                arrowRight
-              >
-                Reset Password
-              </Button>
-            </View>
-          )}
-        </Formik>
-      </ScrollView>
-    </KeyboardAvoidingView>
+                <FormInputField
+                  name="confirmPassword"
+                  icon="password"
+                  placeholder="Re-enter password"
+                  secureTextEntry={!showConfirm}
+                  placeholderTextColor="#9DA4AE"
+                  rightIcon={showConfirm ? "eye-off-outline" : "eye-outline"}
+                  onRightIconPress={() => setShowConfirm((v) => !v)}
+                />
+
+                {serverError ? (
+                  <Text style={styles.errorText}>{serverError}</Text>
+                ) : null}
+
+                <Button
+                  onPress={() => handleSubmit()}
+                  isLoading={isSubmitting}
+                  loadingText="Resetting…"
+                  size="lg"
+                  arrowRight
+                >
+                  Reset Password
+                </Button>
+              </View>
+            )}
+          </Formik>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 

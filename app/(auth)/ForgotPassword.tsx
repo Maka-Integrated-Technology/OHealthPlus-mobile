@@ -20,6 +20,7 @@ import {
   StyleSheet,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const initialValues: ForgotPasswordValues = { email: "" };
 
@@ -30,87 +31,89 @@ export default function ForgotPasswordScreen() {
   const { mutateAsync: forgotPassword } = useForgotPassword();
 
   return (
-    <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-    >
-      <ScrollView
-        contentContainerStyle={styles.container}
-        keyboardShouldPersistTaps="handled"
+    <SafeAreaView style={styles.flex}>
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
-        <BackButton onPress={() => router.back()} />
+        <ScrollView
+          contentContainerStyle={styles.container}
+          keyboardShouldPersistTaps="handled"
+        >
+          <BackButton onPress={() => router.back()} />
 
-        <View style={styles.header}>
-          <Text weight="semibold" style={styles.title}>
-            Forgot Password?
-          </Text>
-          <Text style={styles.subtitle}>
-            Enter the email address linked to your OHealth+ account.
-          </Text>
-        </View>
-
-        {sentTo ? (
-          <View style={styles.form}>
-            <Text style={styles.subtitle}>
-              If an account exists for {sentTo}, we have emailed a reset link
-              and a 6-digit code. Open the link on this device to choose a new
-              password.
+          <View style={styles.header}>
+            <Text weight="semibold" style={styles.title}>
+              Forgot Password?
             </Text>
-            <Button onPress={() => router.toSignIn()} size="lg" arrowRight>
-              Back to Sign In
-            </Button>
+            <Text style={styles.subtitle}>
+              Enter the email address linked to your OHealth+ account.
+            </Text>
           </View>
-        ) : null}
 
-        {sentTo ? null : (
-          <Formik
-            initialValues={initialValues}
-            validate={toFormikValidate(forgotPasswordSchema)}
-            onSubmit={async (values, { setSubmitting }) => {
-              setServerError(null);
-              try {
-                // The server answers the same for known and unknown emails and
-                // returns no handle: it is only delivered in the emailed link.
-                await forgotPassword({ email: values.email.trim() });
-                setSentTo(values.email.trim());
-              } catch (err) {
-                setServerError(getApiErrorMessage(err));
-              } finally {
-                setSubmitting(false);
-              }
-            }}
-          >
-            {({ handleSubmit, isSubmitting }) => (
-              <View style={styles.form}>
-                <FormInputField
-                  name="email"
-                  icon="email"
-                  placeholder="Email"
-                  keyboardType="email-address"
-                  autoCapitalize="none"
-                  autoComplete="email"
-                  placeholderTextColor="#9DA4AE"
-                />
+          {sentTo ? (
+            <View style={styles.form}>
+              <Text style={styles.subtitle}>
+                If an account exists for {sentTo}, we have emailed a reset link
+                and a 6-digit code. Open the link on this device to choose a new
+                password.
+              </Text>
+              <Button onPress={() => router.toSignIn()} size="lg" arrowRight>
+                Back to Sign In
+              </Button>
+            </View>
+          ) : null}
 
-                {serverError ? (
-                  <Text style={styles.errorText}>{serverError}</Text>
-                ) : null}
+          {sentTo ? null : (
+            <Formik
+              initialValues={initialValues}
+              validate={toFormikValidate(forgotPasswordSchema)}
+              onSubmit={async (values, { setSubmitting }) => {
+                setServerError(null);
+                try {
+                  // The server answers the same for known and unknown emails and
+                  // returns no handle: it is only delivered in the emailed link.
+                  await forgotPassword({ email: values.email.trim() });
+                  setSentTo(values.email.trim());
+                } catch (err) {
+                  setServerError(getApiErrorMessage(err));
+                } finally {
+                  setSubmitting(false);
+                }
+              }}
+            >
+              {({ handleSubmit, isSubmitting }) => (
+                <View style={styles.form}>
+                  <FormInputField
+                    name="email"
+                    icon="email"
+                    placeholder="Email"
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    autoComplete="email"
+                    placeholderTextColor="#9DA4AE"
+                  />
 
-                <Button
-                  onPress={() => handleSubmit()}
-                  isLoading={isSubmitting}
-                  loadingText="Sending…"
-                  size="lg"
-                  arrowRight
-                >
-                  Send Reset Link
-                </Button>
-              </View>
-            )}
-          </Formik>
-        )}
-      </ScrollView>
-    </KeyboardAvoidingView>
+                  {serverError ? (
+                    <Text style={styles.errorText}>{serverError}</Text>
+                  ) : null}
+
+                  <Button
+                    onPress={() => handleSubmit()}
+                    isLoading={isSubmitting}
+                    loadingText="Sending…"
+                    size="lg"
+                    arrowRight
+                  >
+                    Send Reset Link
+                  </Button>
+                </View>
+              )}
+            </Formik>
+          )}
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
