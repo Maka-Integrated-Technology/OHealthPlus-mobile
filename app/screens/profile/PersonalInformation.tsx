@@ -12,7 +12,6 @@ import {
   useUpdateProfile,
   useUploadProfilePhoto,
 } from "@/features/auth/hooks/useAuth";
-import { splitFullName } from "@/features/auth/validationSchema";
 import {
   PersonalInfoValues,
   personalInfoSchema,
@@ -43,10 +42,8 @@ export default function PersonalInformationScreen() {
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
 
   const initialValues: PersonalInfoValues = {
-    full_name: [user?.first_name, user?.last_name]
-      .filter(Boolean)
-      .join(" ")
-      .trim(),
+    first_name: user?.first_name ?? "",
+    last_name: user?.last_name ?? "",
     email: user?.email ?? "",
   };
 
@@ -153,17 +150,9 @@ export default function PersonalInformationScreen() {
           validate={toFormikValidate(personalInfoSchema)}
           onSubmit={async (values, { setSubmitting }) => {
             try {
-              const parts = splitFullName(values.full_name);
-              if (!parts) {
-                Alert.alert(
-                  "Update name",
-                  "Please enter your first and last name."
-                );
-                return;
-              }
               await updateProfile({
-                first_name: parts.first_name,
-                last_name: parts.last_name,
+                first_name: values.first_name.trim(),
+                last_name: values.last_name.trim(),
               });
               Alert.alert(
                 "Profile updated",
@@ -226,11 +215,24 @@ export default function PersonalInformationScreen() {
               {/* Form */}
               <View style={styles.form}>
                 <FormInputField
-                  name="full_name"
-                  label="Full Name"
+                  name="first_name"
+                  label="First Name"
                   icon="name"
-                  placeholder="Full Name"
+                  placeholder="First Name"
                   autoCapitalize="words"
+                  autoComplete="given-name"
+                  textContentType="givenName"
+                  placeholderTextColor="#9DA4AE"
+                />
+
+                <FormInputField
+                  name="last_name"
+                  label="Last Name"
+                  icon="name"
+                  placeholder="Last Name"
+                  autoCapitalize="words"
+                  autoComplete="family-name"
+                  textContentType="familyName"
                   placeholderTextColor="#9DA4AE"
                 />
 

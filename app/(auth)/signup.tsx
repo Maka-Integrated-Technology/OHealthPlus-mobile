@@ -6,11 +6,7 @@ import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
 import { ROUTES } from "@/constants/routes";
 import { useGoogleLogin, useSignup } from "@/features/auth/hooks/useAuth";
-import {
-  SignUpValues,
-  signUpSchema,
-  splitFullName,
-} from "@/features/auth/validationSchema";
+import { SignUpValues, signUpSchema } from "@/features/auth/validationSchema";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { toFormikValidate } from "@/utils/formikZod";
 import {
@@ -33,7 +29,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 const initialValues: SignUpValues = {
   role: "PATIENT",
-  name: "",
+  first_name: "",
+  last_name: "",
   email: "",
   password: "",
   confirmPassword: "",
@@ -125,14 +122,9 @@ export default function SignUpScreen() {
             onSubmit={async (values, { setSubmitting }) => {
               setServerError(null);
               try {
-                const parts = splitFullName(values.name);
-                if (!parts) {
-                  setServerError("Please enter your first and last name.");
-                  return;
-                }
                 const pending = await signUp({
-                  first_name: parts.first_name,
-                  last_name: parts.last_name,
+                  first_name: values.first_name.trim(),
+                  last_name: values.last_name.trim(),
                   email: values.email.trim(),
                   password: values.password,
                 });
@@ -176,10 +168,22 @@ export default function SignUpScreen() {
 
                 <View style={styles.inputGroup}>
                   <FormInputField
-                    name="name"
+                    name="first_name"
                     icon="name"
-                    placeholder="Name"
+                    placeholder="First name"
                     autoCapitalize="words"
+                    autoComplete="given-name"
+                    textContentType="givenName"
+                    placeholderTextColor="#9DA4AE"
+                  />
+
+                  <FormInputField
+                    name="last_name"
+                    icon="name"
+                    placeholder="Last name"
+                    autoCapitalize="words"
+                    autoComplete="family-name"
+                    textContentType="familyName"
                     placeholderTextColor="#9DA4AE"
                   />
 

@@ -59,39 +59,26 @@ function hasCommonEmailTld(email: string): boolean {
   return COMMON_EMAIL_TLDS.has(labels[labels.length - 1]);
 }
 
-/**
- * Split a free-form name string into [first, last]:
- *  - First whitespace-separated token (trimmed) -> first_name
- *  - Remaining tokens joined by single spaces -> last_name
- * Returns null when only one token is present.
- */
-export function splitFullName(fullName: string): {
-  first_name: string;
-  last_name: string;
-} | null {
-  const parts = fullName.trim().split(/\s+/).filter(Boolean);
-  if (parts.length < 2) return null;
-  return { first_name: parts[0], last_name: parts.slice(1).join(" ") };
-}
+/** Server limit for `first_name` and `last_name` (RegisterAccountDto). */
+export const NAME_MAX_LENGTH = 100;
+
+/** One required name part, e.g. `personName("first name")`. */
+export const personName = (label: string) =>
+  z
+    .string()
+    .trim()
+    .min(1, `Please enter your ${label}`)
+    .max(NAME_MAX_LENGTH, `Your ${label} must be ${NAME_MAX_LENGTH} characters or fewer`)
+    .refine((val) => NAME_PART_REGEX.test(val), {
+      message: `Please enter a valid ${label}`,
+    });
 
 export const signUpSchema = z
   .object({
     /** "PATIENT" or "DOCTOR" — sent to the backend as role: [value] */
     role: z.enum(["PATIENT", "DOCTOR"]).default("PATIENT"),
-    /**
-     * Single free-form name field shown to the user. On submit we split this
-     * into first_name/last_name before calling the backend API.
-     */
-    name: z
-      .string()
-      .trim()
-      .min(1, "Please enter your name")
-      .refine((val) => NAME_PART_REGEX.test(val), {
-        message: "Please enter a valid name",
-      })
-      .refine((val) => val.trim().split(/\s+/).filter(Boolean).length >= 2, {
-        message: "Please enter your first and last name",
-      }),
+    first_name: personName("first name"),
+    last_name: personName("last name"),
     email: z
       .string()
       .trim()
