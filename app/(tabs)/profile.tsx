@@ -15,7 +15,11 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
-import { useGetMe, useLogout } from "@/features/auth/hooks/useAuth";
+import {
+  useGetMe,
+  useLogout,
+  useProfilePhotoUrl,
+} from "@/features/auth/hooks/useAuth";
 import { getInitials } from "@/utils/avatar";
 import {
   ActivityIndicator,
@@ -40,6 +44,7 @@ export default function ProfileScreen() {
   const router = useAppRouter();
   const { mutateAsync: logout, isPending: isLoggingOut } = useLogout();
   const { data: user, isLoading, isError, refetch } = useGetMe();
+  const photoUrl = useProfilePhotoUrl();
 
   const handleLogout = () => {
     Alert.alert("Log out", "Are you sure you want to log out?", [
@@ -202,7 +207,7 @@ export default function ProfileScreen() {
         {/* Avatar overlapping header. */}
         <View style={styles.avatarWrapper}>
           <Avatar
-            imageUrl={user?.image}
+            imageUrl={photoUrl}
             size="5xl"
             rounded="3xl"
             accessibilityLabel={

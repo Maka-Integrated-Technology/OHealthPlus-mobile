@@ -26,6 +26,7 @@ const initialValues: ForgotPasswordValues = { email: "" };
 export default function ForgotPasswordScreen() {
   const router = useAppRouter();
   const [serverError, setServerError] = useState<string | null>(null);
+  const [sentTo, setSentTo] = useState<string | null>(null);
   const { mutateAsync: forgotPassword } = useForgotPassword();
 
   return (
@@ -48,49 +49,66 @@ export default function ForgotPasswordScreen() {
           </Text>
         </View>
 
-        <Formik
-          initialValues={initialValues}
-          validate={toFormikValidate(forgotPasswordSchema)}
-          onSubmit={async (values, { setSubmitting }) => {
-            setServerError(null);
-            try {
-              await forgotPassword({ email: values.email });
-              router.toEmailVerification({ email: values.email, mode: "reset" });
-            } catch (err) {
-              setServerError(getApiErrorMessage(err));
-            } finally {
-              setSubmitting(false);
-            }
-          }}
-        >
-          {({ handleSubmit, isSubmitting }) => (
-            <View style={styles.form}>
-              <FormInputField
-                name="email"
-                icon="email"
-                placeholder="Email"
-                keyboardType="email-address"
-                autoCapitalize="none"
-                autoComplete="email"
-                placeholderTextColor="#9DA4AE"
-              />
+        {sentTo ? (
+          <View style={styles.form}>
+            <Text style={styles.subtitle}>
+              If an account exists for {sentTo}, we have emailed a reset link
+              and a 6-digit code. Open the link on this device to choose a new
+              password.
+            </Text>
+            <Button onPress={() => router.toSignIn()} size="lg" arrowRight>
+              Back to Sign In
+            </Button>
+          </View>
+        ) : null}
 
-              {serverError ? (
-                <Text style={styles.errorText}>{serverError}</Text>
-              ) : null}
+        {sentTo ? null : (
+          <Formik
+            initialValues={initialValues}
+            validate={toFormikValidate(forgotPasswordSchema)}
+            onSubmit={async (values, { setSubmitting }) => {
+              setServerError(null);
+              try {
+                // The server answers the same for known and unknown emails and
+                // returns no handle: it is only delivered in the emailed link.
+                await forgotPassword({ email: values.email.trim() });
+                setSentTo(values.email.trim());
+              } catch (err) {
+                setServerError(getApiErrorMessage(err));
+              } finally {
+                setSubmitting(false);
+              }
+            }}
+          >
+            {({ handleSubmit, isSubmitting }) => (
+              <View style={styles.form}>
+                <FormInputField
+                  name="email"
+                  icon="email"
+                  placeholder="Email"
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  autoComplete="email"
+                  placeholderTextColor="#9DA4AE"
+                />
 
-              <Button
-                onPress={() => handleSubmit()}
-                isLoading={isSubmitting}
-                loadingText="Sending Code…"
-                size="lg"
-                arrowRight
-              >
-                Send Code
-              </Button>
-            </View>
-          )}
-        </Formik>
+                {serverError ? (
+                  <Text style={styles.errorText}>{serverError}</Text>
+                ) : null}
+
+                <Button
+                  onPress={() => handleSubmit()}
+                  isLoading={isSubmitting}
+                  loadingText="Sending…"
+                  size="lg"
+                  arrowRight
+                >
+                  Send Reset Link
+                </Button>
+              </View>
+            )}
+          </Formik>
+        )}
       </ScrollView>
     </KeyboardAvoidingView>
   );

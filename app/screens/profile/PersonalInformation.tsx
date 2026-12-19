@@ -6,7 +6,12 @@ import { FormInputField } from "@/components/forms";
 import Screen from "@/components/Screen";
 import { Text } from "@/components/Text";
 import Colors from "@/constants/Colors";
-import { useGetMe, useUpdateProfile } from "@/features/auth/hooks/useAuth";
+import {
+  useGetMe,
+  useProfilePhotoUrl,
+  useUpdateProfile,
+  useUploadProfilePhoto,
+} from "@/features/auth/hooks/useAuth";
 import { splitFullName } from "@/features/auth/validationSchema";
 import {
   PersonalInfoValues,
@@ -33,6 +38,8 @@ import {
 export default function PersonalInformationScreen() {
   const { data: user, isLoading, isError, refetch } = useGetMe();
   const { mutateAsync: updateProfile, isPending } = useUpdateProfile();
+  const { mutateAsync: uploadPhoto } = useUploadProfilePhoto();
+  const photoUrl = useProfilePhotoUrl();
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
 
   const initialValues: PersonalInfoValues = {
@@ -87,7 +94,6 @@ export default function PersonalInformationScreen() {
     const result = await ImagePicker.launchImageLibraryAsync({
       allowsEditing: true,
       aspect: [1, 1],
-      base64: true,
       mediaTypes: ["images"],
       quality: 0.6,
     });
@@ -95,17 +101,21 @@ export default function PersonalInformationScreen() {
     if (result.canceled) return;
 
     const asset = result.assets[0];
-    if (!asset?.base64) {
+    if (!asset?.uri) {
       Alert.alert("Photo update failed", "Please choose another image.");
       return;
     }
 
+    // The server accepts JPEG, PNG or WebP as a multipart file, up to 5 MB.
     const mimeType = asset.mimeType ?? "image/jpeg";
-    const image = `data:${mimeType};base64,${asset.base64}`;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(mimeType)) {
+      Alert.alert("Unsupported image", "Please choose a JPEG, PNG or WebP image.");
+      return;
+    }
 
     try {
       setPhotoPreview(asset.uri);
-      await updateProfile({ image });
+      await uploadPhoto({ uri: asset.uri, mimeType });
       Alert.alert("Photo updated", "Your profile photo has been saved.");
     } catch (err) {
       setPhotoPreview(null);
@@ -119,7 +129,7 @@ export default function PersonalInformationScreen() {
     }
   };
 
-  const profileImage = photoPreview ?? user?.image;
+  const profileImage = photoPreview ?? photoUrl;
 
   return (
     <Screen style={{ paddingHorizontal: 0 }}>

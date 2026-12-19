@@ -7,10 +7,11 @@ import type {
   GoogleLoginRequest,
   LoginRequest,
   RefreshTokenResponse,
+  ResendChallengeRequest,
   ResetPasswordRequest,
-  SignupRequest,
+  SignupInput,
   UpdateProfilePayload,
-  VerifySignupRequest,
+  VerifyChallengeRequest,
 } from "@/features/auth/types/auth";
 import { QUERY_KEYS } from "@/utils/queryKeys";
 import {
@@ -40,20 +41,56 @@ async function persistAuthSession(session: AuthSession) {
   await Promise.all(tasks);
 }
 
+/**
+ * Signup is two steps: fetch the legal versions the server currently
+ * requires, then submit them with the form. Fetching at submit time (not at
+ * screen load) means a version change between render and tap cannot make the
+ * request stale. No session exists afterwards; verification issues it.
+ */
 export function useSignup() {
   return useMutation({
-    mutationFn: (data: SignupRequest) => AuthService.signup(data),
-    onSuccess: async (session) => {
-      console.log("session", session);
-      await persistAuthSession(session);
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.auth.me });
+    mutationFn: async (data: SignupInput) => {
+      const bootstrap = await AuthService.getRegistrationBootstrap();
+      return AuthService.signup({
+        ...data,
+        intent: "patient",
+        accepted_terms_version: bootstrap.terms.version,
+        accepted_privacy_version: bootstrap.privacy.version,
+      });
     },
   });
 }
 
+/** Password accepted: returns the login-code challenge, never a session. */
 export function useLogin() {
   return useMutation({
     mutationFn: (data: LoginRequest) => AuthService.login(data),
+  });
+}
+
+/** Completes login: a session (persisted here) or an MFA challenge. */
+export function useVerifyLogin() {
+  return useMutation({
+    mutationFn: (data: VerifyChallengeRequest) => AuthService.verifyLogin(data),
+    onSuccess: async (result) => {
+      if (result.kind === "session") {
+        await persistAuthSession(result.session);
+        queryClient.invalidateQueries({ queryKey: QUERY_KEYS.auth.me });
+      }
+    },
+  });
+}
+
+export function useResendLogin() {
+  return useMutation({
+    mutationFn: (data: ResendChallengeRequest) => AuthService.resendLogin(data),
+  });
+}
+
+export function useVerifyMfaLogin() {
+  return useMutation({
+    mutationFn: (data: VerifyChallengeRequest) =>
+      AuthService.verifyMfaLogin(data),
     onSuccess: async (session) => {
       await persistAuthSession(session);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.auth.me });
@@ -102,19 +139,20 @@ export function useResetPassword() {
 
 export function useVerifySignup() {
   return useMutation({
-    mutationFn: (data: VerifySignupRequest) => AuthService.verifySignup(data),
+    mutationFn: (data: VerifyChallengeRequest) =>
+      AuthService.verifySignup(data),
+    onSuccess: async (session) => {
+      await persistAuthSession(session);
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.auth.me });
+    },
   });
 }
 
+/** Returns the replacement challenge; callers must adopt its new handle. */
 export function useResendVerification() {
   return useMutation({
-    mutationFn: (email: string) => AuthService.resendVerification({ email }),
-  });
-}
-
-export function useActivateAccount() {
-  return useMutation({
-    mutationFn: (userId: string) => AuthService.activateAccount(userId),
+    mutationFn: (data: ResendChallengeRequest) =>
+      AuthService.resendVerification(data),
   });
 }
 
@@ -129,8 +167,7 @@ export function useGetMe() {
 
 export function useUpdateProfile() {
   return useMutation({
-    mutationFn: (data: UpdateProfilePayload) =>
-      AuthService.updateProfile(data),
+    mutationFn: (data: UpdateProfilePayload) => AuthService.updateProfile(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.auth.me });
     },
@@ -168,8 +205,26 @@ export function useLogout() {
   });
 }
 
-export function useEnable2fa() {
+/**
+ * The photo lives behind a signed URL that expires after five minutes, so it
+ * is fetched on demand and refreshed before that. `null` means no photo.
+ */
+export function useProfilePhotoUrl() {
+  const query = useQuery({
+    queryKey: QUERY_KEYS.auth.profilePhoto,
+    queryFn: async () => (await AuthService.getProfilePhoto())?.url ?? null,
+    retry: false,
+    staleTime: 4 * 60 * 1000,
+  });
+  return query.data ?? null;
+}
+
+export function useUploadProfilePhoto() {
   return useMutation({
-    mutationFn: (userId: string) => AuthService.enable2fa(userId),
+    mutationFn: (photo: { uri: string; mimeType: string }) =>
+      AuthService.uploadProfilePhoto(photo),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.auth.profilePhoto });
+    },
   });
 }

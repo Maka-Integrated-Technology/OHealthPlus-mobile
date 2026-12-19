@@ -12,7 +12,7 @@ import {
   formatBookingDateTime,
   isUpcomingBooking,
 } from "@/features/appointments/utils/formatters";
-import { useGetMe } from "@/features/auth/hooks/useAuth";
+import { useGetMe, useProfilePhotoUrl } from "@/features/auth/hooks/useAuth";
 import PremiumUpgradeModal from "@/features/premium/components/PremiumUpgradeModal";
 import { shouldShowUpgradeModal } from "@/features/subscription/access";
 import { getInitials } from "@/utils/avatar";
@@ -31,6 +31,7 @@ export default function TabOneScreen() {
   }, []);
 
   const { data: user } = useGetMe();
+  const photoUrl = useProfilePhotoUrl();
   const { data: bookings, isLoading: bookingsLoading } = useBookings();
 
   const displayName = user
@@ -66,7 +67,7 @@ export default function TabOneScreen() {
       <View style={styles.homeHeader}>
         <Pressable onPress={() => router.toProfile()}>
           <Avatar
-            imageUrl={user?.image}
+            imageUrl={photoUrl}
             size="lg"
             rounded="full"
             accessibilityLabel={displayName}
