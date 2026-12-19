@@ -1,10 +1,11 @@
+import Illustration from '@/assets/icons/Illustration.svg';
 import Button from '@/components/Button';
 import { Text } from '@/components/Text';
 import Colors from '@/constants/Colors';
 import { ROUTES } from '@/constants/routes';
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 export default function PasswordResetSuccessScreen() {
   const router = useRouter();
@@ -13,10 +14,9 @@ export default function PasswordResetSuccessScreen() {
     <View style={styles.container}>
       <View style={styles.content}>
         <View style={styles.iconWrapper}>
-          <Image
-            source={require("@/assets/icons/Illustration.svg")}
-            style={{ width: 150, height: 150, objectFit: 'contain' }}
-          />
+          {/* SVGs are React components here (react-native-svg-transformer),
+              not image sources. */}
+          <Illustration width={150} height={150} />
         </View>
 
         <View style={styles.textWrapper}>
