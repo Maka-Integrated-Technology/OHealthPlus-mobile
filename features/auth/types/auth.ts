@@ -159,9 +159,57 @@ export interface LoginRequest {
   password: string;
 }
 
-export interface GoogleLoginRequest {
-  token: string;
+/**
+ * `POST /auth/oauth/google/transactions` (operation: "signin"). The audience
+ * must be the exact Google client ID the native SDK issues ID tokens for
+ * (the configured web client ID). Consumer is "web" because the staging
+ * backend only allows audiences registered for the web client — and the
+ * non-browser `/oauth/google/complete` still returns tokens in JSON.
+ */
+export interface GoogleSignInTransactionRequest {
+  operation: "signin";
+  consumer: "web";
+  audience: string;
 }
+
+/** Same route, operation: "signup" (patient). Legal versions echo the bootstrap. */
+export interface GoogleSignupTransactionRequest {
+  operation: "signup";
+  consumer: "web";
+  audience: string;
+  intent: "patient";
+  accepted_terms_version: string;
+  accepted_privacy_version: string;
+}
+
+/** 201 response of the transaction route. */
+export interface GoogleOAuthTransaction {
+  transaction_id: string;
+  transaction_token: string;
+  nonce: string;
+  audience: string;
+  expires_in_seconds: number;
+}
+
+/** `POST /auth/oauth/google/complete` request body. */
+export interface CompleteGoogleOAuthRequest {
+  transaction_id: string;
+  transaction_token: string;
+  id_token: string;
+}
+
+/** 202 body when the Google identity needs email verification first. */
+export interface OAuthContactChallenge {
+  challenge_id: string;
+  resend_after_seconds: number;
+  expires_in_seconds: number;
+  error_code: "OAUTH_CONTACT_VERIFICATION_REQUIRED";
+}
+
+export type GoogleCompleteResult =
+  | { kind: "session"; session: AuthSession }
+  | { kind: "mfa"; challenge: MfaChallenge }
+  | { kind: "contact"; challenge: OAuthContactChallenge };
 
 export interface RefreshTokenRequest {
   refresh_token: string;

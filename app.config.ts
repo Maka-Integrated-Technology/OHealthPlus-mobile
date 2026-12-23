@@ -50,6 +50,17 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     infoPlist: {
       CFBundleDisplayName: getAppName(),
       ITSAppUsesNonExemptEncryption: false,
+      CFBundleURLTypes: [
+        {
+          CFBundleURLSchemes: [
+            getAppScheme(),
+            getUniqueIdentifier(),
+            // Google Sign-In callback scheme for the iOS OAuth client
+            // (REVERSED_CLIENT_ID of EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID).
+            "com.googleusercontent.apps.546717814026-1a9q68mtl79c7q34fs0vsh9hupugljmp",
+          ],
+        },
+      ],
     },
   },
   android: {

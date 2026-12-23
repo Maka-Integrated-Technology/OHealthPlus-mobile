@@ -8,8 +8,8 @@ interface AuthModalProps {
   modalVisible: boolean;
   setModalVisible: (modalVisible: boolean) => void;
   createAccount: () => void;
-  handleGoogleSignin: () => void;
-  handleAppleSignin: () => void;
+  handleGoogleSignIn: () => void;
+  handleAppleSignIn: () => void;
   signIn: () => void;
 }
 
@@ -17,8 +17,8 @@ export default function AuthModal({
   modalVisible,
   setModalVisible,
   createAccount,
-  handleGoogleSignin,
-  handleAppleSignin,
+  handleGoogleSignIn,
+  handleAppleSignIn,
   signIn,
 }: AuthModalProps) {
   function handleClose() {
@@ -70,11 +70,11 @@ export default function AuthModal({
           <View style={styles.buttonContainer}>
             <GoogleButton
               style={{ width: "100%" }}
-              onPress={handleGoogleSignin}
+              onPress={handleGoogleSignIn}
             />
             <AppleButton
               style={{ width: "100%" }}
-              onPress={handleAppleSignin}
+              onPress={handleAppleSignIn}
             />
           </View>
         </Pressable>

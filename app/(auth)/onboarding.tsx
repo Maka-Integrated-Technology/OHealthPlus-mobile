@@ -23,10 +23,11 @@ export default function TabTwoScreen() {
 
   const {
     createAccount,
-    handleGoogleSignin,
     modalVisible,
     setModalVisible,
-    handleAppleSignin,
+    handleGoogleSignIn,
+    handleAppleSignIn,
+
     signIn,
   } = useAuthModal();
 
@@ -104,8 +105,8 @@ export default function TabTwoScreen() {
         modalVisible={modalVisible}
         setModalVisible={setModalVisible}
         createAccount={createAccount}
-        handleGoogleSignin={handleGoogleSignin}
-        handleAppleSignin={handleAppleSignin}
+        handleGoogleSignIn={handleGoogleSignIn}
+        handleAppleSignIn={handleAppleSignIn}
         signIn={signIn}
       />
     </SafeAreaView>

@@ -4,7 +4,7 @@ import type {
   AuthSession,
   ChangePasswordPayload,
   ForgotPasswordRequest,
-  GoogleLoginRequest,
+  GoogleCompleteResult,
   LoginRequest,
   RefreshTokenResponse,
   ResendChallengeRequest,
@@ -98,12 +98,72 @@ export function useVerifyMfaLogin() {
   });
 }
 
-export function useGoogleLogin() {
+/**
+ * Google OAuth, matching the backend's two-step transaction flow.
+ *
+ * Step 1 starts a single-use transaction on the server; step 2 completes it
+ * with the ID token the native Google SDK issues. Depending on the account
+ * state the server may answer step 2 with a session, an MFA challenge, or —
+ * for an unverified email — a contact-verification challenge that is then
+ * completed through the normal signup verification route.
+ *
+ * `audience` is the client ID the native SDK was configured with
+ * (`EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`); the server only accepts audiences it
+ * has registered for the "web" consumer, so that value is hardcoded here.
+ */
+export function useGoogleOAuth() {
   return useMutation({
-    mutationFn: (data: GoogleLoginRequest) => AuthService.googleLogin(data),
-    onSuccess: async (session) => {
-      await persistAuthSession(session);
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.auth.me });
+    mutationFn: async ({
+      operation,
+      idToken,
+    }: {
+      operation: "signin" | "signup";
+      idToken: string;
+    }): Promise<GoogleCompleteResult> => {
+      // Backend allow-lists only the web client ID for the "web" consumer
+      // (verified against staging: iOS client ID → 401 OAUTH_TRANSACTION_INVALID).
+      // The SDK must therefore issue tokens audienced to the web client too —
+      // see config/googleSignIn.ts.
+      const audience = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
+      if (!audience) {
+        throw new Error(
+          "Google Sign-In is not configured: EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID is missing.",
+        );
+      }
+
+      const transaction =
+        operation === "signin"
+          ? await AuthService.startGoogleTransaction({
+              operation: "signin",
+              consumer: "web",
+              audience,
+            })
+          : (async () => {
+              // Signup must echo the legal versions the server currently
+              // requires — fetched at submit time so they cannot be stale.
+              const bootstrap = await AuthService.getRegistrationBootstrap();
+              return AuthService.startGoogleTransaction({
+                operation: "signup",
+                consumer: "web",
+                audience,
+                intent: "patient",
+                accepted_terms_version: bootstrap.terms.version,
+                accepted_privacy_version: bootstrap.privacy.version,
+              });
+            })();
+
+      const txn = await transaction;
+      const result = await AuthService.completeGoogleOAuth({
+        transaction_id: txn.transaction_id,
+        transaction_token: txn.transaction_token,
+        id_token: idToken,
+      });
+
+      if (result.kind === "session") {
+        await persistAuthSession(result.session);
+        queryClient.invalidateQueries({ queryKey: QUERY_KEYS.auth.me });
+      }
+      return result;
     },
   });
 }

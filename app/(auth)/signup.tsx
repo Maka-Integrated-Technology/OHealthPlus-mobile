@@ -1,11 +1,11 @@
-import { BackButton } from "@/components/BackButton";
 import Button, { AppleButton, GoogleButton } from "@/components/Button";
 import { FormCheckboxField, FormInputField } from "@/components/forms";
 import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
 import { ROUTES } from "@/constants/routes";
-import { useGoogleLogin, useSignup } from "@/features/auth/hooks/useAuth";
+import { useGoogleOAuth, useSignup } from "@/features/auth/hooks/useAuth";
+import useSocialAuth from "@/features/auth/hooks/useSocialAuth";
 import {
   SignUpValues,
   signUpSchema,
@@ -13,15 +13,9 @@ import {
 } from "@/features/auth/validationSchema";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { toFormikValidate } from "@/utils/formikZod";
-import {
-  GoogleSignin,
-  isErrorWithCode,
-  statusCodes,
-} from "@react-native-google-signin/google-signin";
 import { Formik } from "formik";
 import React, { useState } from "react";
 import {
-  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -46,56 +40,99 @@ export default function SignUpScreen() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const { mutateAsync: signUp } = useSignup();
-  const { mutateAsync: googleLogin } = useGoogleLogin();
+  const { mutateAsync: googleOAuth } = useGoogleOAuth();
 
-  const handleGoogleSignUp = async () => {
-    try {
-      await GoogleSignin.hasPlayServices();
-      const response = await GoogleSignin.signIn();
-      const idToken = response.data?.idToken;
-      if (!idToken) {
-        Alert.alert(
-          "Google Sign-Up",
-          "Could not retrieve a Google ID token. Please try again.",
-        );
-        return;
-      }
-      // The backend creates-or-logs-in on this same endpoint and the Google
-      // account is already email-verified, so this skips the OTP step that
-      // password signup requires.
-      await googleLogin({ token: idToken });
-      router.toHome();
-    } catch (err) {
-      if (isErrorWithCode(err)) {
-        if (
-          err.code === statusCodes.SIGN_IN_CANCELLED ||
-          err.code === statusCodes.IN_PROGRESS
-        ) {
-          return;
-        }
-        if (err.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
-          Alert.alert(
-            "Google Sign-Up",
-            "Google Play Services is required for Google Sign-In.",
-          );
-          return;
-        }
-      }
-      Alert.alert(
-        "Google Sign-Up",
-        getApiErrorMessage(err, "Google sign-in failed. Please try again."),
-      );
-    }
-  };
+  const { handleGoogleSignUp, handleAppleAuth: handleAppleSignUp } =
+    useSocialAuth({
+      googleOAuth,
 
-  const handleAppleSignUp = () => {
-    Alert.alert(
-      "Apple Sign-In",
-      Platform.OS === "ios"
-        ? "Social sign-in is not available in this build yet. Please create an account with email and password."
-        : "Apple Sign-In is only available on iOS. Please create an account with email and password.",
-    );
-  };
+      onSession: () => {
+        router.toHome();
+      },
+
+      onMFA: (challengeId: string) => {
+        router.toEmailVerification({
+          mode: "mfa",
+          challengeId,
+        });
+      },
+
+      onContactVerification: (
+        challengeId: string,
+        resendAfterSeconds: number,
+      ) => {
+        router.toEmailVerification({
+          mode: "signup",
+          challengeId,
+          resendAfterSeconds,
+        });
+      },
+
+      getApiErrorMessage,
+    });
+
+  // const handleGoogleSignUp = async () => {
+  //   try {
+  //     await GoogleSignin.hasPlayServices();
+  //     const response = await GoogleSignin.signIn();
+  //     const idToken = response.data?.idToken;
+  //     if (!idToken) {
+  //       Alert.alert(
+  //         "Google Sign-Up",
+  //         "Could not retrieve a Google ID token. Please try again.",
+  //       );
+  //       return;
+  //     }
+  //     const result = await googleOAuth({ operation: "signup", idToken });
+  //     if (result.kind === "session") {
+  //       // The Google account already existed and is email-verified, so the
+  //       // signup transaction logged straight in.
+  //       router.toHome();
+  //     } else if (result.kind === "mfa") {
+  //       router.toEmailVerification({
+  //         mode: "mfa",
+  //         challengeId: result.challenge.mfa_challenge_id,
+  //       });
+  //     } else {
+  //       // New account: the server emails a verification code before the
+  //       // session is issued, just like password signup.
+  //       router.toEmailVerification({
+  //         mode: "signup",
+  //         challengeId: result.challenge.challenge_id,
+  //         resendAfterSeconds: result.challenge.resend_after_seconds,
+  //       });
+  //     }
+  //   } catch (err) {
+  //     if (isErrorWithCode(err)) {
+  //       if (
+  //         err.code === statusCodes.SIGN_IN_CANCELLED ||
+  //         err.code === statusCodes.IN_PROGRESS
+  //       ) {
+  //         return;
+  //       }
+  //       if (err.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+  //         Alert.alert(
+  //           "Google Sign-Up",
+  //           "Google Play Services is required for Google Sign-In.",
+  //         );
+  //         return;
+  //       }
+  //     }
+  //     Alert.alert(
+  //       "Google Sign-Up",
+  //       getApiErrorMessage(err, "Google sign-in failed. Please try again."),
+  //     );
+  //   }
+  // };
+
+  // const handleAppleSignUp = () => {
+  //   Alert.alert(
+  //     "Apple Sign-In",
+  //     Platform.OS === "ios"
+  //       ? "Social sign-in is not available in this build yet. Please create an account with email and password."
+  //       : "Apple Sign-In is only available on iOS. Please create an account with email and password.",
+  //   );
+  // };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -108,7 +145,7 @@ export default function SignUpScreen() {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          <BackButton onPress={() => router.toWelcome()} />
+          {/* <BackButton onPress={() => router.toWelcome()} /> */}
 
           <View style={styles.header}>
             <Text weight="semibold" style={styles.title}>

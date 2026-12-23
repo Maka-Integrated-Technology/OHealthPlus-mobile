@@ -1,23 +1,17 @@
-import { BackButton } from "@/components/BackButton";
 import Button, { AppleButton, GoogleButton } from "@/components/Button";
 import { FormInputField } from "@/components/forms";
 import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
-import { ROUTES } from "@/constants/routes";
-import { useGoogleLogin, useLogin } from "@/features/auth/hooks/useAuth";
+import { useGoogleOAuth, useLogin } from "@/features/auth/hooks/useAuth";
+import useSocialAuth from "@/features/auth/hooks/useSocialAuth";
 import { SignInValues, signInSchema } from "@/features/auth/validationSchema";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { toFormikValidate } from "@/utils/formikZod";
-import {
-  GoogleSignin,
-  isErrorWithCode,
-  statusCodes,
-} from "@react-native-google-signin/google-signin";
+
 import { Formik } from "formik";
 import React, { useState } from "react";
 import {
-  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -34,53 +28,97 @@ export default function SignInScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const { mutateAsync: login } = useLogin();
-  const { mutateAsync: googleLogin } = useGoogleLogin();
+  const { mutateAsync: googleOAuth } = useGoogleOAuth();
 
-  const handleGoogleSignIn = async () => {
-    try {
-      await GoogleSignin.hasPlayServices();
-      const response = await GoogleSignin.signIn();
-      const idToken = response.data?.idToken;
-      if (!idToken) {
-        Alert.alert(
-          "Google Sign-In",
-          "Could not retrieve a Google ID token. Please try again."
-        );
-        return;
-      }
-      await googleLogin({ token: idToken });
-      router.toHome();
-    } catch (err) {
-      if (isErrorWithCode(err)) {
-        if (
-          err.code === statusCodes.SIGN_IN_CANCELLED ||
-          err.code === statusCodes.IN_PROGRESS
-        ) {
-          return;
-        }
-        if (err.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
-          Alert.alert(
-            "Google Sign-In",
-            "Google Play Services is required for Google Sign-In."
-          );
-          return;
-        }
-      }
-      Alert.alert(
-        "Google Sign-In",
-        getApiErrorMessage(err, "Google sign-in failed. Please try again.")
-      );
-    }
-  };
+  const { handleGoogleSignIn, handleAppleAuth: handleAppleSignIn } =
+    useSocialAuth({
+      googleOAuth,
 
-  const handleAppleSignIn = () => {
-    Alert.alert(
-      "Apple Sign-In",
-      Platform.OS === "ios"
-        ? "Social sign-in is not available in this build yet. Please use email and password."
-        : "Apple Sign-In is only available on iOS. Please use email and password."
-    );
-  };
+      onSession: () => {
+        router.toHome();
+      },
+
+      onMFA: (challengeId: string) => {
+        router.toEmailVerification({
+          mode: "mfa",
+          challengeId,
+        });
+      },
+
+      onContactVerification: (
+        challengeId: string,
+        resendAfterSeconds: number,
+      ) => {
+        router.toEmailVerification({
+          mode: "signup",
+          challengeId,
+          resendAfterSeconds,
+        });
+      },
+
+      getApiErrorMessage,
+    });
+
+  // const handleGoogleSignIn = async () => {
+  //   try {
+  //     await GoogleSignin.hasPlayServices();
+  //     const response = await GoogleSignin.signIn();
+  //     const idToken = response.data?.idToken;
+  //     if (!idToken) {
+  //       Alert.alert(
+  //         "Google Sign-In",
+  //         "Could not retrieve a Google ID token. Please try again."
+  //       );
+  //       return;
+  //     }
+  //     const result = await googleOAuth({ operation: "signin", idToken });
+  //     if (result.kind === "session") {
+  //       router.toHome();
+  //     } else if (result.kind === "mfa") {
+  //       // Account has MFA: the same verification screen handles the code.
+  //       router.toEmailVerification({
+  //         mode: "mfa",
+  //         challengeId: result.challenge.mfa_challenge_id,
+  //       });
+  //     } else {
+  //       // Unverified Google email: the server sent a code to it.
+  //       router.toEmailVerification({
+  //         mode: "signup",
+  //         challengeId: result.challenge.challenge_id,
+  //         resendAfterSeconds: result.challenge.resend_after_seconds,
+  //       });
+  //     }
+  //   } catch (err) {
+  //     if (isErrorWithCode(err)) {
+  //       if (
+  //         err.code === statusCodes.SIGN_IN_CANCELLED ||
+  //         err.code === statusCodes.IN_PROGRESS
+  //       ) {
+  //         return;
+  //       }
+  //       if (err.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+  //         Alert.alert(
+  //           "Google Sign-In",
+  //           "Google Play Services is required for Google Sign-In."
+  //         );
+  //         return;
+  //       }
+  //     }
+  //     Alert.alert(
+  //       "Google Sign-In",
+  //       getApiErrorMessage(err, "Google sign-in failed. Please try again.")
+  //     );
+  //   }
+  // };
+
+  // const handleAppleSignIn = () => {
+  //   Alert.alert(
+  //     "Apple Sign-In",
+  //     Platform.OS === "ios"
+  //       ? "Social sign-in is not available in this build yet. Please use email and password."
+  //       : "Apple Sign-In is only available on iOS. Please use email and password."
+  //   );
+  // };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -92,7 +130,7 @@ export default function SignInScreen() {
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
         >
-          <BackButton onPress={() => router.toWelcome()} />
+          {/* <BackButton onPress={() => router.toWelcome()} /> */}
 
           <View style={styles.header}>
             <Text weight="semibold" style={styles.title}>
@@ -122,7 +160,9 @@ export default function SignInScreen() {
                   resendAfterSeconds: challenge.resend_after_seconds,
                 });
               } catch (err) {
-                setServerError(getApiErrorMessage(err, "Invalid email or password."));
+                setServerError(
+                  getApiErrorMessage(err, "Invalid email or password."),
+                );
               } finally {
                 setSubmitting(false);
               }
