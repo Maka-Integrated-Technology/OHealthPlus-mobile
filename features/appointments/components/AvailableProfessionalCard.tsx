@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 16.8,
     letterSpacing: -0.5,
-    color: "#1570EF",
+    color: "#155EEF",
   },
   rating: {
     fontSize: 12,

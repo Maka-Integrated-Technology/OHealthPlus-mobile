@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#F0F3F8",
     justifyContent: "center",
   },
-  chipActive: { backgroundColor: "#2970FF" },
+  chipActive: { backgroundColor: "#155EEF" },
   chipText: { fontSize: 14, lineHeight: 20, color: "#4D5761" },
   count: { fontSize: 12, lineHeight: 16, color: "#98A2B3", marginBottom: 10 },
   list: { gap: 10, paddingBottom: 24 },

@@ -53,12 +53,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   radioSelected: {
-    borderColor: "#2970FF",
+    borderColor: "#155EEF",
   },
   radioDot: {
     width: 12.8,
     height: 12.8,
     borderRadius: 999,
-    backgroundColor: "#2970FF",
+    backgroundColor: "#155EEF",
   },
 });

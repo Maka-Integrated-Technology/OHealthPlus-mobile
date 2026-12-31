@@ -57,7 +57,7 @@ export default function TrackOrder() {
           </Text>
           <View style={styles.sep} />
           <View style={styles.eta}>
-            <Ionicons name="time-outline" size={20} color="#2970FF" />
+            <Ionicons name="time-outline" size={20} color="#155EEF" />
             <Text weight="medium" style={styles.etaText}>
               Estimated delivery: Today, 3:30pm
             </Text>
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
   card: { borderWidth: 1, borderColor: "#D0D5DD", borderRadius: 14, padding: 14, gap: 12 },
   rowBetween: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   orderId: { fontSize: 18, color: "#161A1D" },
-  transit: { backgroundColor: "#2970FF", borderRadius: 6, paddingHorizontal: 12, paddingVertical: 6 },
+  transit: { backgroundColor: "#155EEF", borderRadius: 6, paddingHorizontal: 12, paddingVertical: 6 },
   transitText: { color: "white", fontSize: 12 },
   muted: { fontSize: 14, color: "#667085" },
   sep: { height: 1, backgroundColor: "#EAECF0" },

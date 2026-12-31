@@ -164,11 +164,11 @@ const styles = StyleSheet.create({
   },
   checkboxOn: {
     backgroundColor: "#EFF4FF",
-    borderColor: "#2970FF",
+    borderColor: "#155EEF",
   },
   checkboxActive: {
     backgroundColor: "#EFF4FF",
-    borderColor: "#2970FF",
+    borderColor: "#155EEF",
   },
   footer: {
     paddingVertical: 16,

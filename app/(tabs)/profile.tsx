@@ -8,10 +8,7 @@ import RowNotification from "@/assets/icons/figma/row-notification.svg";
 import RowPerson from "@/assets/icons/figma/row-person.svg";
 import RowStar from "@/assets/icons/figma/row-star.svg";
 import RowTrash from "@/assets/icons/figma/row-trash.svg";
-import type { ComponentType } from "react";
-import type { SvgProps } from "react-native-svg";
-import Avatar, { AvatarFallback } from "@/components/Avatar";
-import { SafeAreaView } from "react-native-safe-area-context";
+import CollapsingProfileHeader from "@/components/CollapasingProfileHeader";
 import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
@@ -20,15 +17,11 @@ import {
   useLogout,
   useProfilePhotoUrl,
 } from "@/features/auth/hooks/useAuth";
-import { getInitials } from "@/utils/avatar";
-import {
-  ActivityIndicator,
-  Alert,
-  ScrollView,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import type { ComponentType } from "react";
+import { Alert, StyleSheet, TouchableOpacity, View } from "react-native";
+import Animated, { FadeIn } from "react-native-reanimated";
+import { SafeAreaView } from "react-native-safe-area-context";
+import type { SvgProps } from "react-native-svg";
 
 type MenuItem = {
   id: string;
@@ -159,13 +152,17 @@ export default function ProfileScreen() {
       activeOpacity={item.disabled ? 1 : 0.7}
       disabled={!item.onPress && !item.destructive}
     >
-      <item.Icon width={20} height={20} color={
+      <item.Icon
+        width={20}
+        height={20}
+        color={
           item.disabled
             ? Colors.neutral300
             : item.destructive
               ? Colors.red500
               : "#4D5761"
-        } />
+        }
+      />
       <Text
         weight="regular"
         style={[
@@ -193,72 +190,103 @@ export default function ProfileScreen() {
   );
 
   // Figma: the blue header (135px) runs under the status bar.
+  // return (
+  //   <SafeAreaView
+  //     edges={["left", "right"]}
+  //     style={{ flex: 1, backgroundColor: "white" }}
+  //   >
+  //     <ScrollView
+  //       contentInsetAdjustmentBehavior="never"
+  //       style={styles.scroll}
+  //       contentContainerStyle={styles.scrollContent}
+  //       showsVerticalScrollIndicator={false}
+  //     >
+  //       {/* Blue header */}
+  //       <View style={styles.blueHeader} />
+
+  //       {/* Avatar overlapping header. */}
+  //       <View style={styles.avatarWrapper}>
+  //         <Avatar
+  //           imageUrl={photoUrl}
+  //           size="5xl"
+  //           rounded="3xl"
+  //           accessibilityLabel={
+  //             user ? `${user.first_name} ${user.last_name}`.trim() : "Profile"
+  //           }
+  //         >
+  //           <AvatarFallback size="5xl" rounded="3xl">
+  //             {getInitials(user?.first_name, user?.last_name)}
+  //           </AvatarFallback>
+  //         </Avatar>
+  //       </View>
+
+  //       <View style={{ paddingHorizontal: 16, gap: 16 }}>
+  //         {/* Name + email */}
+  //         <View style={styles.userInfo}>
+  //           {isLoading ? (
+  //             <ActivityIndicator color={Colors.primary} />
+  //           ) : isError ? (
+  //             <>
+  //               <Text weight="semibold" style={styles.userName}>
+  //                 —
+  //               </Text>
+  //               <Text
+  //                 weight="medium"
+  //                 style={styles.retryText}
+  //                 onPress={() => refetch()}
+  //               >
+  //                 Failed to load profile. Tap to retry.
+  //               </Text>
+  //             </>
+  //           ) : (
+  //             <>
+  //               <Text weight="semibold" style={styles.userName}>
+  //                 {user ? `${user.first_name} ${user.last_name}`.trim() : "—"}
+  //               </Text>
+  //               <Text weight="regular" style={styles.userEmail}>
+  //                 {user?.email ?? ""}
+  //               </Text>
+  //             </>
+  //           )}
+  //         </View>
+
+  //         {menuGroups.map((group, i) => (
+  //           <View key={i} style={styles.menuGroup}>
+  //             {group.map(renderMenuItem)}
+  //           </View>
+  //         ))}
+
+  //         <View style={{ height: 100 }} />
+  //       </View>
+  //     </ScrollView>
+  //   </SafeAreaView>
+  // );
   return (
-    <SafeAreaView edges={["left", "right"]} style={{ flex: 1, backgroundColor: "white" }}>
-      <ScrollView
-        contentInsetAdjustmentBehavior="never"
-        style={styles.scroll}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
+    <SafeAreaView
+      edges={["left", "right"]}
+      style={{ flex: 1, backgroundColor: "white" }}
+    >
+      <CollapsingProfileHeader
+        firstName={user?.first_name}
+        lastName={user?.last_name}
+        email={user?.email}
+        photoUrl={photoUrl}
+        isLoading={isLoading}
+        isError={isError}
+        onRetry={() => refetch()}
       >
-        {/* Blue header */}
-        <View style={styles.blueHeader} />
-
-        {/* Avatar overlapping header. */}
-        <View style={styles.avatarWrapper}>
-          <Avatar
-            imageUrl={photoUrl}
-            size="5xl"
-            rounded="3xl"
-            accessibilityLabel={
-              user ? `${user.first_name} ${user.last_name}`.trim() : "Profile"
-            }
-          >
-            <AvatarFallback size="5xl" rounded="3xl">
-              {getInitials(user?.first_name, user?.last_name)}
-            </AvatarFallback>
-          </Avatar>
-        </View>
-
-        <View style={{ paddingHorizontal: 16, gap: 16 }}>
-          {/* Name + email */}
-          <View style={styles.userInfo}>
-            {isLoading ? (
-              <ActivityIndicator color={Colors.primary} />
-            ) : isError ? (
-              <>
-                <Text weight="semibold" style={styles.userName}>
-                  —
-                </Text>
-                <Text
-                  weight="medium"
-                  style={styles.retryText}
-                  onPress={() => refetch()}
-                >
-                  Failed to load profile. Tap to retry.
-                </Text>
-              </>
-            ) : (
-              <>
-                <Text weight="semibold" style={styles.userName}>
-                  {user ? `${user.first_name} ${user.last_name}`.trim() : "—"}
-                </Text>
-                <Text weight="regular" style={styles.userEmail}>
-                  {user?.email ?? ""}
-                </Text>
-              </>
-            )}
-          </View>
-
+        <Animated.View
+          style={{ paddingHorizontal: 16, paddingTop: 8, gap: 16 }}
+          entering={FadeIn.duration(200)}
+        >
           {menuGroups.map((group, i) => (
             <View key={i} style={styles.menuGroup}>
               {group.map(renderMenuItem)}
             </View>
           ))}
-
           <View style={{ height: 100 }} />
-        </View>
-      </ScrollView>
+        </Animated.View>
+      </CollapsingProfileHeader>
     </SafeAreaView>
   );
 }
@@ -334,7 +362,6 @@ const styles = StyleSheet.create({
     backgroundColor: "#FEF3F2",
     borderWidth: 0,
   },
-  menuIcon: {},
   menuLabel: {
     flex: 1,
     fontFamily: "Inter-Medium",

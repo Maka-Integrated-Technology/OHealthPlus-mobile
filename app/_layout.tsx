@@ -1,12 +1,13 @@
 import { ResponsiveFrame } from "@/components/ResponsiveFrame";
 import { useColorScheme } from "@/components/useColorScheme";
+import { dark } from "@/constants/Colors";
 import { configureGoogleSignIn } from "@/config/googleSignIn";
 import { queryClient } from "@/config/queryClient";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { NavigationBar } from "expo-navigation-bar";
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider, usePathname } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { Platform } from "react-native";
@@ -22,7 +23,6 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
-    SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
     "Inter-Regular": require("../assets/fonts/Inter-Regular.ttf"),
     "Inter-Medium": require("../assets/fonts/Inter-Medium.ttf"),
     "Inter-SemiBold": require("../assets/fonts/Inter-SemiBold.ttf"),
@@ -66,6 +66,11 @@ export default function RootLayout() {
 
 function RootLayoutNav() {
   const colorScheme = useColorScheme();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    console.log("[route] ", pathname);
+  }, [pathname]);
 
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
@@ -73,7 +78,10 @@ function RootLayoutNav() {
         <Stack
           screenOptions={{
             headerShown: false,
-            contentStyle: { backgroundColor: "white" },
+            animation: "fade_from_bottom",
+            contentStyle: {
+              backgroundColor: colorScheme === "dark" ? dark.bg.screen : "white",
+            },
           }}
         >
           <Stack.Screen name="(auth)" />

@@ -1,4 +1,7 @@
 import AIHealthAssistantIcon from "@/assets/icons/AI-Health-Assistant.png";
+import CalendarAdd from "@/assets/icons/figma/calendar-add.svg";
+import Hospital from "@/assets/icons/figma/hospital.svg";
+import Bell from "@/assets/icons/figma/notification.svg";
 import Avatar, { AvatarFallback } from "@/components/Avatar";
 import Button from "@/components/Button";
 import Pressable from "@/components/Pressable";
@@ -6,8 +9,8 @@ import Screen from "@/components/Screen";
 import { Text } from "@/components/Text";
 import { useAppRouter } from "@/config/route";
 import Colors from "@/constants/Colors";
-import { useBookings } from "@/features/appointments/hooks/useAppointments";
 import AppointmentCard from "@/features/appointments/components/AppointmentCard";
+import { useBookings } from "@/features/appointments/hooks/useAppointments";
 import {
   formatBookingDateTime,
   isUpcomingBooking,
@@ -16,11 +19,15 @@ import { useGetMe, useProfilePhotoUrl } from "@/features/auth/hooks/useAuth";
 import PremiumUpgradeModal from "@/features/premium/components/PremiumUpgradeModal";
 import { shouldShowUpgradeModal } from "@/features/subscription/access";
 import { getInitials } from "@/utils/avatar";
-import CalendarAdd from "@/assets/icons/figma/calendar-add.svg";
-import Hospital from "@/assets/icons/figma/hospital.svg";
-import Bell from "@/assets/icons/figma/notification.svg";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Image, ScrollView, StyleSheet, View } from "react-native";
+import {
+  ActivityIndicator,
+  FlatList,
+  Image,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 
 export default function TabOneScreen() {
   const router = useAppRouter();
@@ -34,16 +41,14 @@ export default function TabOneScreen() {
   const photoUrl = useProfilePhotoUrl();
   const { data: bookings, isLoading: bookingsLoading } = useBookings();
 
-  const displayName = user
-    ? `${user.first_name} ${user.last_name}`
-    : "there";
+  const displayName = user ? `${user.first_name} ${user.last_name}` : "there";
 
   // Show only upcoming (pending/confirmed) bookings, newest first, max 3
   const upcomingBookings = (bookings ?? [])
     .filter(isUpcomingBooking)
     .sort(
       (a, b) =>
-        new Date(a.booking_date).getTime() - new Date(b.booking_date).getTime()
+        new Date(a.booking_date).getTime() - new Date(b.booking_date).getTime(),
     )
     .slice(0, 3);
 
@@ -52,13 +57,13 @@ export default function TabOneScreen() {
       Icon: CalendarAdd,
       color: "#039855",
       onPress: () => router.toBookAppointments(),
-      description: `Book a\nconsultation`,
+      description: `Book a consultation`,
     },
     {
       Icon: Hospital,
       color: "#DC6803",
       onPress: () => router.replace("/(tabs)/labs" as any),
-      description: `Book a\nlab-test`,
+      description: `Book a lab-test`,
     },
   ];
 
@@ -105,17 +110,18 @@ export default function TabOneScreen() {
               <Text weight="semibold" style={styles.healthAssistantTitle}>
                 Ask Health Assistant
               </Text>
-              <Text
-                weight="regular"
-                style={styles.healthAssistantDescription}
-              >
+              <Text weight="regular" style={styles.healthAssistantDescription}>
                 {`Get guidance, understand symptoms, and \nfind the right care.`}
               </Text>
             </View>
           </View>
           <Button
             onPress={() => router.toAIHealthAssistant()}
-            style={{ alignSelf: "flex-start", marginLeft: 36, borderRadius: 12 }}
+            style={{
+              alignSelf: "flex-start",
+              marginLeft: 36,
+              borderRadius: 12,
+            }}
           >
             Start conversation
           </Button>
@@ -173,7 +179,10 @@ export default function TabOneScreen() {
           </View>
 
           {bookingsLoading ? (
-            <ActivityIndicator color={Colors.primary} style={{ marginTop: 8 }} />
+            <ActivityIndicator
+              color={Colors.primary}
+              style={{ marginTop: 8 }}
+            />
           ) : upcomingBookings.length === 0 ? (
             <Text weight="regular" style={styles.emptyText}>
               No upcoming appointments.
@@ -192,11 +201,9 @@ export default function TabOneScreen() {
                   type={item.consultation_type}
                   time={formatBookingDateTime(
                     item.booking_date,
-                    item.booking_time
+                    item.booking_time,
                   )}
-                  onPress={() =>
-                    router.toAppointmentDetails({ id: item.id })
-                  }
+                  onPress={() => router.toAppointmentDetails({ id: item.id })}
                 />
               )}
             />

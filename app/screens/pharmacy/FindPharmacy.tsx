@@ -31,7 +31,7 @@ export default function FindPharmacy() {
       <View style={styles.card}>
         <View style={styles.row}>
           <View style={styles.iconCircle}>
-            <Ionicons name="location-outline" size={20} color="#2970FF" />
+            <Ionicons name="location-outline" size={20} color="#155EEF" />
           </View>
           <View style={{ flex: 1, gap: 2 }}>
             <Text weight="semibold" style={styles.cardTitle}>
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   primary: {
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#2970FF",
+    backgroundColor: "#155EEF",
     flexDirection: "row",
     gap: 8,
     alignItems: "center",

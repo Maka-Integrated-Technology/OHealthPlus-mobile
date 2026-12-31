@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
   cta: {
     height: 45,
     borderRadius: 12,
-    backgroundColor: "#2970FF",
+    backgroundColor: "#155EEF",
     flexDirection: "row",
     gap: 8,
     alignItems: "center",

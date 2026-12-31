@@ -123,8 +123,8 @@ const styles = StyleSheet.create({
     height: 40,
     paddingVertical: 10,
     borderRadius: 20,
-    backgroundColor: "#2970FF",
-    borderColor: "#2970FF",
+    backgroundColor: "#155EEF",
+    borderColor: "#155EEF",
   },
   pillMuted: {
     backgroundColor: "#B2CCFF",

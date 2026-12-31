@@ -207,12 +207,6 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     color: Colors.neutral,
   },
-  localNoteText: {
-    fontSize: 12,
-    lineHeight: 17,
-    color: Colors.neutral400,
-    marginTop: 6,
-  },
   section: {
     gap: 8,
   },

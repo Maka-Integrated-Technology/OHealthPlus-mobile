@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#F0F3F8",
     justifyContent: "center",
   },
-  chipActive: { backgroundColor: "#2970FF" },
+  chipActive: { backgroundColor: "#155EEF" },
   chipText: { fontSize: 14, lineHeight: 20, color: "#4D5761" },
   grid: { gap: 12, paddingBottom: 140 },
   gridRow: { flexDirection: "row", gap: 12 },
@@ -262,7 +262,7 @@ const styles = StyleSheet.create({
   rxButton: {
     height: 44,
     borderRadius: 22,
-    backgroundColor: "#2970FF",
+    backgroundColor: "#155EEF",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
     padding: 14,
   },
   transit: {
-    backgroundColor: "#2970FF",
+    backgroundColor: "#155EEF",
     borderRadius: 6,
     paddingHorizontal: 10,
     paddingVertical: 4,

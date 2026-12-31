@@ -54,7 +54,6 @@ export default function TabTwoScreen() {
         animated: true,
       });
     } else {
-      console.log("Get started");
       setModalVisible(true);
     }
   };
@@ -134,93 +133,5 @@ const styles = StyleSheet.create({
     objectFit: "contain",
     alignItems: "center",
   },
-  imageView: {
-    borderColor: "red",
-    borderWidth: 3,
-    height: 20,
-    width: "100%",
-  },
-  title1: {
-    fontSize: 25,
-    fontWeight: "bold",
-    marginBottom: 12,
-    textAlign: "center",
-    width: 200,
-  },
-  title: {
-    fontSize: 16,
-    fontWeight: "ultralight",
-    marginBottom: 12,
-    textAlign: "center",
-  },
-  onboardingBottomView: {
-    backgroundColor: "#5669FF",
-    width: "100%",
-    flexDirection: "column",
-    alignItems: "center",
-    paddingHorizontal: 20,
-    padding: 24,
-    borderTopRightRadius: 50,
-    borderTopLeftRadius: 50,
-    flex: 0.5,
-    paddingBottom: 50,
-  },
-  dot: {
-    backgroundColor: "red",
-    height: 10,
-    width: 10,
-  },
-  onboardFooter: {
-    flexDirection: "row",
-    width: "100%",
-    justifyContent: "space-between",
-    marginTop: "auto",
-    backgroundColor: "#5669FF",
-  },
-  dots: {
-    flexDirection: "row",
-    gap: 12,
-    backgroundColor: "#5669FF",
-  },
 
-  centeredView: {
-    flex: 1,
-    justifyContent: "flex-end",
-  },
-  modalView: {
-    backgroundColor: "white",
-    borderRadius: 20,
-    padding: 35,
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
-  },
-  button: {
-    borderRadius: 20,
-    padding: 10,
-    elevation: 2,
-  },
-  buttonOpen: {
-    backgroundColor: "#F194FF",
-  },
-  buttonClose: {
-    backgroundColor: "#2196F3",
-  },
-  textStyle: {
-    color: "white",
-    fontWeight: "bold",
-    textAlign: "center",
-  },
-  buttonContainer: {
-    width: "100%",
-    gap: 10,
-    alignItems: "center",
-    justifyContent: "center",
-  },
 });

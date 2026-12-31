@@ -13,7 +13,6 @@ export default function Legalterms() {
     const passedData = useLocalSearchParams();
     const param = passedData.param as unknown as "terms" | 'privacy';
 
-    console.log(param)
 
     const terms = [
         {
@@ -92,7 +91,7 @@ export default function Legalterms() {
     const PageData = {
         Header: {
             "terms": "Terms & Conditions",
-            "privacy": "Privacy Plicy",
+            "privacy": "Privacy Policy",
 
         },
         Description: {

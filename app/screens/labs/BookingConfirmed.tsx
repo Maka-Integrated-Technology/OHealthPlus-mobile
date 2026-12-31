@@ -41,7 +41,7 @@ export default function BookingConfirmed() {
         </View>
 
         <View style={styles.actions}>
-          <Button onPress={() => router.toHome()} style={{ backgroundColor: "#2970FF", borderColor: "#2970FF", borderRadius: 12 }}>
+          <Button onPress={() => router.toHome()} style={{ backgroundColor: "#155EEF", borderColor: "#155EEF", borderRadius: 12 }}>
             Back to Home
           </Button>
           <Button type="clear" onPress={() => router.toMyTests()} style={styles.viewBookingButton}>

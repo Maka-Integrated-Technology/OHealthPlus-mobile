@@ -1,5 +1,4 @@
 import { BackButton } from "@/components/BackButton";
-import GreetingHeader from "@/components/GreetingHeader";
 import Pressable from "@/components/Pressable";
 import Screen from "@/components/Screen";
 import { Text } from "@/components/Text";
@@ -14,7 +13,12 @@ import {
 } from "@/features/subscription/constants/plans";
 import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
-import { ScrollView, StyleSheet, View, Pressable as RNPressable } from "react-native";
+import {
+  Pressable as RNPressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 
 const CYCLES: BillingCycle[] = ["monthly", "quarterly", "annual"];
 
@@ -24,8 +28,11 @@ export default function Subscription() {
 
   return (
     <Screen>
-      <GreetingHeader />
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
+      {/* <GreetingHeader /> */}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.content}
+      >
         <View style={styles.titleRow}>
           <BackButton style={{ marginBottom: 0 }} />
           <Text weight="semibold" style={styles.title}>
@@ -90,7 +97,11 @@ export default function Subscription() {
                 <View style={{ gap: 8 }}>
                   {p.features.map((f) => (
                     <View key={f} style={styles.feature}>
-                      <Ionicons name="checkmark-circle-outline" size={20} color="#155EEF" />
+                      <Ionicons
+                        name="checkmark-circle-outline"
+                        size={20}
+                        color="#155EEF"
+                      />
                       <Text weight="regular" style={styles.featureText}>
                         {f}
                       </Text>
@@ -119,8 +130,18 @@ export default function Subscription() {
 const styles = StyleSheet.create({
   content: { paddingTop: 16, gap: 16, paddingBottom: 40 },
   titleRow: { flexDirection: "row", alignItems: "center", gap: 12 },
-  title: { fontSize: 18, lineHeight: 19.8, letterSpacing: -0.8, color: "#161A1D" },
-  subtitle: { fontSize: 16, lineHeight: 19.2, letterSpacing: -0.8, color: "#155EEF" },
+  title: {
+    fontSize: 18,
+    lineHeight: 19.8,
+    letterSpacing: -0.8,
+    color: "#161A1D",
+  },
+  subtitle: {
+    fontSize: 16,
+    lineHeight: 19.2,
+    letterSpacing: -0.8,
+    color: "#155EEF",
+  },
   cycles: { flexDirection: "row", gap: 8 },
   cycle: {
     flex: 1,
@@ -130,8 +151,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  cycleActive: { backgroundColor: "#1570EF" },
-  cycleText: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#1A1A1A" },
+  cycleActive: { backgroundColor: "#155EEF" },
+  cycleText: {
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#1A1A1A",
+  },
   card: {
     borderWidth: 1,
     borderColor: "#D2D6DB",
@@ -140,14 +166,44 @@ const styles = StyleSheet.create({
     gap: 24,
   },
   cardHeader: { flexDirection: "row", alignItems: "center", gap: 8 },
-  planName: { fontSize: 20, lineHeight: 20, letterSpacing: -0.8, color: "#161A1D" },
-  badge: { backgroundColor: "#155EEF", borderRadius: 100, paddingHorizontal: 10, paddingVertical: 4 },
+  planName: {
+    fontSize: 20,
+    lineHeight: 20,
+    letterSpacing: -0.8,
+    color: "#161A1D",
+  },
+  badge: {
+    backgroundColor: "#155EEF",
+    borderRadius: 100,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
   badgeText: { color: "white", fontSize: 12, lineHeight: 14.4 },
-  tagline: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#155EEF" },
-  price: { fontSize: 20, lineHeight: 20, letterSpacing: -0.8, color: "#1A1A1A" },
-  savings: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#039855" },
+  tagline: {
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#155EEF",
+  },
+  price: {
+    fontSize: 20,
+    lineHeight: 20,
+    letterSpacing: -0.8,
+    color: "#1A1A1A",
+  },
+  savings: {
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#039855",
+  },
   feature: { flexDirection: "row", alignItems: "center", gap: 8 },
-  featureText: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#155EEF" },
+  featureText: {
+    fontSize: 14,
+    lineHeight: 16.8,
+    letterSpacing: -0.5,
+    color: "#155EEF",
+  },
   select: {
     height: 52,
     borderRadius: 16,
@@ -157,5 +213,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  selectText: { color: "white", fontSize: 16, lineHeight: 17.6, letterSpacing: -0.2 },
+  selectText: {
+    color: "white",
+    fontSize: 16,
+    lineHeight: 17.6,
+    letterSpacing: -0.2,
+  },
 });

@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
   rowText: { fontSize: 14, lineHeight: 16.8, letterSpacing: -0.5, color: "#1B1B1D" },
   plus: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#F1F5F9", alignItems: "center", justifyContent: "center" },
   check: { width: 24, height: 24, borderRadius: 4, borderWidth: 1, borderColor: "#D0D5DD", backgroundColor: "white", alignItems: "center", justifyContent: "center" },
-  checkActive: { backgroundColor: "#EFF4FF", borderColor: "#1570EF" },
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: "#1570EF" },
+  checkActive: { backgroundColor: "#EFF4FF", borderColor: "#155EEF" },
+  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: "#155EEF" },
   error: { fontSize: 14, color: "#F04438" },
 });

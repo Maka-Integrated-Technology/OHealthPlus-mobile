@@ -1,6 +1,6 @@
 import Avatar, { AvatarFallback } from "@/components/Avatar";
-import Button from "@/components/Button";
 import { BackButton } from "@/components/BackButton";
+import Button from "@/components/Button";
 import DetailHeader from "@/components/DetailHeader";
 import { FormInputField } from "@/components/forms";
 import Screen from "@/components/Screen";
@@ -22,6 +22,7 @@ import { getNameInitials } from "@/utils/avatar";
 import { toFormikValidate } from "@/utils/formikZod";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
+import { StatusBar } from "expo-status-bar";
 import { Formik } from "formik";
 import { useState } from "react";
 import {
@@ -34,19 +35,26 @@ import {
   StyleSheet,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 
 export default function PersonalInformationScreen() {
   const { data: user, isLoading, isError, refetch } = useGetMe();
   const { mutateAsync: updateProfile, isPending } = useUpdateProfile();
-  const { mutateAsync: uploadPhoto } = useUploadProfilePhoto();
+  const { mutateAsync: uploadPhoto, isPending: isUploading } =
+    useUploadProfilePhoto();
   const photoUrl = useProfilePhotoUrl();
+  const insets = useSafeAreaInsets();
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
 
+  const fullName = [user?.first_name, user?.last_name]
+    .filter(Boolean)
+    .join(" ")
+    .trim();
+
   const initialValues: PersonalInfoValues = {
-    full_name: [user?.first_name, user?.last_name]
-      .filter(Boolean)
-      .join(" ")
-      .trim(),
+    full_name: fullName,
     email: user?.email ?? "",
   };
 
@@ -61,7 +69,7 @@ export default function PersonalInformationScreen() {
     );
   }
 
-  if (isError) {
+  if (isError && !user) {
     return (
       <Screen>
         <DetailHeader title="Personal Information" />
@@ -86,7 +94,7 @@ export default function PersonalInformationScreen() {
     if (!permission.granted) {
       Alert.alert(
         "Photo access needed",
-        "Please allow photo library access to update your profile photo."
+        "Please allow photo library access to update your profile photo.",
       );
       return;
     }
@@ -109,7 +117,15 @@ export default function PersonalInformationScreen() {
     // The server accepts JPEG, PNG or WebP as a multipart file, up to 5 MB.
     const mimeType = asset.mimeType ?? "image/jpeg";
     if (!["image/jpeg", "image/png", "image/webp"].includes(mimeType)) {
-      Alert.alert("Unsupported image", "Please choose a JPEG, PNG or WebP image.");
+      Alert.alert(
+        "Unsupported image",
+        "Please choose a JPEG, PNG or WebP image.",
+      );
+      return;
+    }
+
+    if (asset.fileSize && asset.fileSize > MAX_PHOTO_BYTES) {
+      Alert.alert("Image too large", "Please choose an image under 5 MB.");
       return;
     }
 
@@ -123,8 +139,8 @@ export default function PersonalInformationScreen() {
         "Couldn't save photo",
         getApiErrorMessage(
           err,
-          "We couldn't update your profile photo. Please try again."
-        )
+          "We couldn't update your profile photo. Please try again.",
+        ),
       );
     }
   };
@@ -133,17 +149,52 @@ export default function PersonalInformationScreen() {
 
   return (
     <Screen style={{ paddingHorizontal: 0 }}>
+      <StatusBar style="light" />
       <KeyboardAvoidingView
         style={styles.flex}
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        {/* Figma: blue 196px band with a white title and the avatar overlapping it */}
-        <View style={styles.band}>
+        {/* Fixed: blue band running up behind the status bar */}
+        <View
+          style={[
+            styles.band,
+            { marginTop: -insets.top, paddingTop: insets.top + 12 },
+          ]}
+        >
           <View style={styles.bandHeader}>
             <BackButton style={{ marginBottom: 0 }} />
             <Text weight="semibold" style={styles.bandTitle}>
               Personal Information
             </Text>
+          </View>
+        </View>
+
+        {/* Fixed: profile photo overlapping the band */}
+        <View style={styles.photoSection}>
+          <View style={styles.avatarWrapper}>
+            <Avatar
+              imageUrl={profileImage}
+              size="5xl"
+              rounded="2xl"
+              accessibilityLabel={fullName}
+            >
+              <AvatarFallback size="5xl" rounded="2xl">
+                {getNameInitials(fullName)}
+              </AvatarFallback>
+            </Avatar>
+            <Pressable
+              style={styles.editPhotoBadge}
+              onPress={handleEditPhoto}
+              disabled={isUploading}
+              accessibilityRole="button"
+              accessibilityLabel="Edit profile photo"
+            >
+              {isUploading ? (
+                <ActivityIndicator size="small" color="#161A1D" />
+              ) : (
+                <Ionicons name="create-outline" size={20} color="#161A1D" />
+              )}
+            </Pressable>
           </View>
         </View>
 
@@ -157,7 +208,7 @@ export default function PersonalInformationScreen() {
               if (!parts) {
                 Alert.alert(
                   "Update name",
-                  "Please enter your first and last name."
+                  "Please enter your first and last name.",
                 );
                 return;
               }
@@ -167,15 +218,15 @@ export default function PersonalInformationScreen() {
               });
               Alert.alert(
                 "Profile updated",
-                "Your personal information has been saved."
+                "Your personal information has been saved.",
               );
             } catch (err) {
               Alert.alert(
                 "Couldn't save",
                 getApiErrorMessage(
                   err,
-                  "We couldn't reach the server. Please try again."
-                )
+                  "We couldn't reach the server. Please try again.",
+                ),
               );
             } finally {
               setSubmitting(false);
@@ -184,46 +235,11 @@ export default function PersonalInformationScreen() {
         >
           {({ handleSubmit, isSubmitting }) => (
             <ScrollView
+              style={styles.flex}
               contentContainerStyle={styles.scrollContent}
               showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled"
             >
-              {/* Profile photo */}
-              <View style={styles.photoSection}>
-                <View style={styles.avatarWrapper}>
-                  <Avatar
-                    imageUrl={profileImage}
-                    size="5xl"
-                    rounded="2xl"
-                    accessibilityLabel={`${user?.first_name ?? ""} ${
-                      user?.last_name ?? ""
-                    }`.trim()}
-                  >
-                    <AvatarFallback size="5xl" rounded="2xl">
-                      {getNameInitials(
-                        [user?.first_name, user?.last_name]
-                          .filter(Boolean)
-                          .join(" ")
-                      )}
-                    </AvatarFallback>
-                  </Avatar>
-                  <Pressable
-                    style={styles.editPhotoBadge}
-                    onPress={handleEditPhoto}
-                    disabled={isPending}
-                    accessibilityRole="button"
-                    accessibilityLabel="Edit profile photo"
-                  >
-                    {isPending ? (
-                      <ActivityIndicator size="small" color="#161A1D" />
-                    ) : (
-                      <Ionicons name="create-outline" size={20} color="#161A1D" />
-                    )}
-                  </Pressable>
-                </View>
-              </View>
-
-              {/* Form */}
               <View style={styles.form}>
                 <FormInputField
                   name="full_name"
@@ -246,7 +262,6 @@ export default function PersonalInformationScreen() {
                 />
               </View>
 
-              {/* Save button */}
               <View style={styles.buttonWrapper}>
                 <Button
                   onPress={() => handleSubmit()}
@@ -288,20 +303,23 @@ const styles = StyleSheet.create({
     height: 196,
     backgroundColor: Colors.primary,
     paddingHorizontal: 16,
-    paddingTop: 12,
   },
-  bandHeader: { flexDirection: "row", alignItems: "center", gap: 12, paddingTop: 8 },
-  bandTitle: { fontSize: 18, lineHeight: 19.8, letterSpacing: -0.8, color: "white" },
-  scrollContent: {
-    paddingTop: 0,
-    paddingBottom: 40,
-    paddingHorizontal: 16,
-    gap: 16,
+  bandHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingTop: 8,
+  },
+  bandTitle: {
+    fontSize: 18,
+    lineHeight: 19.8,
+    letterSpacing: -0.8,
+    color: "white",
   },
   photoSection: {
     alignItems: "center",
-    marginTop: -80,
-    marginBottom: 8,
+    marginTop: -60,
+    marginBottom: 16,
   },
   avatarWrapper: {
     position: "relative",
@@ -318,21 +336,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  photoHint: {
-    fontSize: 13,
-    color: Colors.neutral400,
+  scrollContent: {
+    paddingBottom: 40,
+    paddingHorizontal: 16,
+    gap: 16,
   },
   form: {
     gap: 24,
   },
   buttonWrapper: {
     marginTop: 8,
-    gap: 8,
-  },
-  unavailableNote: {
-    fontSize: 13,
-    lineHeight: 18,
-    color: Colors.neutral400,
-    textAlign: "center",
   },
 });

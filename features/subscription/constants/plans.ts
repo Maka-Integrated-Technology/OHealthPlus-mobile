@@ -53,7 +53,7 @@ export const plans: Plan[] = [
       "5 free consultations per month",
       "25% medication discount",
       "15% lab discount",
-      "Priotiry booking",
+      "Priority booking",
     ],
     prices: { monthly: 20000, quarterly: 55000, annual: 192000 },
   },

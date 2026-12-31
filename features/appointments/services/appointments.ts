@@ -25,7 +25,6 @@ export type {
 
 export async function getSpecialities(): Promise<ApiSpeciality[]> {
   const res = await axiosPrivate.get("/specialities");
-  console.log("res", res.data);
   return unwrapApiData<ApiSpeciality[]>(res.data) ?? [];
 }
 

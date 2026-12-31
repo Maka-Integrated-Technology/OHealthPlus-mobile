@@ -116,7 +116,7 @@ export default function Button({
           <>
             {icon && <Image source={icon} style={styles.icon} />}
             {arrowLeft && (
-              <Ionicons name="arrow-forward" size={20} color={getSpinnerColor()} />
+              <Ionicons name="arrow-back" size={20} color={getSpinnerColor()} />
             )}
             <Text weight="medium" style={[styles.text, getTextStyle()]}>
               {children}

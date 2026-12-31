@@ -32,7 +32,7 @@ export const medicines: Medicine[] = [
   },
   {
     id: "amoxicillin-250",
-    name: "Amoxilin 250mg",
+    name: "Amoxicillin 250mg",
     image: pharmacyAssets.images.capsule,
     price: 1000,
     category: "Pain relief",
@@ -43,7 +43,7 @@ export const medicines: Medicine[] = [
   },
   {
     id: "amoxicillin-250b",
-    name: "Amoxilin 250mg",
+    name: "Amoxicillin 250mg",
     image: pharmacyAssets.images.capsule,
     price: 1000,
     category: "Pain relief",
@@ -80,7 +80,7 @@ export const medicines: Medicine[] = [
   },
   {
     id: "amoxicillin-250c",
-    name: "Amoxilin 250mg",
+    name: "Amoxicillin 250mg",
     image: pharmacyAssets.images.capsule,
     price: 1000,
     category: "Pain relief",

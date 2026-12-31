@@ -1,8 +1,28 @@
-import { InputField } from "@/components/InputField";
+import Eye from "@/assets/icons/figma/eye.svg";
+import EyeSlash from "@/assets/icons/figma/eye-slash.svg";
 import { FormFieldWrapper } from "@/components/forms/FormFieldWrapper";
+import Colors from "@/constants/Colors";
+import { authAssets } from "@/features/auth/assets";
 import { Ionicons } from "@expo/vector-icons";
 import { useField } from "formik";
-import { StyleProp, TextInputProps, TextStyle, ViewStyle } from "react-native";
+import React, { useState } from "react";
+import {
+  Image,
+  StyleSheet,
+  TextInput,
+  TextInputProps,
+  TextStyle,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+  StyleProp,
+} from "react-native";
+
+const authIcons = {
+  email: authAssets.icons.emailIcon,
+  password: authAssets.icons.passwordIdon,
+  name: authAssets.icons.nameIcon,
+};
 
 type FormInputFieldProps = Omit<
   TextInputProps,
@@ -25,6 +45,12 @@ type FormInputFieldProps = Omit<
   onBlur?: TextInputProps["onBlur"];
 };
 
+/**
+ * Formik-integrated input field (absorbs the old components/InputField.tsx —
+ * the audit's duplicate input system). The visual input lives here now, so
+ * the previous bug where the spread `onBlur` cancelled the internal
+ * focus-state reset (leaving the focus border stuck after blur) is fixed.
+ */
 export function FormInputField({
   name,
   label,
@@ -41,6 +67,7 @@ export function FormInputField({
   ...props
 }: FormInputFieldProps) {
   const [field, meta, helpers] = useField<string>(name);
+  const [isFocused, setIsFocused] = useState(false);
 
   const visibleError = meta.touched ? meta.error : undefined;
 
@@ -54,23 +81,83 @@ export function FormInputField({
       style={fieldStyle}
       labelStyle={labelStyle}
     >
-      <InputField
-        {...props}
-        icon={icon}
-        value={field.value ?? ""}
-        onChangeText={(text) => {
-          helpers.setValue(text);
-          onChangeText?.(text);
-        }}
-        onBlur={(event) => {
-          helpers.setTouched(true);
-          onBlur?.(event);
-        }}
-        rightIcon={rightIcon}
-        onRightIconPress={onRightIconPress}
-        containerStyle={containerStyle}
-        error={!!visibleError}
-      />
+      <View
+        style={[
+          styles.inputContainer,
+          containerStyle,
+          isFocused && styles.inputFocused,
+        ]}
+      >
+        {icon && (
+          <Image
+            source={authIcons[icon]}
+            style={{ width: 24, height: 24 }}
+            resizeMode="contain"
+          />
+        )}
+        <TextInput
+          placeholderTextColor="#9DA4AE"
+          {...props}
+          style={[styles.input, props.style]}
+          value={field.value ?? ""}
+          onChangeText={(text: string) => {
+            helpers.setValue(text);
+            onChangeText?.(text);
+          }}
+          onBlur={(event) => {
+            setIsFocused(false);
+            helpers.setTouched(true);
+            onBlur?.(event);
+          }}
+          onFocus={(e) => {
+            setIsFocused(true);
+            props.onFocus?.(e);
+          }}
+        />
+        {rightIcon && (
+          <TouchableOpacity
+            onPress={onRightIconPress}
+            disabled={!onRightIconPress}
+            accessibilityRole="button"
+          >
+            {rightIcon === "eye-off-outline" ? (
+              <EyeSlash width={24} height={24} color="#4D5761" />
+            ) : rightIcon === "eye-outline" ? (
+              <Eye width={24} height={24} color="#4D5761" />
+            ) : (
+              <Ionicons name={rightIcon} size={24} color="#4D5761" />
+            )}
+          </TouchableOpacity>
+        )}
+      </View>
     </FormFieldWrapper>
   );
 }
+
+const styles = StyleSheet.create({
+  inputContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: Colors.neutral50,
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    minHeight: 56,
+    gap: 12,
+    borderWidth: 0.5,
+    borderColor: Colors.neutral200,
+  },
+  inputFocused: {
+    borderColor: Colors.primary,
+    borderWidth: 1,
+  },
+  input: {
+    flex: 1,
+    height: "100%",
+    color: "#4D5761",
+    fontSize: 16,
+    lineHeight: 19.2,
+    letterSpacing: -0.8,
+    fontFamily: "Inter-Regular",
+  },
+});

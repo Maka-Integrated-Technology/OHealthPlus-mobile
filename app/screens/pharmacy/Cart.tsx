@@ -7,6 +7,7 @@ import { useCart } from "@/features/pharmacy/context/CartContext";
 import type { CoverageStatus } from "@/features/pharmacy/types";
 import { Ionicons } from "@expo/vector-icons";
 import { Image, ScrollView, StyleSheet, View } from "react-native";
+import Animated, { FadeIn } from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 const COVERAGE: Record<CoverageStatus, { label: string; fg: string; bg: string; border: string }> = {
@@ -32,7 +33,11 @@ export default function Cart() {
         </Text>
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <Animated.ScrollView
+        entering={FadeIn.duration(200)}
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
         {items.length === 0 && (
           <Text weight="medium" style={styles.empty}>
             Your cart is empty.
@@ -100,7 +105,7 @@ export default function Cart() {
             </Text>
           </View>
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
 
       <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 16) }]}>
         <Pressable
@@ -153,7 +158,7 @@ const styles = StyleSheet.create({
   itemBottom: { flexDirection: "row", alignItems: "center", gap: 10 },
   cov: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 8, paddingVertical: 2 },
   qty: { fontSize: 12, color: "#344054" },
-  itemPrice: { fontSize: 14, color: "#2970FF" },
+  itemPrice: { fontSize: 14, color: "#155EEF" },
   plan: {
     flexDirection: "row",
     alignItems: "center",
@@ -180,7 +185,7 @@ const styles = StyleSheet.create({
   rowValue: { fontSize: 14, color: "#161A1D" },
   rule: { height: 1, backgroundColor: "#E5E7EB" },
   totalLabel: { fontSize: 16, color: "#161A1D" },
-  totalValue: { fontSize: 18, color: "#2970FF" },
+  totalValue: { fontSize: 18, color: "#155EEF" },
   footer: {
     position: "absolute",
     bottom: 0,
@@ -194,7 +199,7 @@ const styles = StyleSheet.create({
   cta: {
     height: 56,
     borderRadius: 14,
-    backgroundColor: "#2970FF",
+    backgroundColor: "#155EEF",
     flexDirection: "row",
     gap: 10,
     alignItems: "center",

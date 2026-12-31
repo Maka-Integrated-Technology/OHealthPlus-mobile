@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
   primary: {
     height: 56,
     borderRadius: 16,
-    backgroundColor: "#2970FF",
+    backgroundColor: "#155EEF",
     flexDirection: "row",
     gap: 10,
     alignItems: "center",

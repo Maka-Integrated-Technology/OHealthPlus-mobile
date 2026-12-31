@@ -124,7 +124,7 @@ function Info({
           {sub}
         </Text>
       </View>
-      <Ionicons name="create-outline" size={20} color="#2970FF" />
+      <Ionicons name="create-outline" size={20} color="#155EEF" />
     </View>
   );
 }
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
   content: { padding: 16, gap: 12 },
   sectionHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   section: { fontSize: 14, lineHeight: 20, color: "#1D2939" },
-  link: { fontSize: 14, color: "#2970FF" },
+  link: { fontSize: 14, color: "#155EEF" },
   info: {
     flexDirection: "row",
     alignItems: "center",
@@ -198,14 +198,14 @@ const styles = StyleSheet.create({
   rowValue: { fontSize: 14, color: "#161A1D" },
   rowTotal: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   totalLabel: { fontSize: 16, color: "#161A1D" },
-  totalValue: { fontSize: 18, color: "#2970FF" },
+  totalValue: { fontSize: 18, color: "#155EEF" },
   pay: {
     height: 56,
     borderRadius: 16,
-    backgroundColor: "#2970FF",
+    backgroundColor: "#155EEF",
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: "#2970FF",
+    shadowColor: "#155EEF",
     shadowOpacity: 0.3,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 6 },

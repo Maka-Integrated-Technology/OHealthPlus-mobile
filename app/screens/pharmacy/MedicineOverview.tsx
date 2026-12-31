@@ -9,6 +9,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Image, ScrollView, StyleSheet, View } from "react-native";
+import Animated, { FadeIn } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function MedicineOverview() {
@@ -21,7 +22,11 @@ export default function MedicineOverview() {
 
   return (
     <View style={styles.root}>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 120 }}>
+      <Animated.ScrollView
+        entering={FadeIn.duration(200)}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 120 }}
+      >
         <View>
           <Image source={medicine.requiresPrescription ? pharmacyAssets.images.hero : medicine.image} style={styles.hero} resizeMode="cover" />
           <BackButton
@@ -32,7 +37,7 @@ export default function MedicineOverview() {
         <View style={styles.body}>
           <View style={styles.titleRow}>
             <Text weight="bold" style={styles.title}>
-              {medicine.name.replace("Amoxilin", "Amoxicillin")}
+              {medicine.name}
             </Text>
             <Text weight="bold" style={styles.price}>
               {formatNaira(medicine.price)}
@@ -85,7 +90,7 @@ export default function MedicineOverview() {
             {medicine.usage}
           </Text>
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
 
       <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 16) }]}>
         <View style={styles.stepper}>
@@ -123,7 +128,7 @@ const styles = StyleSheet.create({
   body: { padding: 16, gap: 12 },
   titleRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   title: { fontSize: 20, lineHeight: 28, color: "#1D2939", flex: 1 },
-  price: { fontSize: 20, lineHeight: 28, color: "#2970FF" },
+  price: { fontSize: 20, lineHeight: 28, color: "#155EEF" },
   badges: { flexDirection: "row", gap: 8 },
   badge: {
     flexDirection: "row",
@@ -173,7 +178,7 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 56,
     borderRadius: 14,
-    backgroundColor: "#2970FF",
+    backgroundColor: "#155EEF",
     flexDirection: "row",
     gap: 8,
     alignItems: "center",
